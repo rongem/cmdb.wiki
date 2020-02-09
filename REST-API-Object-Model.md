@@ -1,5 +1,5 @@
-# REST API Documentation
-Here you find the object model and the API calls.
+# REST API object model documentation
+This describes object model of the REST API.
 
 ## Object model for meta data
 ### AttributeGroup
@@ -14,7 +14,7 @@ An attribute type represents a named property of an configuration item. Every at
 * TypeId: Guid;  // UUID and primary key
 * TypeName: string; *50 // Name of the attribute type, max 50 characters long
 * AttributeGroup: Guid; // Foreign key for attribute group
-* RegEx: string *50 // not yet implemented. Planned for making rules for valid attribute values and ranges
+* RegEx: string *100 // not yet implemented. Planned for making rules for valid attribute values and ranges
 
 ### ItemType
 An item type represents an object type in the CMDB data model. It has a name, attributes and connections to other items as well as hyperlinks.
@@ -71,15 +71,60 @@ A collected object with all relevant meta data. This is introduced for performan
 
 ## Object model for data
 ### ConfigurationItem
+The configuration item is the main object in the CMDB. Everything is connected to the configuration item, and items can be connected to each other.
 
-### Connection
+* ItemId: Guid; // UUID and primary key
+* ItemType: Guid; // Foreigh key for the item type
+* TypeName?: string; // Name of the item type that belongs to the id referenced with the foreign key. Filled for convenience when retrieving item data.
+* ItemName: string; *50 // Name of the item. Must be unique per item type. Max. 50 characters
+* ItemLastChange: Date; // Last change of the item, one of its attributes or connections.
+* ItemVersion: number; // The version of the item. Every change of the name increments this by one. Start with 0.
+* ResponsibleUsers?: string[]; // Array with the user tokens responsible for the item. Filled for convenience when retrieving item data.
 
 ### ItemAttribute
+An attribute is a property of an item. Each item can have only one attribute of each attribute type.
+
+* AttributeId: Guid; // UUID and primary key
+* ItemId: Guid; // Foreign key of the configuration item the attribute belongs to
+* AttributeTypeId: Guid; // Foreign key of the attribute type the attribute is of
+* AttributeTypeName: string; // Name of the attribute type. Filled for convenience when retrieving the attribute
+* AttributeValue: string; *100 // Value of the attribute.
+* AttributeLastChange: Date; // Date of the last change of the attribute
+* AttributeVersion: number; // Starting from 0 the version of the attribute value. Each change increments this value by 1.
+
+### Connection
+A connection between two configuration items. There is always an upper and a lower item. The connection can have its own description.
+
+* ConnId: Guid; // UUID and primary key
+* ConnType: Guid; // Foreign key of the connection type. Filled for convenience from the connection rule used.
+* ConnUpperItem: Guid; // Foreign key of the upper configuration item
+* ConnLowerItem: Guid; // Foreign key of the lower configuration item
+* RuleId: Guid; // Foreign key of the connection rule this connections was built with
+* Description: string; *100 // Description of the connection. Max 100 characters### ItemAttribute
 
 ### ItemLink
+Hyperlink for a configuration item that can point to any URL
+
+* LinkId: Guid; // UUID and primary key
+* ItemId: Guid; // Foreign key for the configuration item this link belongs to
+* LinkURI: string; *500 // URI for the link. Max 500 characters long.
+* LinkDescription: string; *500 // Description that is being displayed. Max 500 characters long.
 
 ### UserInfo
+Detailled information from the windows domain about a responsible user.
+
+* DisplayName: string; // LDAP display name
+* AccountName: string; // SAM account name
+* Mail: string; // Mail address
+* Phone: string; // Telephone number
+* Office: string; // Physical delivery address
 
 ### FullConfigurationItem
 
-## API calls
+### FullAttribute
+
+### FullConnection
+
+### FullLink
+
+### FullResponsibility
