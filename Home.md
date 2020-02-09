@@ -1,6 +1,6 @@
 # CMDB
 
-*Read this in other languages: [Deutsch](Home.DE.MD)
+*Read this in other languages: [Deutsch](Home.DE)
 
 ## History
 
