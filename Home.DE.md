@@ -26,7 +26,7 @@ Ziel muss es sein, nicht nur zu wissen, welche Itemtypen und Attribute man ben&o
 
 ## Nachteile
 
-Die CMDB ist ein einfaches System. Die hohe Flexibilit&auml;t wird damit erkauft, dass z. B. die Attribute nur Textfelder sind, und es nicht m&ouml;glich ist, z. B. Wertebereiche vorzugeben oder syntaktische Pr&uuml;fungen durchzuf&zuml;hren.
+Die CMDB ist ein einfaches System. Die hohe Flexibilit&auml;t wird damit erkauft, dass z. B. die Attribute nur Textfelder sind, und es nur mit Aufwand m&ouml;glich ist, z. B. Wertebereiche vorzugeben oder syntaktische Pr&uuml;fungen durchzuf&zuml;hren. Zuletzt wurde eine &Uuml;berpr&uuml;fung der Attributwerte anhand von regul&auml;ren Ausdr&uuml;cken eingef&uuml;hrt, mit der f&uuml;r jeden Attributtypen festgelegt werden kann, nur bestimmte Formate zu akzeptieren, z. B. IP-Adressen.
 
 Es gibt drei Rollen: Administratoren, Editoren und Leser. Administrationsrechte beinhalten die Benutzerverwaltung und Schreibrechte auch auf Typen und Regeln. Jeder Editor kann alle Objekte &auml;ndern, f&uuml;r die er die Verantwortung &uuml;bernimmt. Eine Absicherung erfolgt durch History-Tabellen in der Datenbank, so dass z. B. gel&ouml;schte Items wiederhergestellt werden k&ouml;nnen. Es ist nicht m&ouml;glich, Editoren auf bestimmte Objekttypen festzulegen. Zudem erh&auml;lt jeder authentifizierte Benutzer, der nicht explizit einer der beiden Rollen zugewiesen ist, Leserechte auf alle Items. Es sollten also keine vertraulichen Informationen gespeichert werden.
 
