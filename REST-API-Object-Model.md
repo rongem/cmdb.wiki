@@ -14,7 +14,7 @@ An attribute type represents a named property of an configuration item. Every at
 * TypeId: Guid;  // UUID and primary key
 * TypeName: string; *50 // Name of the attribute type, max 50 characters long
 * AttributeGroup: Guid; // Foreign key for attribute group
-* ValidityRule: string *100 // Regular Expression rules for valid attribute values and ranges
+* ValidationExpression: string *200 // Regular Expression rules for valid attribute values and ranges
 
 ### ItemType
 An item type represents an object type in the CMDB data model. It has a name, attributes and connections to other items as well as hyperlinks.
@@ -46,6 +46,7 @@ A connection rule allows connecting two items of different types, and the number
 * ItemLowerType: Guid; // Foreign key for the item type of the lower item
 * MaxConnectionsToUpper: number; // maximum number of connections allowed from a bottom-up perspective
 * MaxConnectionsToLower: number; // maximum number of connections allowed from a top-down perspective
+* ValidationExpression: string *200 // Regular Expression rules for valid connection description values and ranges
 
 ### UserRoleMapping
 Tells which user or user group is in which role.
