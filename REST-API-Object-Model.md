@@ -120,12 +120,53 @@ Detailled information from the windows domain about a responsible user.
 * Phone: string; // Telephone number
 * Office: string; // Physical delivery address
 
-### FullConfigurationItem
+### Item
+Full Configuration items contain all the attributes, links, responsibilites and connections and connected items. They are for performance reasons, since it would take several roundtrips to retrieve all the data for one item. They also offer a more JavaScript like naming.
 
-### FullAttribute
+ * id: Guid // UUID and primary key
+ * type: string *50 // name of the item type
+ * typeId: Guid // UUID of the item type
+ * name: string *50 // name of the configuration item, unique for each type
+ * color: string *7 // color code of the item type
+ * attributes: Attribute[] // list of all attributes of that item
+ * connectionsToUpper: FullConnection[] // list of all connections and connected items above the current item
+ * connectionsToLower: FullConnection[] // list of all connections and connected items below the current item
+ * links: FullLink[] // list of all links belonging to the item
+ * responsibilities: Responsibility[] // list of all responsible user tokens for the item
+ * lastChange: string/Date // JavaScript style date string when the item or one of its attributes was changed
+ * version: number // version of the item. Is counted up whenever the name changes
+ * userIsResponsible: boolean // Whether the current user is responsible for the item or not
 
-### FullConnection
+### Attribute
+ * id: Guid // UUID and primary key of the attribute
+ * typeId: Guid // UUID and primary key of the attribute type
+ * type: string // name of the attribute type
+ * value: string // attribute value
+ * lastChange: string/Date // JavaScript style date string when the attribute value was changed
+ * version: number: // version of the attribute. Is counted up whenever the value changes
 
-### FullLink
+### Connection (Item)
+ * id: Guid // UUID and primary key of the connection
+ * targetId: Guid // UUID and primary key of the connected item
+ * targetTypeId: Guid // UUID and primary key of the item type of the connected item
+ * targetType: string // name of the item type of the connected item
+ * targetName: string // name of the connected item
+ * targetColor: string // color code of the item type of the connected item
+ * connectionType: string // name of the connection type
+ * typeId: Guid // UUID and primary key of the connection type
+ * ruleId: Guid // UUID and primary key of the connection rule
+ * description: string // description of the connection
 
-### FullResponsibility
+### Link
+ * id: Guid // UUID and primary key of the link
+ * uri: string // URI the link is pointing towards
+ * description: string // displayed text for the link
+
+### Responsibility
+ * name: string // display name of the account
+ * account: string // (SAM) account name of the account
+ * mail: string // mail address of the account
+ * phone: string // phone number of the account
+ * office: string // physical delivery office of the account
+ * invalidAccount: boolean // whether or not the account is found in the LDAP
+
