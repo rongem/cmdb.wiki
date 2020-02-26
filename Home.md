@@ -32,7 +32,7 @@ Your goal should not only be the knowledge which item and attribute types you ne
 
 ## Disadvantages
 
-This CMDB is a simple system. The high flexibility is dearly bought by leaving all attributes as text fields, so it's impossible to enum values, define allowed ranges oder make syntax or consistency checks.
+This CMDB is a simple system. The high flexibility is dearly bought by leaving all attributes as text fields, so it's harder to enum values, define allowed ranges oder make syntax or consistency checks. Recently I added a regular expression check for every attribute value that allows to build check, e.g. to allow only IP addresses.
 
 There are only three roles: administrators, editors and readers. Administrators manage users and have write access to to types and rules. Editors can change any item that they take responsibility for. There is a history journal in the database to find changes and their authors, or to undelete items. You will have to do this manually in the database. You cannot restrict editors to item types. Also any user who can authenticate to the system will be able to read all items. So you shouldn't store secrets in the database.
 
