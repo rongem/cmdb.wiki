@@ -14,7 +14,7 @@ An attribute type represents a named property of an configuration item. Every at
 * TypeId: Guid;  // UUID and primary key
 * TypeName: string; *50 // Name of the attribute type, max 50 characters long
 * AttributeGroup: Guid; // Foreign key for attribute group
-* RegEx: string *100 // not yet implemented. Planned for making rules for valid attribute values and ranges
+* ValidityRule: string *100 // Regular Expression rules for valid attribute values and ranges
 
 ### ItemType
 An item type represents an object type in the CMDB data model. It has a name, attributes and connections to other items as well as hyperlinks.
