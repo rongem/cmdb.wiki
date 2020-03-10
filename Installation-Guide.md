@@ -12,7 +12,7 @@ The application's user - which can be a computer account - doesn't need data wri
 Use an IIS and deploy the compiled CMDB project to a directory of your choice. Create an application that is able to run ASP.NET version 4.8 and enable Windows Authentication on the directory. The application pool user needs a login in the database. Change the web.config file to adjust the connection string.
 
 ## 3. Frontend Setup
-Use web server for the Angular project ng-cmdb. It may be the IIS used for 2. or another server.
+Use web server for the Angular project ng-cmdb. It may be the IIS used for 2. or another server. CORS is not a problem.
 
 If you are unfamiliar with angular:
 1. Install NodeJS on you development machine.
@@ -24,4 +24,4 @@ If you are unfamiliar with angular:
 
 Edit the file 'assets/config/config.production.json' and adjust the backend url to the IIS.
 
-Test the URL for your front end.
+Test the URL for your front end. Create one ore more users with the role Administrator so that the security mechanisms take place.
