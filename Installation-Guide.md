@@ -15,9 +15,9 @@ Use an IIS and deploy the compiled CMDB project to a directory of your choice. C
 Use web server for the Angular project ng-cmdb. It may be the IIS used for 2. or another server. CORS is not a problem.
 
 If you are unfamiliar with angular:
-1. Install NodeJS on you development machine.
+1. Install NodeJS on your development machine.
 2. Start a shell in the directory ng-cmdb.
-3. Run 'npm install'
+3. Run 'npm install'. Internet access is required for that step.
 4. Run 'ng build --prod'
 5. Take the files from the dist folder and put them to the directory of your choice in the web server
 6. Redirect 404 errors to index.html
