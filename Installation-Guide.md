@@ -21,9 +21,8 @@ If you are unfamiliar with angular:
 4. Run 'ng build --prod'
 5. Take the files from the dist folder and put them to the directory of your choice in the web server
 6. Redirect 404 errors to index.html
-
-Edit the file 'assets/config/config.production.json' and adjust the backend url to the IIS.
-
-Test the URL for your front end. Create one ore more users with the role Administrator so that the security mechanisms take place.
+7. Edit the file 'assets/config/config.production.json' and adjust the backend url to the IIS.
+8. Test the URL for your front end.
+9. Create one ore more users with the role Administrator so that the security mechanisms take place.
 
 The GUI is in German, but prepared for translating. An English translation for every phrase is enclosed in i18n attributes. Use Angular i18n features to create your localized version.
