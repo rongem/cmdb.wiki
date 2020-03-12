@@ -25,7 +25,7 @@ Falls Sie nicht mit Angular vertraut sind, hier eine Kurzanleitung:
 1. Installieren Sie NodeJS auf Ihrer Entwicklungsmaschine.
 2. Starten Sie eine Eingabeaufforderung im Verzeichnis ng-cmdb
 3. Führen Sie 'npm install' aus. Für diesen Befehl wird eine Internetverbindung benötigt.
-4. Führen Sie 'ng build --prod' aus.
+4. Führen Sie 'ng build --prod' aus. Für die automatische englische Übersetzung geben Sie '--configuration=production,en' statt '--prod' ein.
 5. Kopieren Sie die Dateien aus dem Verzeichnis 'dist' auf den Web-Server in das entsprechende Verzeichnis.
 6. Konfigurieren Sie den Web-Server so, dass der HTTP-Fehler 404 auf index.html umgeleitet wird
 7. Passen Sie in der Datei 'asset/config/config.production.json' die URL an, mit der das Backend erreicht werden soll.
