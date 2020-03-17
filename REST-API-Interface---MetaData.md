@@ -91,7 +91,7 @@ Expects: Guid of the item type
 
 Returns: AttributeGroup[]
 
-### Read attribute groups that are not mapped to an item type
+### Read attribute groups that are not mapped to a given item type
 Path: AttributeGroups/NotInItemType/{id}
 
 Method: GET
@@ -172,6 +172,17 @@ This method tries to convert an attribute type into an item type. All attributes
 
 The operation may fail underway, so that only part of the operation completes. It can be repeated as often as necessary.
 
+### Get all attribute types that can be transferred
+Path: AttributeTypes/CorrespondingValuesOfType/{id}
+
+Method: GET
+
+Expects: Guid of the attribute type that shall be converted to an item type
+
+Returns: AttributeType[]
+
+This method searches for attribute types that seem to have corresponding values with attributes of the given type, so that they can be transferred to the new item type during the conversion of the given attribute type.
+
 ### Read all attribute types
 Path: AttributeTypes
 
@@ -181,6 +192,108 @@ Expects: void
 
 Returns: AttributeType[]
 
+### Read all attribute types that are in a given group
+Path: AttributeTypes/ForGroup/{id}
+
+Method: GET
+
+Expects: Guid of the desired attribute group
+
+Returns: AttributeType[]
+
+### Read all attribute types that are mapped via an attribute group to an item type
+Path: AttributeTypes/ForItemType/{id}
+
+Method: GET
+
+Expects: Guid of the item type
+
+Returns: AttributeType[]
+
+## Connection types
+### Create connection type
+Path: ConnectionType
+
+Method: POST
+
+Expects: ConnectionType object
+
+Returns: OperationResult
+
+### Read single connection type
+Path: ConnectionType/{id}
+
+Method: GET
+
+Expects: Guid of the desired connection type
+
+Returns: ConnectionType object
+
+### Check if connection type can be deleted
+Path: ConnectionType/{id}/CanDelete
+
+Method: GET
+
+Expects: Guid of the desired connection type
+
+Returns: bool
+
+Checks, if an connection type is mapped to item types or contains connection types. If there are no mappings, true is returned.
+
+### Update connection type
+Path: ConnectionType/{id}
+
+Method: PUT
+
+Expects: Guid in the path and ConnectionType object in the body
+
+Returns: OperationResult
+
+### Delete connection type
+Path: ConnectionType/{id}
+
+Method: DELETE
+
+Expects: Guid
+
+Returns: OperationResult
+
+### Count item connections for connection type
+Path: ConnectionType/{id}/ItemConnections/Count
+
+Method: GET
+
+Expects: Guid of the connection type
+
+Returns: number
+
+### Read all connection types
+Path: ConnectionTypes
+
+Method: GET
+
+Expects: void
+
+Returns: ConnectionType[]
+
+### Read all connection types that are in a given group
+Path: ConnectionTypes/ForGroup/{id}
+
+Method: GET
+
+Expects: Guid of the desired connection group
+
+Returns: ConnectionType[]
+
+### Read all connection types that are allowed by a rule for a given item type
+Path: ConnectionTypes/AllowedDownward/itemtype/{id}
+
+Method: GET
+
+Expects: Guid of the item type
+
+Returns: ConnectionType[]
+
 ### 
 Path: 
 
@@ -189,7 +302,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -197,31 +310,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-## 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-## 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-## 
+### 
 Path: 
 
 Method: GET
