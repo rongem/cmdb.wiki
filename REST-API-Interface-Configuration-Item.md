@@ -1,7 +1,7 @@
 # General information
 The REST API interface can be accessed under the path 'API/REST.svc/<method>'. Windows Authentication must be enabled on the web server, and anonymous authentication must be disallowed.
 
-# Methods for [configuration items](REST-API-Object-Model#ConfigurationItem), grouped by purpose
+# Methods for [configuration items](REST-API-Object-Model#ConfigurationItem)
 ## Read single configuration item
 Path: ConfigurationItem/{id}
 
@@ -52,7 +52,7 @@ Path: ConfigurationItem
 
 Method: POST
 
-Expects: ConfigurationItem object
+Expects: { item: ConfigurationItem } object
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -61,7 +61,7 @@ Path: ConfigurationItem/Full
 
 Method: POST
 
-Expects: [Item](REST-API-Object-Model#Item) object
+Expects: { item: [Item](REST-API-Object-Model#Item) } object
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -70,7 +70,7 @@ Path: ConfigurationItem/{id}
 
 Method: PUT
 
-Expects: Guid of the configuration item in path and ConfigurationItem object in body
+Expects: Guid of the configuration item in path and { item: ConfigurationItem } object in body
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -147,12 +147,25 @@ Expects: void
 
 Returns: ConfigurationItem[]
 
-## Read given configuration items and return them with all related data
-Path: ConfigurationItem/{itemId}/Full
+Hint: In large environments with thousands of configuration items, you should use this method with caution.
+
+## Read configuration items of given types
+Path: ConfigurationItems/ByType/{types}
 
 Method: GET
 
-Expects: Comma separated list if Guids of the desired configuration items
+Expects: Comma separated list of Guids of the desired item types
+
+Returns: ConfigurationItem[]
+
+If not all given strings are valid Guids, this method will fail and return nothing
+
+## Read given configuration items and return them with all related data
+Path: ConfigurationItem/{itemIds}/Full
+
+Method: GET
+
+Expects: Comma separated list of Guids of the desired configuration items
 
 Returns: [Item](REST-API-Object-Model#Item)[]
 
@@ -161,7 +174,7 @@ Path: ConfigurationItems/Search
 
 Method: POST
 
-Expects: [Search](REST-API-Object-Model#Search) object in the body
+Expects: { search: [Search](REST-API-Object-Model#Search) } object in the body
 
 Returns: ConfigurationItem[]
 
@@ -172,10 +185,64 @@ Path: ConfigurationItems/Search/Full
 
 Method: POST
 
-Expects: [Search](REST-API-Object-Model#Search) object in the body
+Expects: { search: [Search](REST-API-Object-Model#Search) } object in the body
 
 Returns: [Item](REST-API-Object-Model#Item)[]
 
 This method returns full items with all related data and is therefore slow.
 
+## Read all external hyperlinks for a configuration item
+Path: ConfigurationItem/{id}/Links
 
+Method: GET
+
+Expects: Guid of the configuration item
+
+Returns: [ItemLink](REST-API-Object-Model#ItemLink)[]
+
+## Create an external hyperlink for a configuration item
+Path: ItemLink
+
+Method: POST
+
+Expects: { link: [ItemLink](REST-API-Object-Model#ItemLink) } object
+
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
+
+## Delete an external hyperlink
+Path: ItemLink/{id}
+
+Method: DELETE
+
+Expects: Guid of the desired item link
+
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
+
+## Read all responsible user tokens for a configuration item
+Path: ConfigurationItem/{id}/ResponibleUsers
+
+Method: GET
+
+Expects: Guid of the configuration item
+
+Returns: [ItemResponsibility](REST-API-Object-Model#ItemResponsibility)[]
+
+## Import Excel or CSV file and return the content in an object
+Path: ConvertFileToTable
+
+Method: POST
+
+Expects: File upload
+
+Returns: string[][]
+
+First dimension of the returned array is the rows, then inside the rows the cells
+
+## Import data table and write the data
+Path: ImportDataTable
+
+Method: PUT
+
+Expects: { table: [TransferTable](REST-API-Object-Model#TransferTable), itemTypeId: Guid } object
+
+Returns: [LineMessage](REST-API-Object-Model#LineMessage)[]

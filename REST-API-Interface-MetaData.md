@@ -31,7 +31,7 @@ Path: AttributeGroup
 
 Method: POST
 
-Expects: AttributeGroup object
+Expects: { attributeGroup: AttributeGroup } object
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -60,7 +60,7 @@ Path: AttributeGroup/{id}
 
 Method: PUT
 
-Expects: Guid in the path and AttributeGroup object in the body
+Expects: Guid in the path and { attributeGroup: AttributeGroup } object in the body
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -117,7 +117,7 @@ Method: GET
 
 Expects: Guid of the desired attribute type
 
-Returns: AttributeType object
+Returns: { attributeType: AttributeType } object
 
 ### Check if attribute type can be deleted
 Path: AttributeType/{id}/CanDelete
@@ -135,7 +135,7 @@ Path: AttributeType/{id}
 
 Method: PUT
 
-Expects: Guid in the path and AttributeType object in the body
+Expects: Guid in the path and { attributeType: AttributeType } object in the body
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -164,9 +164,7 @@ Path: AttributeType/{id}/ConvertToItemType
 
 Method: PUT
 
-Expects: Guid of the attribute type in the path,
-string newItemTypeName, string colorCode, Guid connectionTypeId,
-        Position position, AttributeType[] attributeTypesToTransfer
+Expects: Guid of the attribute type in the path and { newItemTypeName: string, colorCode: string, connectionTypeId: Guid, position: number (0 = above, 1 = below), attributeTypesToTransfer: AttributeType[] } object in the body.
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -218,7 +216,7 @@ Path: ItemType
 
 Method: POST
 
-Expects: ItemType object
+Expects: { itemType: ItemType } object
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -247,7 +245,7 @@ Path: ItemType/{id}
 
 Method: PUT
 
-Expects: Guid in the path and ItemType object in the body
+Expects: Guid in the path and { itemType: ItemType } object in the body
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -293,7 +291,7 @@ Path: ConnectionType
 
 Method: POST
 
-Expects: ConnectionType object
+Expects: { connectionType: ConnectionType } object
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -322,7 +320,7 @@ Path: ConnectionType/{id}
 
 Method: PUT
 
-Expects: Guid in the path and ConnectionType object in the body
+Expects: Guid in the path and { connectionType: ConnectionType } object in the body
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -377,7 +375,7 @@ Path: ConnectionRule
 
 Method: POST
 
-Expects: ConnectionRule object
+Expects: { connectionRule: ConnectionRule } object
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 ### Read single ConnectionRule
@@ -423,7 +421,7 @@ Path: ConnectionRule/{id}
 
 Method: PUT
 
-Expects: Guid of the connection rule in the path and ConnectionRule object in the body
+Expects: Guid of the connection rule in the path and { connectionRule: ConnectionRule } object in the body
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -483,12 +481,12 @@ Expects: Guid for the desired upper and lower item type
 Returns: ConnectionRule[]
 
 ## Mappings between item types and attribute groups
-### Create [mapping between item type and attribute group](REST-API-Object-Model#ItemTypeAttributeGroupMapping)
+### Create mapping between item type and attribute group
 Path: ItemTypeAttributeGroupMapping
 
 Method: POST
 
-Expects: ItemTypeAttributeGroupMapping
+Expects: { itemTypeAttributeGroupMapping: [ItemTypeAttributeGroupMapping](REST-API-Object-Model#ItemTypeAttributeGroupMapping) } object
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
@@ -499,7 +497,7 @@ Method: GET
 
 Expects: void
 
-Returns: ItemTypeAttributeGroupMapping[]
+Returns: [ItemTypeAttributeGroupMapping](REST-API-Object-Model#ItemTypeAttributeGroupMapping)[]
 ### Count attributes depending on an item type to attribute group mapping
 Path: ItemTypeAttributeGroupMapping/group/{group}/itemType/{itemType}/CountAttributes
 

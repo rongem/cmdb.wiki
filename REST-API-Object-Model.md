@@ -120,6 +120,11 @@ Detailled information from the windows domain about a responsible user.
 * Phone: string; // Telephone number
 * Office: string; // Physical delivery address
 
+### ItemResponsibility
+Short information about responsible user token
+ * ItemId: Guid // UUID of the configuration item
+ * ResponsibleToken: string // user token of the responsible person
+
 ### Item
 Full Configuration items contain all the attributes, links, responsibilites and connections and connected items. They are for performance reasons, since it would take several roundtrips to retrieve all the data for one item. They also offer a more JavaScript like naming.
 
@@ -176,6 +181,25 @@ Informs together with the HTTP return code about the result of a message:
  * Success: bool // Whether the operation was successful or not
  * Message: string // If not successful, error information will be given here
 
+### TransferTable
+Used for importing configuration items.
+ * columns: ColumnMap[] // List of column names
+ * rows: string[][] // First dimension is rows, second is cells in row
+
+#### ColumnMap
+ * number: number // Index of the column in the table
+ * name: string // Internal name of the column
+ * caption: string // Explicit name of the column
+
+### LineMessage
+Used for returning results from import by line
+ * index: number // Line number
+ * message: string // Message for the line and subject
+ * subject: string // subject
+ * details: string // Optional: more information
+ * severity: number // 0 = info, 1 = warning, 2 = error, 3 = fatal
+
+## Search Objects
 ### Search
 The search object contains search parameters. All values are optional, but at least one value must be set.
  * NameOrValue: string // Part of an item name or attribute value to be searched for
@@ -204,6 +228,7 @@ The NeighborSearch object starts the search from a given item and follows the co
  * SearchDirection: number // -1 = upward, 0 = both, 1 = downward
  * ExtraSearch: Search // Extra search information in a Search object
 
+## History Objects
 ### HistoryEntry
  Contains changes of an object.
  * DateTime: string // Date and time when the change occured
