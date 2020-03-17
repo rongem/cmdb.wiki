@@ -210,6 +210,81 @@ Expects: Guid of the item type
 
 Returns: AttributeType[]
 
+## [Item types](REST-API-Object-Model#ItemType)
+### Create item type
+Path: ItemType
+
+Method: POST
+
+Expects: ItemType object
+
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
+
+### Read single item type
+Path: ItemType/{id}
+
+Method: GET
+
+Expects: Guid of the desired item type
+
+Returns: ItemType object
+
+### Check if item type can be deleted
+Path: ItemType/{id}/CanDelete
+
+Method: GET
+
+Expects: Guid of the desired item type
+
+Returns: bool
+
+Checks, if an item type is mapped to item types or contains item types. If there are no mappings, true is returned.
+
+### Update item type
+Path: ItemType/{id}
+
+Method: PUT
+
+Expects: Guid in the path and ItemType object in the body
+
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
+
+### Delete item type
+Path: ItemType/{id}
+
+Method: DELETE
+
+Expects: Guid
+
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
+
+### Read all item types
+Path: ItemTypes
+
+Method: GET
+
+Expects: void
+
+Returns: ItemType[]
+
+### Get all item types that can be connected als upper item type to a given item type an connection type
+Path: ItemType/ForUpper/{upper}/ConnectionType/{connType}
+
+Method: GET
+
+Expects: Guid of the upper item type and connection type
+
+Returns: ItemType[]
+
+### Get all item types that can be connected als lower item type to a given item type an connection type
+Path: ItemType/ForLower/{lower}/ConnectionType/{connType}
+
+Method: GET
+
+Expects: Guid of the lower item type and connection type
+
+Returns: ItemType[]
+
 ## [Connection types](REST-API-Object-Model#ConnectionType)
 ### Create connection type
 Path: ConnectionType
@@ -294,572 +369,157 @@ Expects: Guid of the item type
 
 Returns: ConnectionType[]
 
-## [Connection rules]()
-### 
-Path: 
+## [Connection rules](REST-API-Object-Model#ConnectionRules)
+### Create new connection rule
+Path: ConnectionRule
 
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
+Method: POST
 
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
+Expects: ConnectionRule object
 
-Expects: 
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
+### Read single ConnectionRule
+Path: ConnectionRule/{id}
 
-Returns: 
-### 
-Path: 
-
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
-
 Method: GET
-
-Expects: 
 
-Returns: 
-### 
-Path: 
+Expects: Guid of the connection rule
 
-Method: GET
+Returns: ConnectionRule object
 
-Expects: 
+### Count connections depending from this rule
+Path: ConnectionRule/{id}/Connections/Count
 
-Returns: 
-### 
-Path: 
-
 Method: GET
-
-Expects: 
 
-Returns: 
-### 
-Path: 
+Expects: Guid of the connection rule
 
-Method: GET
-
-Expects: 
+Returns: number
 
-Returns: 
-### 
-Path: 
+### Read connection rule by its content
+Path: ConnectionRule/upperItemType/{upper}/connectionType/{conn}/lowerItemType/{lower}
 
 Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
 
-Method: GET
+Expects: Guid of upper item type, connection and lower item type
 
-Expects: 
+Returns: ConnectionRule object
 
-Returns: 
-### 
-Path: 
+### Check if connection rule can be deleted
+Path: ConnectionRule/{id}/CanDelete
 
 Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
 
-Method: GET
+Expects: Guid of the connection rule
 
-Expects: 
+Returns: bool
 
-Returns: 
-### 
-Path: 
+If there are any connections depending on this rule, false will be returned.
 
-Method: GET
+### Update connection rule
+Path: ConnectionRule/{id}
 
-Expects: 
+Method: PUT
 
-Returns: 
-### 
-Path: 
+Expects: Guid of the connection rule in the path and ConnectionRule object in the body
 
-Method: GET
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
-Expects: 
+Only the numbers of maximum connections and the validation expression can be changed, item types and connection types are immutable. If changing the validation expression, and there are connections with descriptions that don't match the new validation expression, then the method fails.
 
-Returns: 
-### 
-Path: 
+### Delete connection rule
+Path: ConnectionRule/{id}
 
-Method: GET
+Method: DELETE
 
-Expects: 
+Expects: Guid of the connection rule
 
-Returns: 
-### 
-Path: 
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
+### Read all Connection rules
+Path: ConnectionRules
 
 Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
 
-Method: GET
+Expects: void
 
-Expects: 
+Returns: ConnnectionRule[]
 
-Returns: 
-### 
-Path: 
+### Read all connection rules where a given item type is involved
+Path: ConnectionRules/ForItemType/{id}
 
 Method: GET
-
-Expects: 
 
-Returns: 
-### 
-Path: 
-
-Method: GET
+Expects: Guid for the desired item type
 
-Expects: 
+Returns: ConnectionRule[]
 
-Returns: 
-### 
-Path: 
+### Read all connection rules where a given item type is in the upper position
+Path: ConnectionRules/ByUpperItemType/{id}
 
 Method: GET
 
-Expects: 
+Expects: Guid for the desired item type
 
-Returns: 
-### 
-Path: 
+Returns: ConnectionRule[]
 
-Method: GET
-
-Expects: 
-
-Returns: 
-### 
-Path: 
+### Read all connection rules where a given item type is in the lower position
+Path: ConnectionRules/ByLowerItemType/{id}
 
 Method: GET
 
-Expects: 
-
-Returns: 
-### 
-Path: 
-
-Method: GET
+Expects: Guid for the desired item type
 
-Expects: 
+Returns: ConnectionRule[]
 
-Returns: 
-### 
-Path: 
+### Read all connection rules with a given item types in the given position
+Path: ConnectionRules/ByUpperItemType/{upper}/ByLowerItemType/{lower}
 
 Method: GET
 
-Expects: 
+Expects: Guid for the desired upper and lower item type
 
-Returns: 
-### 
-Path: 
+Returns: ConnectionRule[]
 
-Method: GET
+## Mappings between item types and attribute groups
+### Create [mapping between item type and attribute group](REST-API-Object-Model#ItemTypeAttributeGroupMapping)
+Path: ItemTypeAttributeGroupMapping
 
-Expects: 
+Method: POST
 
-Returns: 
-### 
-Path: 
-
-Method: GET
+Expects: ItemTypeAttributeGroupMapping
 
-Expects: 
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
-Returns: 
-### 
-Path: 
+### Read all mappings between item type and attribute group
+Path: ItemTypeAttributeGroupMappings
 
 Method: GET
 
-Expects: 
+Expects: void
 
-Returns: 
-### 
-Path: 
+Returns: ItemTypeAttributeGroupMapping[]
+### Count attributes depending on an item type to attribute group mapping
+Path: ItemTypeAttributeGroupMapping/group/{group}/itemType/{itemType}/CountAttributes
 
 Method: GET
 
-Expects: 
+Expects: Guid of attribute group and item type
 
-Returns: 
-### 
-Path: 
+Returns: number
+### Check if mapping can be deleted
+Path: ItemTypeAttributeGroupMapping/group/{group}/itemType/{itemType}/CanDelete
 
 Method: GET
 
-Expects: 
+Expects: Guid of attribute group and item type
 
-Returns: 
-### 
-Path: 
+Returns: bool
 
-Method: GET
-
-Expects: 
+### Delete mapping between item type and attribute group
+Path: ItemTypeAttributeGroupMapping/group/{attributeGroup}/itemType/{itemType}
 
-Returns: 
-### 
-Path: 
-
-Method: GET
+Method: DELETE
 
-Expects: 
+Expects: Guid of attribute group and item type
 
-Returns: 
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)

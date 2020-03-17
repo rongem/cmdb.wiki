@@ -170,3 +170,8 @@ Full Configuration items contain all the attributes, links, responsibilites and 
  * office: string // physical delivery office of the account
  * invalidAccount: boolean // whether or not the account is found in the LDAP
 
+## Other object
+### OperationResult
+Informs together with the HTTP return code about the result of a message:
+ * Success: bool // Whether the operation was successful or not
+ * Message: string // If not successful, error information will be given here
