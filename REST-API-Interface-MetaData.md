@@ -25,7 +25,7 @@ Returns: string[]
 
 This methods looks of object or attribute names that include the given text, and returns the names or values. Can be used for auto completion.
 
-## Attribute groups
+## [Attribute groups](REST-API-Object-Model#AttributeGroup)
 ### Create Attribute group
 Path: AttributeGroup
 
