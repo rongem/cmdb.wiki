@@ -33,7 +33,7 @@ Method: POST
 
 Expects: AttributeGroup object
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Read single attribute group
 Path: AttributeGroup/{id}
@@ -62,7 +62,7 @@ Method: PUT
 
 Expects: Guid in the path and AttributeGroup object in the body
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Delete attribute group
 Path: AttributeGroup/{id}
@@ -71,7 +71,7 @@ Method: DELETE
 
 Expects: Guid
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Read all attribute groups
 Path: AttributeGroups
@@ -100,7 +100,7 @@ Expects: Guid of the item type
 
 Returns: AttributeGroup[]
 
-## Attribute types
+## [Attribute types](REST-API-Object-Model#AttributeType)
 ### Create Attribute type
 Path: AttributeType
 
@@ -108,7 +108,7 @@ Method: POST
 
 Expects: AttributeType object
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Read single attribute type
 Path: AttributeType/{id}
@@ -119,7 +119,7 @@ Expects: Guid of the desired attribute type
 
 Returns: AttributeType object
 
-### Check if [attribute type](REST-API-Object-Model#AttributeType) can be deleted
+### Check if attribute type can be deleted
 Path: AttributeType/{id}/CanDelete
 
 Method: GET
@@ -137,7 +137,7 @@ Method: PUT
 
 Expects: Guid in the path and AttributeType object in the body
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Delete attribute type
 Path: AttributeType/{id}
@@ -146,7 +146,7 @@ Method: DELETE
 
 Expects: Guid
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Count item attributes for attribute type
 Path: AttributeType/{id}/ItemAttributes/Count
@@ -166,7 +166,7 @@ Expects: Guid of the attribute type in the path,
 string newItemTypeName, string colorCode, Guid connectionTypeId,
         Position position, AttributeType[] attributeTypesToTransfer
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 This method tries to convert an attribute type into an item type. All attributes are converted to new configuration items, and a list of attribute types will be transferred to them. If it succeeds, the converted attribute type will be deleted.
 
@@ -210,7 +210,7 @@ Expects: Guid of the item type
 
 Returns: AttributeType[]
 
-## Connection types
+## [Connection types](REST-API-Object-Model#ConnectionType)
 ### Create connection type
 Path: ConnectionType
 
@@ -218,7 +218,7 @@ Method: POST
 
 Expects: ConnectionType object
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Read single connection type
 Path: ConnectionType/{id}
@@ -247,7 +247,7 @@ Method: PUT
 
 Expects: Guid in the path and ConnectionType object in the body
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Delete connection type
 Path: ConnectionType/{id}
@@ -256,7 +256,7 @@ Method: DELETE
 
 Expects: Guid
 
-Returns: OperationResult
+Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
 ### Count item connections for connection type
 Path: ConnectionType/{id}/ItemConnections/Count
@@ -294,6 +294,7 @@ Expects: Guid of the item type
 
 Returns: ConnectionType[]
 
+## [Connection rules]()
 ### 
 Path: 
 
@@ -318,7 +319,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -326,7 +327,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -334,7 +335,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -342,7 +343,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -350,7 +351,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -358,7 +359,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -366,7 +367,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -374,7 +375,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -382,7 +383,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -390,7 +391,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -398,7 +399,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -406,7 +407,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -414,7 +415,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -422,7 +423,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -430,7 +431,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -438,7 +439,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -446,7 +447,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -454,7 +455,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -462,7 +463,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -470,7 +471,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -478,7 +479,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -486,7 +487,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -494,7 +495,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -502,7 +503,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -510,7 +511,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -518,7 +519,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -526,7 +527,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -534,7 +535,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -542,7 +543,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -550,7 +551,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -558,7 +559,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -566,7 +567,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -574,7 +575,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -582,7 +583,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -590,7 +591,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -598,7 +599,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -606,7 +607,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -614,7 +615,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -622,7 +623,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -630,7 +631,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -638,7 +639,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -646,7 +647,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -654,7 +655,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -662,7 +663,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -670,7 +671,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -678,7 +679,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -686,7 +687,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -694,7 +695,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -702,7 +703,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -710,7 +711,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -718,7 +719,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -726,7 +727,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -734,7 +735,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -742,7 +743,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -750,7 +751,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -758,7 +759,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -766,7 +767,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -774,7 +775,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -782,7 +783,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -790,7 +791,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -798,7 +799,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -806,7 +807,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -814,7 +815,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -822,7 +823,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -830,7 +831,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -838,7 +839,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -846,7 +847,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
@@ -854,7 +855,7 @@ Method: GET
 Expects: 
 
 Returns: 
-## 
+### 
 Path: 
 
 Method: GET
