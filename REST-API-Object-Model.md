@@ -129,15 +129,15 @@ Full Configuration items contain all the attributes, links, responsibilites and 
  * name: string *50 // name of the configuration item, unique for each type
  * color: string *7 // color code of the item type
  * attributes: Attribute[] // list of all attributes of that item
- * connectionsToUpper: FullConnection[] // list of all connections and connected items above the current item
- * connectionsToLower: FullConnection[] // list of all connections and connected items below the current item
- * links: FullLink[] // list of all links belonging to the item
+ * connectionsToUpper: Connection[] // list of all connections and connected items above the current item
+ * connectionsToLower: Connection[] // list of all connections and connected items below the current item
+ * links: Link[] // list of all links belonging to the item
  * responsibilities: Responsibility[] // list of all responsible user tokens for the item
  * lastChange: string/Date // JavaScript style date string when the item or one of its attributes was changed
  * version: number // version of the item. Is counted up whenever the name changes
  * userIsResponsible: boolean // Whether the current user is responsible for the item or not
 
-### Attribute
+#### Attribute (Item)
  * id: Guid // UUID and primary key of the attribute
  * typeId: Guid // UUID and primary key of the attribute type
  * type: string // name of the attribute type
@@ -145,7 +145,7 @@ Full Configuration items contain all the attributes, links, responsibilites and 
  * lastChange: string/Date // JavaScript style date string when the attribute value was changed
  * version: number: // version of the attribute. Is counted up whenever the value changes
 
-### Connection (Item)
+#### Connection (Item)
  * id: Guid // UUID and primary key of the connection
  * targetId: Guid // UUID and primary key of the connected item
  * targetTypeId: Guid // UUID and primary key of the item type of the connected item
@@ -157,12 +157,12 @@ Full Configuration items contain all the attributes, links, responsibilites and 
  * ruleId: Guid // UUID and primary key of the connection rule
  * description: string // description of the connection
 
-### Link
+#### Link
  * id: Guid // UUID and primary key of the link
  * uri: string // URI the link is pointing towards
  * description: string // displayed text for the link
 
-### Responsibility
+#### Responsibility
  * name: string // display name of the account
  * account: string // (SAM) account name of the account
  * mail: string // mail address of the account
@@ -175,3 +175,55 @@ Full Configuration items contain all the attributes, links, responsibilites and 
 Informs together with the HTTP return code about the result of a message:
  * Success: bool // Whether the operation was successful or not
  * Message: string // If not successful, error information will be given here
+
+ ### HistoryEntry
+ Contains changes of an object.
+ * DateTime: string // Date and time when the change occured
+ * Scope: string // Single character flag for the scope of the change, item (I), connection (C) or attribute (A)
+ * Subject: string // Name of the subject of the change
+ * Text: string // Textual information about the change
+ * Responsible: string // User token for the user that made the change
+
+### HistoricConfigurationItem
+Contains detailled change information for a configuration item.
+ * Id: Guid // UUID of the item
+ * CurrentTypeName: String // Current name of the item type, if available
+ * activeItemPresent: bool // Whether there is an active item or not
+ * activeItem: ConfigurationItem // Present item, if available
+ * ItemChanges: HistoricItem[] // All changes of the item itself
+ * Attributes: HistoricAttribute[] // All changes to attributes of the item
+ * Connections: HistoricConnection[] // All changes to connections between this item and others
+
+#### HistoricItem
+Contains detailled change information for an attribute.
+ * TypeId: Guid // UUID of the item type
+ * TypeName: string // Name of the item type at the time of the change (may differ from the actual type name)
+ * OldName: string // Name of the item before the change
+ * NewName: string // Name of the item after the change
+ * ChangeDate: string // Date and time of the change
+ * ChangedByToken: string // User token of the person who changed the item
+
+#### HistoricAttribute
+ * Id: Guid // UUID of the attribute
+ * TypeId: Guid // UUID of the attribute type
+ * TypeName: string // Name of the attribute type at the time of change, may differ from the present type name
+ * ItemId: Guid // UUID of the configuration item
+ * OldValue: string // Value of the attribute before the change
+ * NewValue: string // Value of the attribute after the change
+ * ChangeDate: string // Date and time of the change
+ * ChangedByToken: string // User token of the person who changed the item
+
+#### HistoricConnection
+Contains detailled change information for an connection.
+ * Id: Guid // UUID of the connection
+ * TypeId: Guid // UUID of the connection type
+ * TypeName: string // Name (forward or reverse, depending on the position of the source item) of the connection type at the time of change, may differ from the present type name
+ * RuleId: Guid // UUID of the connection rule
+ * TargetItemId: Guid // UUID of the target configuration item
+ * TargetItemName: string // Name of the target configuration item at the time of change, may differ from the present name
+ * TargetItemTypeName: string // Name of the target item type at the time of change, may differ from the present name
+ * TargetItemActive: bool // Whether or not the target item is still existing
+ * Description: Description of the Connection before the change
+ * Action: What action was taken to the connection
+ * ChangeDate: string // Date and time of the change
+ * ChangedByToken: string // User token of the person who changed the item
