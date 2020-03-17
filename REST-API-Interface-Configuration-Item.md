@@ -137,3 +137,45 @@ Expects: Guid of the configuration item
 Returns: [HistoricConfigurationItem](REST-API-Object-Model#HistoricConfigurationItem)[]
 
 This is the detailled format for changes.
+
+## Read all configuration items
+Path: ConfigurationItems
+
+Method: GET
+
+Expects: void
+
+Returns: ConfigurationItem[]
+
+## Read given configuration items and return them with all related data
+Path: ConfigurationItem/{itemId}/Full
+
+Method: GET
+
+Expects: Comma separated list if Guids of the desired configuration items
+
+Returns: [Item](REST-API-Object-Model#Item)[]
+
+## Read given configuration items and return them with all related data
+Path: ConfigurationItems/Search
+
+Method: POST
+
+Expects: [Search](REST-API-Object-Model#Search) object in the body
+
+Returns: ConfigurationItem[]
+
+This method returns only the configuration items themselves and is therefore fast.
+
+## Read given configuration items and return them with all related data
+Path: ConfigurationItems/Search/Full
+
+Method: POST
+
+Expects: [Search](REST-API-Object-Model#Search) object in the body
+
+Returns: [Item](REST-API-Object-Model#Item)[]
+
+This method returns full items with all related data and is therefore slow.
+
+

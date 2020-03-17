@@ -176,7 +176,35 @@ Informs together with the HTTP return code about the result of a message:
  * Success: bool // Whether the operation was successful or not
  * Message: string // If not successful, error information will be given here
 
- ### HistoryEntry
+### Search
+The search object contains search parameters. All values are optional, but at least one value must be set.
+ * NameOrValue: string // Part of an item name or attribute value to be searched for
+ * ItemType: Guid // UUID of the item type to search for
+ * Attributes: SearchAttribute[] // Attributes to be searched for
+ * ConnectionsToUpper: SearchConnection[] // Connection prototypes that an item must have to be found. Item type must be set for this to work.
+ * ConnectionsToLower: SearchConnection[] // Connection prototypes that an item must have to be found. Item type must be set for this to work.
+ * ResponsibleToken: string // User token that must be responsible in item to be found
+
+#### SearchAttribute
+A search attribute searches for attribute values
+ * AttributeTypeId: Guid // UUID of the attribute type that is searched for. This value must be provided.
+ * AttributeValue: string // part of the attribute value the item must contain. Leading ! means not, so if you look for an attribute that doesn't match, use this.
+
+#### SearchConnection
+The search connection uses prototypes of connection informations.
+ * ConnectionType: Guid // UUID of the connection type that is searched for. This value must be provided
+ * ConfigurationItemType: Guid // UUID of the configuration item type that is connected via the given connection type. This value is optional.
+ * Count: string // Enumeration: '0' means no connection, '1' means exactly one connection, '1+' means at least one connection, '2+' means more than one connection. This value must be provided.
+
+### NeighborSearch
+The NeighborSearch object starts the search from a given item and follows the connections.
+ * SourceItem: Guid // UUID of the source item from where the search is started
+ * ItemType: Guid // UUID of the item type that is searched for
+ * MaxLevels: number // Number of connections (hops) away from the source item that must not be exceeded
+ * SearchDirection: number // -1 = upward, 0 = both, 1 = downward
+ * ExtraSearch: Search // Extra search information in a Search object
+
+### HistoryEntry
  Contains changes of an object.
  * DateTime: string // Date and time when the change occured
  * Scope: string // Single character flag for the scope of the change, item (I), connection (C) or attribute (A)

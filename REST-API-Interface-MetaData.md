@@ -139,6 +139,8 @@ Expects: Guid in the path and AttributeType object in the body
 
 Returns: [OperationResult](REST-API-Object-Model#OperationResult)
 
+Updating the validation expression will lead to a check of current attribute values. If one or more attribute values don't match the validation expression, the update fails.
+
 ### Delete attribute type
 Path: AttributeType/{id}
 
