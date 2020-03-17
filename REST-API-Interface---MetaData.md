@@ -119,7 +119,7 @@ Expects: Guid of the desired attribute type
 
 Returns: AttributeType object
 
-### Check if attribute type can be deleted
+### Check if [attribute type](REST-API-Object-Model#AttributeType) can be deleted
 Path: AttributeType/{id}/CanDelete
 
 Method: GET
