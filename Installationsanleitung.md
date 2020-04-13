@@ -18,19 +18,20 @@ Verwenden Sie einen Internet Information Server und deployen Sie das kompilierte
 
 ## 3. Frontend-Installation
 
-Verwenden Sie einen beliebigen Web-Server für das Angular-Projekt CMDB. Der IIS für das Backend darf verwendet werden, Sie können aber auch einen anderen Server einsetzen. CORS funktioniert mit der Anwendung.
+Verwenden Sie einen beliebigen Web-Server für das Angular-Projekt CMDB. Der IIS für das Backend darf verwendet werden, Sie können aber auch einen anderen Server einsetzen. CORS funktioniert mit der Anwendung, weil das Backend sich darum kümmert.
 
 Falls Sie nicht mit Angular vertraut sind, hier eine Kurzanleitung:
 
 1. Installieren Sie NodeJS auf Ihrer Entwicklungsmaschine.
-2. Starten Sie eine Eingabeaufforderung im Verzeichnis ng-cmdb
+2. Starten Sie eine Eingabeaufforderung im Verzeichnis ng-frontend
 3. Führen Sie 'npm install' aus. Für diesen Befehl wird eine Internetverbindung benötigt.
-4. Führen Sie 'ng build --prod' aus. Für die automatische englische Übersetzung geben Sie '--configuration=production,en' statt '--prod' ein.
-5. Kopieren Sie die Dateien aus dem Verzeichnis 'dist' auf den Web-Server in das entsprechende Verzeichnis.
-6. Konfigurieren Sie den Web-Server so, dass der HTTP-Fehler 404 auf index.html umgeleitet wird
-7. Passen Sie in der Datei 'asset/config/config.production.json' die URL an, mit der das Backend erreicht werden soll.
-8. Testen Sie, ob die Anwendung startet, indem Sie die URL für das Frontend aufrufen.
-9. Erzeugen Sie mindestens einen Benutzer in der Rolle Administrator, so dass die Sicherheitsmechanismen wirksam werden.
+4. Führen Sie 'ng build backend-access --prod' aus.
+5. Führen Sie 'ng build --prod' aus. Für die automatische englische Übersetzung geben Sie '--configuration=production,en' statt '--prod' ein.
+6. Kopieren Sie die Dateien aus dem Verzeichnis 'dist/cmdb' auf den Web-Server in das entsprechende Verzeichnis.
+7. Konfigurieren Sie den Web-Server so, dass der HTTP-Fehler 404 auf index.html umgeleitet wird
+8. Passen Sie in der Datei 'asset/config/config.production.json' die URL an, mit der das Backend erreicht werden soll.
+9. Testen Sie, ob die Anwendung startet, indem Sie die URL für das Frontend aufrufen.
+10. Erzeugen Sie mindestens einen Benutzer mit der Rolle Administrator, so dass die Sicherheitsmechanismen wirksam werden.
 
 Die Anwendung ist vollständig in Deutsch geschrieben, kann aber mit dem Angular-Werkzeug i18n internationalisiert werden. Eine englische Übersetzung aller Begriffe ist in den i18n-Attributen enthalten.
 
