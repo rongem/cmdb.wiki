@@ -78,7 +78,7 @@ The configuration item is the main object in the CMDB. Everything is connected t
 * ItemType: Guid; // Foreigh key for the item type
 * TypeName?: string; // Name of the item type that belongs to the id referenced with the foreign key. Filled for convenience when retrieving item data.
 * ItemName: string; *50 // Name of the item. Must be unique per item type. Max. 50 characters
-* ItemLastChange: Date; // Last change of the item, one of its attributes or connections.
+* ItemLastChange: number; // Last change time of the item in Unix ticks, one of its attributes or connections.
 * ItemVersion: number; // The version of the item. Every change of the name increments this by one. Start with 0.
 * ResponsibleUsers?: string[]; // Array with the user tokens responsible for the item. Filled for convenience when retrieving item data.
 
@@ -90,7 +90,7 @@ An attribute is a property of an item. Each item can have only one attribute of 
 * AttributeTypeId: Guid; // Foreign key of the attribute type the attribute is of
 * AttributeTypeName: string; // Name of the attribute type. Filled for convenience when retrieving the attribute
 * AttributeValue: string; *100 // Value of the attribute.
-* AttributeLastChange: Date; // Date of the last change of the attribute
+* AttributeLastChange: number; // Date and time of the last change of the attribute in Unix ticks
 * AttributeVersion: number; // Starting from 0 the version of the attribute value. Each change increments this value by 1.
 
 ### Connection
@@ -138,7 +138,7 @@ Full Configuration items contain all the attributes, links, responsibilites and 
  * connectionsToLower: Connection[] // list of all connections and connected items below the current item
  * links: Link[] // list of all links belonging to the item
  * responsibilities: Responsibility[] // list of all responsible user tokens for the item
- * lastChange: string/Date // JavaScript style date string when the item or one of its attributes was changed
+ * lastChange: number // Unix ticks of date and time when the item or one of its attributes was changed
  * version: number // version of the item. Is counted up whenever the name changes
  * userIsResponsible: boolean // Whether the current user is responsible for the item or not
 
@@ -147,7 +147,7 @@ Full Configuration items contain all the attributes, links, responsibilites and 
  * typeId: Guid // UUID and primary key of the attribute type
  * type: string // name of the attribute type
  * value: string // attribute value
- * lastChange: string/Date // JavaScript style date string when the attribute value was changed
+ * lastChange: number // Unix ticks of the date and time when the attribute value was changed
  * version: number: // version of the attribute. Is counted up whenever the value changes
 
 #### Connection (Item)
@@ -231,7 +231,7 @@ The NeighborSearch object starts the search from a given item and follows the co
 ## History Objects
 ### HistoryEntry
  Contains changes of an object.
- * DateTime: string // Date and time when the change occured
+ * DateTime: number // Date and time in Unix ticks when the change occured
  * Scope: string // Single character flag for the scope of the change, item (I), connection (C) or attribute (A)
  * Subject: string // Name of the subject of the change
  * Text: string // Textual information about the change
@@ -253,7 +253,7 @@ Contains detailled change information for an attribute.
  * TypeName: string // Name of the item type at the time of the change (may differ from the actual type name)
  * OldName: string // Name of the item before the change
  * NewName: string // Name of the item after the change
- * ChangeDate: string // Date and time of the change
+ * ChangeDate: number// Date and time in Unix ticks of the change
  * ChangedByToken: string // User token of the person who changed the item
 
 #### HistoricAttribute
@@ -263,7 +263,7 @@ Contains detailled change information for an attribute.
  * ItemId: Guid // UUID of the configuration item
  * OldValue: string // Value of the attribute before the change
  * NewValue: string // Value of the attribute after the change
- * ChangeDate: string // Date and time of the change
+ * ChangeDate: number// Date and time in unix ticks of the change
  * ChangedByToken: string // User token of the person who changed the item
 
 #### HistoricConnection
@@ -278,5 +278,5 @@ Contains detailled change information for an connection.
  * TargetItemActive: bool // Whether or not the target item is still existing
  * Description: Description of the Connection before the change
  * Action: What action was taken to the connection
- * ChangeDate: string // Date and time of the change
+ * ChangeDate: number // Date and time in unix ticks of the change
  * ChangedByToken: string // User token of the person who changed the item
