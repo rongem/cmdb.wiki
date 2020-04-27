@@ -1,4 +1,4 @@
-# Project descriptions
+# Project overview
 ## Branches
 The repository holds two branches. The 'master' branch is the development branch, that is not necessarily working at every point of time. The 'production' branch holds the tested and production ready projects.
 
