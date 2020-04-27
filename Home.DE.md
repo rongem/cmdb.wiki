@@ -36,11 +36,9 @@ Die CMDB wurde systematisch als konf&ouml;deratives System gestaltet. So kann je
 
 &Uuml;ber eine SOAP-API k&ouml;nnen beliebige Programme auf die Daten zugreifen, und alle Funktionen inklusive der administrativen ausf&uuml;hren. Die Sicherheitsmechanismen greifen auf dem Applikationsserver, d. h. es k&ouml;nnen auch &uuml;ber SOAP nur die Aktionen ausgef&uuml;hrt werden, f&uuml;r die der aufrufende Benutzer berechtigt ist. Die Authentifizierung erfolgt &uuml;ber HTTP mit Windows-Benutzern aus der Dom&auml;ne.
 
-Es existieren Addons zur Synchronisation mit VMware, mit HP c7000 Blade Enclosures und HPE OneView Systemen f&uuml;r Synergy. Diese erm&ouml;glichen, Configuration Items automatisiert anpassen zu lassen, setzen daf&uuml;r aber ein bestimmtes Datenmodell voraus, das sie jedoch selbst erzeugen.
+Es existierten Addons zur Synchronisation mit VMware, mit HP c7000 Blade Enclosures und HPE OneView Systemen f&uuml;r Synergy. Diese erm&ouml;glichten, Configuration Items automatisiert anpassen zu lassen, setzten daf&uuml;r aber ein bestimmtes Datenmodell voraus, das sie jedoch selbst erzeugen. Mangels Zugriff auf entsprechende Datenquellen kann ich diese Komponenten nicht mehr pflegen und habe sie entfernt.
 
-Zudem existiert ein Windows-Client namens RZ-Manager, der auf vorgegebene Datenstrukturen und Prozesse aufsetzt und zeigt, welche M&ouml;glichkeiten mit dem System sonst noch bestehen. Auch dieser setzt das genannte Datenmodell voraus.
-
-Nur der RZ-Manager ist derzeit Bestandteil des Quellcodes, die anderen AddOns werden aber nach und nach ver&ouml;ffentlicht.
+Zudem existiert ein Windows-Client namens RZ-Manager, der auf vorgegebene Datenstrukturen und Prozesse aufsetzt und zeigt, welche M&ouml;glichkeiten mit dem System sonst noch bestehen. Auch dieser setzt das genannte Datenmodell voraus. Der RZ-Manager wird nicht weiter gepflegt und deshalb aus dem Produktionszweig entfernt.
 
 ## Voraussetzungen
 
