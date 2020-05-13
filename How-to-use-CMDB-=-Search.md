@@ -6,4 +6,4 @@ Connections can be searched for a special type or - if there is more than one it
 
 Finally you can choose to find only configuration items that you are responsible for. It is willingly impossible to find other responsiblities.
 
-You must set at least one search parameter to execute a search. If you do this, a result list will be displayed, or an error message if no configuration item meets all of your criteriae.
+You must set at least one search parameter to execute a search. If you do this, a [result list](How-to-use-CMDB-=-Search-results) will be displayed, or an error message if no configuration item meets all of your criteriae.
