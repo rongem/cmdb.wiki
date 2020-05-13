@@ -58,6 +58,6 @@ The data will be saved in a Microsoft SQL Server database, which must be version
 
 The Angular frontend for the CMDB has been completely finished.
 
-Since ASP.NET Webforms is dead, I decided to move away from it completely step by step. The ASP.NET REST service that is still the core of the application, but will be removed by a NodeJS system. Also the WPF app Datacenter-Managar, which is an addon to the CDMB, will be ported to Angular.
+Since ASP.NET Webforms is dead, I decided to move away from .NET Framework completely step by step. The ASP.NET REST service that is still the core of the application, but will be removed by a NodeJS system. Also the WPF app Datacenter-Managar, which is an addon to the CDMB, will be ported to Angular.
 
 The database will be ported to PostgreSQL together with the development of the NodeJS server app.
