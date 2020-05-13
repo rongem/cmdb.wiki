@@ -6,6 +6,6 @@ The whole list allows you to display attributes or connections as extra columns.
 
 ![Full result list](fullresults.png)
 
-If you select at least two items, a multi-edit button is being displayed on the left. With that button, you can edit multiple item attributes, links or connections at the same time.
+If you select at least two items, a multi-edit button is being displayed on the left. With that button, you can [edit multible items'](../How-to-use-CMDB-=-Editing-multiple-items) attributes, links or connections at the same time.
 
 ![Mulitple items selected](multiselect.png)
