@@ -26,3 +26,10 @@ Deprecated. This .NET Framework 4.8 library abstracts the backend access from th
 
 ### RZ-Manager
 Deprecated. This WPF project was an alternative frontend that gives a more comprehensive approach for asset and data center management.
+
+## Project relationships
+
+![CMDB connectors](cmdb-connectors.png)
+
+This picture illustrates the relationships between the projects.
+
