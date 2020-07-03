@@ -19,7 +19,7 @@ An Angular 9 library project that abstracts the backend access from the presenta
 The Angular 9 application project with the frontend for the CMDB. The generic approach may be a bit hard to understand, but gives great flexibility of design.
 
 ### [ng-frontend/dcman](../Project-DCMan)
-An Angular 9 alternative frontend that gives a more comprehensive approach for asset and data center management. Search functionality will be added in a while.
+An Angular 9 alternative frontend that gives a more comprehensive approach for asset and data center management.
 
 ### CmdbSoapClient
 Deprecated. This .NET Framework 4.8 library abstracts the backend access from the presentation layer for WPF projects and holds some useful tools like caching meta data.
