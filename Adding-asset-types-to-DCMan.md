@@ -1,7 +1,5 @@
 # Adding asset types to programm code
-The data model is easily configurable and expandable, since it is mostly generic. The names and color codes are stored in the `/src/assets/config`/settings.json. Just change any name or color as it suits your needs.
-
-A translation is easily possible with the [Angular i18n](https://angular.io/guide/i18n) modules. Every text is tagged inside the project.
+The data model is easily configurable and expandable, since it is mostly generic. The names and color codes are stored in the `/src/assets/config`/settings.json. Just change any name or color as it suits your needs. The names are used within the application whenever possible, so translation of these will take place immediately. A translation of the other text in the application UI is easily possible with the [Angular i18n](https://angular.io/guide/i18n) modules. Every text is already tagged i18n inside the project.
 
 If you want to add your own item types or attributes, you also need to change the following files in the folder `/src/app/shared/objects/appsettings`:
 * `app-object.model.ts` contains alle the names that are expected to be presend in the setting.json.
