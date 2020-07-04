@@ -7,7 +7,7 @@ Even though the CMDB comes with no data model at all, the DCMan needs a data mod
 
 The base types are rooms and models. Rooms have a building name attribute and can hold racks. Models are used for every physical asset type. Additional to the model and manufacturer name and the name of the target asset type, depending on the asset type it holds information about the size of the model, e. g. height units for a rack.
 
-Racks can hold rack mountable assets, which are rack server hardware, blade enclosures, network switches and many more. You can easily [add more types in the program code](../add-asset-types-to-dcman).
+Racks can hold rack mountable assets, which are rack server hardware, blade enclosures, network switches and many more. You can easily [add more types in the program code](add-asset-types-to-dcman).
 
 Blade enclosures have front side and back side slots. Front side slots hold blade server hardware or storage blades, back side slots hold network switches (interconnects) or blade appliances like management modules.
 
