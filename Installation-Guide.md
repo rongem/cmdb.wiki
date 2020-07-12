@@ -6,7 +6,7 @@ Create a database on an MS SQL Server somewhere in your network. Version 2012 or
 
 Use the Visual Studio Schema comparison from the database project context menu to create the tables and stored procedures.
 
-The application`s user - which can be a computer account - doesn`t need data writer rights, it only must be able to execute all stored procedures.
+The application's user - which can be a computer account - doesn't need data writer rights, it only must be able to execute all stored procedures.
 
 ## 2. Backend setup
 Use an IIS and deploy the compiled CMDB project to a directory of your choice. Create an application that is able to run ASP.NET version 4.8 and enable Windows Authentication on the directory. The application pool user needs a login in the database. Change the web.config file to adjust the connection string.
