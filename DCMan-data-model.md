@@ -13,6 +13,35 @@ Blade enclosures have front side and back side slots. Front side slots hold blad
 
 Blade and rack server hardware can have provisionable systems like servers, bare metal hypervisors or software appliances (like a firewall or a NAS system).
 
+## Item types
+### Basic types
+The basic types are **Rooms** and **Models**.
+
+### Assets
+The only non mountable asset type is the **rack**. Every other asset type is being mounted directly into a rack or into a container that is mounted into a rack.
+
+#### Rack mountables
+* **Rack server hardware** can hold a provisionable system.
+* **Blade enclosures** are containers for enclosure mountables.
+* **Backup systems** represent a class of hardware storage for backing up data, like tape drives or virtual tape libraries.
+* **Hardware appliances** are complete systems that offer a service. There are lots of examples, like network appliances for DHCP and DNS, firewall systems or enterprise search providers.
+* A **Network switch** connects different network devices or acts as routing device
+* **Power distribution units** (PDU) connect to high voltage power lines and split it up to provide electricity for devices inside a rack.
+* **Storage area network (SAN) switches** are the fibre channel (FC) equivalent for network switches
+* **Storage systems** represent big devices offering a huge amount of hard drive space to a SAN or as a NAS.
+
+#### Enclosure mountables
+* **Blade server hardware** can hold a provisionable system and is mounted from the front end of a blade enclosure.
+* **Store blades** provide lots of hard drives for blade server hardware in the same enclosure. They are mounted from the front side of a blade enclosure
+* **Blade appliances** are special managing devices that manage a blade enclosure. They are mounted from the back side of a blade enclosure.
+* **Blade interconnects** are network switches that connect blade enclosures to network or SAN switches or tie two enclosures together. They are mounted from the back side of a blade enclosure.
+
+### Provisionable systems
+Provisionable systems are being installed into server hardware.
+* **Servers** are installed versions of an operating system, like Linux oder Windows Server.
+* **Bare metal hypervisors** are installable hypervisors that don't need an operations system, e. g. VMware ESX. Bare metal hyperscalers are not yet implemented, but can be seen as a part of this item class.
+* **Software appliances** are black box systems providing a specific service and are installed into a standard server hardware. Examples are firewall or NAS systems.
+
 ## Attributes
 ### Hardware attributes
 Hardware attributes are added to all kind of hardware assets. Since most attributes have been moved to the model item type, the only resisual hardware attribute is the **serial number**.
