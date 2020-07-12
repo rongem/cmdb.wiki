@@ -13,5 +13,30 @@ Blade enclosures have front side and back side slots. Front side slots hold blad
 
 Blade and rack server hardware can have provisionable systems like servers, bare metal hypervisors or software appliances (like a firewall or a NAS system).
 
+## Attributes
+### Hardware attributes
+Hardware attributes are added to all kind of hardware assets. Since most attributes have been moved to the model item type, the only resisual hardware attribute is the **serial number**.
+
+### Model attributes
+Model attributes are properties of models. Inside DCMan they differ for different groups of asset:
+* **Target type name** describes the item type name that the model is being used for. This attribute must be set to have a valid model, and it determines the other attributes, except manufacturer.
+* **Manufacturer** depicts the manufacturer of all the models. Since the name of the model must be unique also across different target types and manufacturers, this may lead to a more complex model description.
+* **Height** and **Width** are attributes for blade enclosures and enclosure front end mountables only. In enclosures they hold the number of enclosure (front end) bays in vertical and horizontal direction. In enclosure mountable types the represent the number of bays that are used while mounting.
+* **Backside slots** are the number of additional slots on the back side of blade enclosures, where things like management blades or network switches might be added.
+* **Height units** are for racks and rack mountable item types. In racks this holds the number of total height units, from bottom as number 1 to top as maximum.
+
+### Network attributes
+They are not used inside the DCMan application and exist for possible extensions like connectors only. Maybe they will be moved there later.
+
+They are added to every asset type and to all provisionable systems.
+* **Host name** represents the DNS name of the item.
+* **IP address** hold one ore more IP addresses, separated by comma of necessary.
+
+### Room attributes
+The only room attribute is the **building name**, and it is added to rooms only.
+
+### Status attributes
+The only attribute in here is the **status**, which shows the lifecycle position of an arbitrary asset.
+
 ## First run
 When running the DCMan for the first time, you must use credentials with the admin role in the CMDB backend. At every startup, DCMan compares the data model present in the CMDB with its own data model, and if necessary, it creates all the meta data it needs. For subsequent starts credentials with editor role suffice.
