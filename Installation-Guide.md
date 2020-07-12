@@ -26,4 +26,4 @@ If you are unfamiliar with angular:
 9. Test the URL for your front end.
 10. Create one or more users with the role Administrator so that the security mechanisms take place.
 
-The GUI is in German, but prepared for translating. An English translation for every phrase is enclosed in i18n attributes. Use Angular i18n features to create your own localized version.
+The GUI of cmdb is in German, but prepared for translating. An English translation for every phrase is enclosed in i18n attributes. Use Angular i18n features to create your own localized version. DCMan is complete English.
