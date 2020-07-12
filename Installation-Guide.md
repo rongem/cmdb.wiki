@@ -19,8 +19,8 @@ If you are unfamiliar with angular:
 2. Start a shell in the directory ng-frontend.
 3. Run 'npm install'. Internet access is required for that step.
 4. Run 'ng build backend-access --prod'
-5. Run 'ng build --prod' for cmdb; if you want to use the provided English translation, use --configuration=production,en instead of --prod
-6. Take the files from the dist/cmdb folder and put them to the directory of your choice in the web server
+5. Run 'ng build --prod cmdb' for cmdb or 'ng build --prod dcman' for DCMan; if you want to use the provided English translation, use --configuration=production,en instead of --prod
+6. Take the files from the dist/cmdb or dist/dcman folder and put them to the directory of your choice in the web server. Both applications can be run side by side.
 7. Redirect 404 errors to index.html
 8. Edit the file 'assets/config/config.production.json' and adjust the backend url to the backend on IIS.
 9. Test the URL for your front end.
