@@ -34,11 +34,11 @@ Es gibt drei Rollen: Administratoren, Editoren und Leser. Administrationsrechte 
 
 Die CMDB wurde systematisch als konf&ouml;deratives System gestaltet. So kann jedes Item mit Hyperlinks versehen werden, um in anderen Systemen (z. B. einem Wiki) weitere Informationen abzulegen und diese schnell zu erreichen. Auch ist jedes Objekt &uuml;ber einen Link eindeutig adressierbar und kann somit in anderen Systemen verlinkt werden.
 
-&Uuml;ber eine SOAP-API k&ouml;nnen beliebige Programme auf die Daten zugreifen, und alle Funktionen inklusive der administrativen ausf&uuml;hren. Die Sicherheitsmechanismen greifen auf dem Applikationsserver, d. h. es k&ouml;nnen auch &uuml;ber SOAP nur die Aktionen ausgef&uuml;hrt werden, f&uuml;r die der aufrufende Benutzer berechtigt ist. Die Authentifizierung erfolgt &uuml;ber HTTP mit Windows-Benutzern aus der Dom&auml;ne.
+&Uuml;ber eine REST-API k&ouml;nnen beliebige Programme auf die Daten zugreifen, und alle Funktionen inklusive der administrativen ausf&uuml;hren. Die Sicherheitsmechanismen greifen auf dem Applikationsserver, d. h. es k&ouml;nnen auch &uuml;ber REST nur die Aktionen ausgef&uuml;hrt werden, f&uuml;r die der aufrufende Benutzer berechtigt ist. Die Authentifizierung erfolgt &uuml;ber HTTP mit Windows-Benutzern aus der Dom&auml;ne.
 
 Es existierten Addons zur Synchronisation mit VMware, mit HP c7000 Blade Enclosures und HPE OneView Systemen f&uuml;r Synergy. Diese erm&ouml;glichten, Configuration Items automatisiert anpassen zu lassen, setzten daf&uuml;r aber ein bestimmtes Datenmodell voraus, das sie jedoch selbst erzeugen. Mangels Zugriff auf entsprechende Datenquellen kann ich diese Komponenten nicht mehr pflegen und habe sie entfernt.
 
-Zudem existiert ein Windows-Client namens RZ-Manager, der auf vorgegebene Datenstrukturen und Prozesse aufsetzt und zeigt, welche M&ouml;glichkeiten mit dem System sonst noch bestehen. Auch dieser setzt das genannte Datenmodell voraus. Der RZ-Manager wird nicht weiter gepflegt und deshalb aus dem Produktionszweig entfernt.
+Zudem existiert ein Angular-Client namens DCMan (DataCenter Manager), der auf vorgegebene Datenstrukturen und Prozesse aufsetzt und zeigt, welche M&ouml;glichkeiten mit dem System sonst noch realisierbar sind. Auch dieser setzt ein Datenmodell voraus.
 
 ## Voraussetzungen
 
@@ -48,8 +48,6 @@ Zur Speicherung der Daten wird eine MS SQL Server Datenbank ab Version 2012 ben&
 
 ## Ausblick
 
-Die Benutzeroberfl&auml;che der CMDB wurde mit Angular realisiert.
+Weil ASP.NET Webforms von Microsoft nicht mehr unterst&uuml;tzt werden, habe ich mich entschieden, Schritt f&uuml;r Schritt vollst&auml;ndig weg von dieser Technologie zu entwickeln. Der ASP.NET Rest Service bleibt als Kern bestehen, bis die Anwendung durch eine NodeJS-Anwendung abgel&ouml;st wird. Die NodeJS wird für den Kubernetes-Standard entwickelt, so dass sie in der Cloud betreibbar ist.
 
-Weil ASP.NET Webforms von Microsoft nicht mehr unterst&uuml;tzt werden, habe ich mich entschieden, Schritt f&uuml;r Schritt vollst&auml;ndig weg von dieser Technologie zu entwickeln. Der ASP.NET Rest Service bleibt als Kern bestehen, bis die Anwendung durch eine NodeJS-Anwendung abgel&ouml;st wird. Au&szlig;erdem wird das CMDB-Addon RZ-Manager, das auf Basis von WPF programmiert wurde, ebenfalls nach Angular portiert.
-
-Die Datenbank wird im Zuge der NodeJS-Entwicklung auf PostgreSQL umgestellt.
+Die Datenbank wird im Zuge der NodeJS-Entwicklung auf MongoDB umgestellt.
