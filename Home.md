@@ -44,7 +44,7 @@ The system has a full featured SOAP and REST API, so any other programm can acce
 
 I created addons that scan VMware vCenter, HP c7000 blade enclosures and HPE OneView systems for Synergy systems. These are able to synchronise configuration items with the scanned systems. The data model that is needed for the addons will be automatically created when you connect them to the CMDB. But since I have no longer access to test systems, they are no longer production ready and therefor remove.
 
-There is a Windows client called datacenter manager (RZ-Manager in German, the UI language is German, too), which also requires a data model that will be automatically configured in the CMDB once you connect it. It also shows that the CMDB can be used with an extra layer that provides value restrictions and even workflows. It is no longer production ready and therefor removed.
+There is an Angular client called datacenter manager (DCMan), which also requires a data model that will be automatically configured in the CMDB once you connect it. It also shows that the CMDB can be used with an extra layer that provides value restrictions and even workflows. It is no longer production ready and therefor removed.
 
 An Angular frontend is accessing the CMDB over the REST API. It brings a modern, responsive UI, superseeding the old ASP.NET UI that is being removed.
 
@@ -58,6 +58,6 @@ The data will be saved in a Microsoft SQL Server database, which must be version
 
 The Angular frontend for the CMDB has been completely finished.
 
-Since ASP.NET Webforms is dead, I decided to move away from .NET Framework completely step by step. The ASP.NET REST service that is still the core of the application, but will be removed by a NodeJS system. Also the WPF app Datacenter-Managar, which is an addon to the CDMB, will be ported to Angular.
+Since ASP.NET Webforms is dead, I decided to move away from .NET Framework completely step by step. The ASP.NET REST service that is still the core of the application, but will be removed by a NodeJS system. This system will be designed as a containerized app, so you can run it on any Kubernetes cloud.
 
-The database will be ported to PostgreSQL together with the development of the NodeJS server app.
+The database will be ported to MongoDB together with the development of the NodeJS server app. 
