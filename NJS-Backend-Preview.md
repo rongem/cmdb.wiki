@@ -2,7 +2,6 @@
 The new NodeJS backend is under development yet, but it will have new features listed below:
 * The REST API is now fully in JavaScript style, all properties are starting lower case
 * All REST API calls that manipulate data use a web sockets extension that enables clients to listen to changes of others
-* A new GraphQL API is being added.
 * A new user model will take place. NTLM authentication is still an option, but there will be more authentication methods.
 * Users are being logged while visiting, so you will also see readers and the time of the last visit.
 * The search interface will be overhauled, so no need to use post methods for getting data any more
