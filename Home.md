@@ -58,6 +58,4 @@ The data will be saved in a Microsoft SQL Server database, which must be version
 
 The Angular frontend for the CMDB has been completely finished.
 
-Since ASP.NET Webforms is dead, I decided to move away from .NET Framework completely step by step. The ASP.NET REST service that is still the core of the application, but will be removed by a NodeJS system. This system will be designed as a containerized app, so you can run it on any Kubernetes cloud.
-
-The database will be ported to MongoDB together with the development of the NodeJS server app. 
+Since ASP.NET Webforms is dead, I decided to move away from .NET Framework completely step by step. The ASP.NET REST service that is still the core of the application, but will be removed by a NodeJS system. This system will be designed as a containerized app, so you can run it on any Kubernetes cloud. The database will be ported to MongoDB together with the development of the NodeJS server app. I recently published a preview version of mongodb to the production branch. It is not feature complete yet, but you can migrate data to it with a migration tool, edit data and meta data and search items.
