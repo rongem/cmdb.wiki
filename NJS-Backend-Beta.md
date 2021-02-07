@@ -1,5 +1,5 @@
 # NJS (=NodeJS & Express) backend
-The new NodeJS backend is now at alpha stage. It will have new features listed below:
+The new NodeJS backend is now at beta stage. It will have new features listed below:
 * The REST API is now fully in JavaScript style, all properties are starting lower case
 * All REST API calls that manipulate data (except bulk import) use a web sockets extension that enables clients to listen to changes of others
 * A new user model will take place. NTLM authentication is still an option, but JWT is now the preferred authentication methods.
@@ -20,6 +20,7 @@ The new NodeJS backend is now at alpha stage. It will have new features listed b
    * GET AttributeType/{id}/Attributes
    * GET ConfigurationItem/{id}/Links
    * GET ConfigurationItem/{id}/ResponsibleUsers
+   * GET ConfigurationItem/{id}/History/Objects
    * PUT Connection/{id}
 * New functions are added:
    * GET ConfigurationITems?page={number}: will retrieve alle configuration items, but with a paging mechanism. The query param page with a minimum of 1 will deliver the desired page of a maximum of 1000 items. The total number of items is also returned.
