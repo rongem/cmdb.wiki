@@ -48,8 +48,5 @@ Zur Speicherung der Daten wird eine MS SQL Server Datenbank ab Version 2012 ben&
 
 ## Ausblick
 
-Weil ASP.NET Webforms von Microsoft nicht mehr unterst&uuml;tzt werden, habe ich mich entschieden, Schritt f&uuml;r Schritt vollst&auml;ndig weg von dieser Technologie zu entwickeln. Der ASP.NET Rest Service bleibt als Kern bestehen, bis die Anwendung durch eine NodeJS-Anwendung abgel&ouml;st wird. Die NodeJS wird für den Kubernetes-Standard entwickelt, so dass sie in der Cloud betreibbar ist.
+Das NodeJS / Express und MongoDB Backend ist fertiggestellt und sorgfältigem Unit testing unterzogen worden. Das Migrationstool wird demnächst fertiggestellt, danach die Angular Frontends auf das neue Backend umgestellt. Im Anschluss wird die Anwendung für Containerisierung vorbereitet, so dass sie auf jeder Kubernetes Cloud lauffähig ist.
 
-Die Datenbank wird im Zuge der NodeJS-Entwicklung auf MongoDB umgestellt.
-
-Aktuell habe ich eine unfertige Version des NodeJS-Backends in den Produktionszweig eingestellt. Es existiert ein Migrations-Tool, um die Daten aus dem alten in das neue System zu übertragen, und man kann Daten und Metadaten editieren und suchen.
