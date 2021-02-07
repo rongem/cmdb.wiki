@@ -27,7 +27,7 @@ The new NodeJS backend is now at beta stage. It will have new features listed be
    * GET Connections?page={number}: will return all connections with a paging mechanism that works the same.
    * PUT Connection/{id}/Description changes just the connection description, since the other properties are immutable
 * The application will be cloud native, i. e. there will be a Kubernetes container built around.
-* All messages are stored in separate files. The native language is English, and a German translation for messages will be provided soon. You may add your own translation.
+* All messages are stored in separate files. The native language is English, and a German translation is provided. You may add your own translation.
 * Even the field names are stored in a separate file, so it should be possible to even change the incoming field names to your language. Do this at your own risk, though!
 
 A full table of changes to the REST API can be found at [[REST_API.ods|https://github.com/rongem/cmdb/blob/production/REST_API.ods]]
