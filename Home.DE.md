@@ -36,9 +36,9 @@ Die CMDB wurde systematisch als konf&ouml;deratives System gestaltet. So kann je
 
 &Uuml;ber eine REST-API k&ouml;nnen beliebige Programme auf die Daten zugreifen, und alle Funktionen inklusive der administrativen ausf&uuml;hren. Die Sicherheitsmechanismen greifen auf dem Applikationsserver, d. h. es k&ouml;nnen auch &uuml;ber REST nur die Aktionen ausgef&uuml;hrt werden, f&uuml;r die der aufrufende Benutzer berechtigt ist. Die Authentifizierung erfolgt &uuml;ber HTTP mit Windows-Benutzern aus der Dom&auml;ne.
 
-Es existierten Addons zur Synchronisation mit VMware, mit HP c7000 Blade Enclosures und HPE OneView Systemen f&uuml;r Synergy. Diese erm&ouml;glichten, Configuration Items automatisiert anpassen zu lassen, setzten daf&uuml;r aber ein bestimmtes Datenmodell voraus, das sie jedoch selbst erzeugen. Mangels Zugriff auf entsprechende Datenquellen kann ich diese Komponenten nicht mehr pflegen und habe sie entfernt.
+Als primäres Frontend dient eine Angular App. Zudem existiert ein Angular-Client namens DCMan (DataCenter Manager), der auf vorgegebene Datenstrukturen und Prozesse aufsetzt und zeigt, welche M&ouml;glichkeiten mit dem System sonst noch realisierbar sind. dieser setzt ein Datenmodell voraus, das er bei der ersten Verbindung mit dem Backend anlegt.
 
-Zudem existiert ein Angular-Client namens DCMan (DataCenter Manager), der auf vorgegebene Datenstrukturen und Prozesse aufsetzt und zeigt, welche M&ouml;glichkeiten mit dem System sonst noch realisierbar sind. Auch dieser setzt ein Datenmodell voraus.
+Es können eigene Addons, z. B. zur Synchronisation mit VMware oder HPE OneView.
 
 ## Voraussetzungen
 
@@ -48,5 +48,9 @@ Zur Speicherung der Daten wird eine MS SQL Server Datenbank ab Version 2012 ben&
 
 ## Ausblick
 
-Das NodeJS / Express und MongoDB Backend ist fertiggestellt und sorgfältigem Unit testing unterzogen worden. Das Migrationstool wird demnächst fertiggestellt, danach die Angular Frontends auf das neue Backend umgestellt. Im Anschluss wird die Anwendung für Containerisierung vorbereitet, so dass sie auf jeder Kubernetes Cloud lauffähig ist.
+Das NodeJS / Express und MongoDB Backend ist fertiggestellt und sorgfältigem Unit testing unterzogen worden. Das Migrationstool ist fertiggestellt.
+
+Die Angular Frontends werden auf das neue Backend umgestellt. Im Anschluss wird die Anwendung für Containerisierung vorbereitet, so dass sie auf jeder Kubernetes Cloud lauffähig ist.
+
+Darüber hinaus plane ich noch ein Frontend, das ein wenig an Microsoft SharePoint erinnert, und in dem alle Item-Typen als Tabellen dargestellt werden.
 
