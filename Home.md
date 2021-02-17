@@ -24,7 +24,7 @@ Every connection has a type and a direction. Direction means that one item is th
 
 One important feature of this CMDB is to search along connections. This lets you find out e.g. which services are down when a datacenter room is offline.
 
-## How to handle this
+## How to work with this
 
 The CMDB will start completely empty, there is no predefinded data model. So every administrator first has to define all types (items, attributes, connections) and connection rules before he can use the CMDB. The reason for starting without a data model is my experience that you will use your CMDB much better if you create your own schema instead of starting with hundreds of attributes that you may never need. You may also easily change the structure, since you can migrate an attribute type into an item type, and all the corresponding attributes will be changed to items automatically. That gives you room for testing and developing without to much pain about making wrong decisions.
 
