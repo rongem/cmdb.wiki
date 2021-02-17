@@ -40,13 +40,13 @@ There are only three roles: administrators, editors and readers. Administrators 
 
 The philosophy of the CMDB is a federated system. Every item can have dozends of hyperlinks to link items to other systems like wikis or monitoring systems, where more information about an item can be found. Also you are able to address every single item of the CMDB with an unique URL, so you can reach the item from other systems.
 
-The system has a full featured SOAP and REST API, so any other programm can access the data and use all the functions, even the administrative ones. The security mechanism, that protects the user interface, also protects the APIs, so that a user has exactly the same rights everywhere. You authenticate over HTTP with Microsoft Windows users of the domain.
+The system has a full featured REST API, so any other programm can access the data and use all the functions, even the administrative ones. The security mechanism, that protects the user interface, also protects the APIs, so that a user has exactly the same rights everywhere. You authenticate over HTTP with Microsoft Windows users of the domain.
 
-I created addons that scan VMware vCenter, HP c7000 blade enclosures and HPE OneView systems for Synergy systems. These are able to synchronise configuration items with the scanned systems. The data model that is needed for the addons will be automatically created when you connect them to the CMDB. But since I have no longer access to test systems, they are no longer production ready and therefor remove.
+An Angular frontend is accessing the CMDB over the REST API.
 
-There is an Angular client called datacenter manager (DCMan), which also requires a data model that will be automatically configured in the CMDB once you connect it. It also shows that the CMDB can be used with an extra layer that provides value restrictions and even workflows. It is no longer production ready and therefor removed.
+There is an alternative Angular client called datacenter manager (DCMan), which requires a data model being automatically configured in the CMDB once you connect it. It also shows that the CMDB can be used with an extra layer that provides value restrictions and even workflows. It is no longer production ready and therefor removed.
 
-An Angular frontend is accessing the CMDB over the REST API. It brings a modern, responsive UI, superseeding the old ASP.NET UI that is being removed.
+You may also write your own clients or connectors to production systems like VMware, HP OneView or others.
 
 ## Prerequisites
 
@@ -56,6 +56,12 @@ The data will be saved in a Microsoft SQL Server database, which must be version
 
 ## Road Map
 
-The Angular frontend for the CMDB has been completely finished.
+The Angular frontend for the CMDB has been completely finished, but it works only with the ASP.NET backend yet. The changes neccesary to work with the new backend are nearly finished.
 
-The Node JS/Express with MongoDB backend is feature complete now and has undergone thorough unit testing. I will next finish the migration tool and update the Angular frontends to work with the backend. Then this system will be designed as a containerized app, so you can run it on any Kubernetes cloud. The old ASP.NET and C# apps will then be removed.
+The Node JS/Express with MongoDB backend is feature complete now and has undergone thorough unit testing.
+
+The migration tool from ASP.NET is finished.
+
+Then this whole system will be designed as a containerized app, so you can run it on any Kubernetes cloud. The old ASP.NET and C# apps will then be removed.
+
+I also plan another frontend that looks a little like Microsoft SharePoint, presenting each configuration item type as a table.
