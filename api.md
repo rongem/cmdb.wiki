@@ -145,8 +145,7 @@ This operation does not require authentication
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|object|true|Data for the new attribute group|
-|» name|body|string|true|Unique name of the attribute group|
+|body|body|[attributeGroupBasic](#schemaattributegroupbasic)|true|Data for the new attribute group|
 
 > Example responses
 
@@ -436,9 +435,21 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[attributeGroup](#schemaattributegroup)]|false|none|[An attribute group object that handles multiple attribute types.]|
-|» id|string(mongo id)|true|none|Unique id of the attribute group|
-|» name|string|true|none|Unique name of the attribute group|
+|*anonymous*|[allOf]|false|none|[An attribute group object that handles multiple attribute types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»» name|string|true|none|Unique name of the attribute group|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -489,9 +500,21 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[attributeGroup](#schemaattributegroup)]|false|none|[An attribute group object that handles multiple attribute types.]|
-|» id|string(mongo id)|true|none|Unique id of the attribute group|
-|» name|string|true|none|Unique name of the attribute group|
+|*anonymous*|[allOf]|false|none|[An attribute group object that handles multiple attribute types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»» name|string|true|none|Unique name of the attribute group|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -542,9 +565,21 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[attributeGroup](#schemaattributegroup)]|false|none|[An attribute group object that handles multiple attribute types.]|
-|» id|string(mongo id)|true|none|Unique id of the attribute group|
-|» name|string|true|none|Unique name of the attribute group|
+|*anonymous*|[allOf]|false|none|[An attribute group object that handles multiple attribute types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»» name|string|true|none|Unique name of the attribute group|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -564,7 +599,7 @@ bearerAuth
 ```json
 {
   "name": "string",
-  "attributeGroup": "string",
+  "attributeGroupId": "string",
   "validationExpression": "string"
 }
 ```
@@ -573,10 +608,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|object|true|Data for the new attribute type|
-|» name|body|string|true|Unique name of the attribute type|
-|» attributeGroup|body|string(mongo id)|true|Id of the attribute group, to which the attribute type belongs|
-|» validationExpression|body|string(regular expression)|true|Regular expression that is used for validation of attribute values|
+|body|body|[attributeTypeBasic](#schemaattributetypebasic)|true|Data for the new attribute type|
 
 > Example responses
 
@@ -587,8 +619,8 @@ bearerAuth
   "id": "string",
   "name": "string",
   "attributeGroupId": "string",
-  "attributeGroupName": "string",
-  "validationExpression": "string"
+  "validationExpression": "string",
+  "attributeGroupName": "string"
 }
 ```
 
@@ -630,8 +662,8 @@ bearerAuth
   "id": "string",
   "name": "string",
   "attributeGroupId": "string",
-  "attributeGroupName": "string",
-  "validationExpression": "string"
+  "validationExpression": "string",
+  "attributeGroupName": "string"
 }
 ```
 
@@ -665,8 +697,8 @@ bearerAuth
   "id": "string",
   "name": "string",
   "attributeGroupId": "string",
-  "attributeGroupName": "string",
-  "validationExpression": "string"
+  "validationExpression": "string",
+  "attributeGroupName": "string"
 }
 ```
 
@@ -686,8 +718,8 @@ bearerAuth
   "id": "string",
   "name": "string",
   "attributeGroupId": "string",
-  "attributeGroupName": "string",
-  "validationExpression": "string"
+  "validationExpression": "string",
+  "attributeGroupName": "string"
 }
 ```
 
@@ -732,8 +764,8 @@ bearerAuth
   "id": "string",
   "name": "string",
   "attributeGroupId": "string",
-  "attributeGroupName": "string",
-  "validationExpression": "string"
+  "validationExpression": "string",
+  "attributeGroupName": "string"
 }
 ```
 
@@ -867,8 +899,8 @@ bearerAuth
     "id": "string",
     "name": "string",
     "attributeGroupId": "string",
-    "attributeGroupName": "string",
-    "validationExpression": "string"
+    "validationExpression": "string",
+    "attributeGroupName": "string"
   }
 ]
 ```
@@ -889,12 +921,30 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[attributeType](#schemaattributetype)]|false|none|[An attribute type object.]|
-|» id|string(mongo id)|true|none|Unique id of the attribute type|
-|» name|string|true|none|Unique name of the attribute type|
-|» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
-|» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -919,8 +969,8 @@ bearerAuth
     "id": "string",
     "name": "string",
     "attributeGroupId": "string",
-    "attributeGroupName": "string",
-    "validationExpression": "string"
+    "validationExpression": "string",
+    "attributeGroupName": "string"
   }
 ]
 ```
@@ -941,12 +991,30 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[attributeType](#schemaattributetype)]|false|none|[An attribute type object.]|
-|» id|string(mongo id)|true|none|Unique id of the attribute type|
-|» name|string|true|none|Unique name of the attribute type|
-|» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
-|» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -977,8 +1045,8 @@ bearerAuth
     "id": "string",
     "name": "string",
     "attributeGroupId": "string",
-    "attributeGroupName": "string",
-    "validationExpression": "string"
+    "validationExpression": "string",
+    "attributeGroupName": "string"
   }
 ]
 ```
@@ -1000,12 +1068,30 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[attributeType](#schemaattributetype)]|false|none|[An attribute type object.]|
-|» id|string(mongo id)|true|none|Unique id of the attribute type|
-|» name|string|true|none|Unique name of the attribute type|
-|» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
-|» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1036,8 +1122,8 @@ bearerAuth
     "id": "string",
     "name": "string",
     "attributeGroupId": "string",
-    "attributeGroupName": "string",
-    "validationExpression": "string"
+    "validationExpression": "string",
+    "attributeGroupName": "string"
   }
 ]
 ```
@@ -1059,12 +1145,30 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[attributeType](#schemaattributetype)]|false|none|[An attribute type object.]|
-|» id|string(mongo id)|true|none|Unique id of the attribute type|
-|» name|string|true|none|Unique name of the attribute type|
-|» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
-|» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1092,9 +1196,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|object|true|Data for the new connection type|
-|» name|body|string|true|Name of the connection type, viewing from the upper item down|
-|» reverseName|body|string|true|Name of the connection type, viewing from the lower item up|
+|body|body|[connectionTypeBasic](#schemaconnectiontypebasic)|true|Data for the new connection type|
 
 > Example responses
 
@@ -1336,10 +1438,22 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionType](#schemaconnectiontype)]|false|none|[A connection type object.]|
-|» id|string(mongo id)|true|none|Unique id of the connection type|
-|» name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
+|*anonymous*|[allOf]|false|none|[A connection type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
+|»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
+|»» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1391,10 +1505,22 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionType](#schemaconnectiontype)]|false|none|[A connection type object.]|
-|» id|string(mongo id)|true|none|Unique id of the connection type|
-|» name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
+|*anonymous*|[allOf]|false|none|[A connection type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
+|»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
+|»» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1428,12 +1554,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|object|true|Data for the new item type|
-|» name|body|string|true|Unique name of the item type|
-|» backColor|body|string(color code)|true|Color code of the item type|
-|» attributeGroups|body|[[attributeGroup](#schemaattributegroup)]|false|Attribute groups that are mapped to the item type|
-|»» id|body|string(mongo id)|true|Unique id of the attribute group|
-|»» name|body|string|true|Unique name of the attribute group|
+|body|body|[itemTypeBasic](#schemaitemtypebasic)|true|Data for the new item type|
 
 > Example responses
 
@@ -1726,13 +1847,36 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[itemType](#schemaitemtype)]|false|none|[An item type object.]|
-|» id|string(mongo id)|true|none|Unique id of the item type|
-|» name|string|true|none|Unique name of the item type|
-|» backColor|string(color code)|true|none|Color code of the item type|
-|» attributeGroups|[[attributeGroup](#schemaattributegroup)]|true|none|Attribute groups that are mapped to the item type|
-|»» id|string(mongo id)|true|none|Unique id of the attribute group|
-|»» name|string|true|none|Unique name of the attribute group|
+|*anonymous*|[allOf]|false|none|[An item type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
+|»» name|string|true|none|Unique name of the item type|
+|»» backColor|string(color code)|true|none|Color code of the item type|
+|»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»»»» name|string|true|none|Unique name of the attribute group|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1790,13 +1934,36 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[itemType](#schemaitemtype)]|false|none|[An item type object.]|
-|» id|string(mongo id)|true|none|Unique id of the item type|
-|» name|string|true|none|Unique name of the item type|
-|» backColor|string(color code)|true|none|Color code of the item type|
-|» attributeGroups|[[attributeGroup](#schemaattributegroup)]|true|none|Attribute groups that are mapped to the item type|
-|»» id|string(mongo id)|true|none|Unique id of the attribute group|
-|»» name|string|true|none|Unique name of the attribute group|
+|*anonymous*|[allOf]|false|none|[An item type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
+|»» name|string|true|none|Unique name of the item type|
+|»» backColor|string(color code)|true|none|Color code of the item type|
+|»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»»»» name|string|true|none|Unique name of the attribute group|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1853,13 +2020,36 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[itemType](#schemaitemtype)]|false|none|[An item type object.]|
-|» id|string(mongo id)|true|none|Unique id of the item type|
-|» name|string|true|none|Unique name of the item type|
-|» backColor|string(color code)|true|none|Color code of the item type|
-|» attributeGroups|[[attributeGroup](#schemaattributegroup)]|true|none|Attribute groups that are mapped to the item type|
-|»» id|string(mongo id)|true|none|Unique id of the attribute group|
-|»» name|string|true|none|Unique name of the attribute group|
+|*anonymous*|[allOf]|false|none|[An item type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
+|»» name|string|true|none|Unique name of the item type|
+|»» backColor|string(color code)|true|none|Color code of the item type|
+|»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»»»» name|string|true|none|Unique name of the attribute group|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1891,13 +2081,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|object|true|Data for the new connection rule|
-|» upperItemTypeId|body|string(mongo id)|true|Unique id of the item type in the upper position|
-|» connectionTypeId|body|string(mongo id)|true|Unique id of the connection type|
-|» lowerItemTypeId|body|string(mongo id)|true|Unique id of the item type in the lower position|
-|» maxConnectionsToUpper|body|integer(int32)|true|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|» maxConnectionsToLower|body|integer(int32)|true|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|body|string(regular expression)|true|Regular expression that is used for validation of attribute values|
+|body|body|[connectionRuleBasic](#schemaconnectionrulebasic)|true|Data for the new connection rule|
 
 > Example responses
 
@@ -2224,14 +2408,26 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionRule](#schemaconnectionrule)]|false|none|[A connection rule object. It allows connections between items of two different types.]|
-|» id|string(mongo id)|true|none|Unique id of the connection rule|
-|» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2280,14 +2476,26 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionRule](#schemaconnectionrule)]|false|none|[A connection rule object. It allows connections between items of two different types.]|
-|» id|string(mongo id)|true|none|Unique id of the connection rule|
-|» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2343,14 +2551,26 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionRule](#schemaconnectionrule)]|false|none|[A connection rule object. It allows connections between items of two different types.]|
-|» id|string(mongo id)|true|none|Unique id of the connection rule|
-|» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2406,14 +2626,26 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionRule](#schemaconnectionrule)]|false|none|[A connection rule object. It allows connections between items of two different types.]|
-|» id|string(mongo id)|true|none|Unique id of the connection rule|
-|» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2468,14 +2700,26 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionRule](#schemaconnectionrule)]|false|none|[A connection rule object. It allows connections between items of two different types.]|
-|» id|string(mongo id)|true|none|Unique id of the connection rule|
-|» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2530,14 +2774,26 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[connectionRule](#schemaconnectionrule)]|false|none|[A connection rule object. It allows connections between items of two different types.]|
-|» id|string(mongo id)|true|none|Unique id of the connection rule|
-|» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2569,8 +2825,8 @@ bearerAuth
       "id": "string",
       "name": "string",
       "attributeGroupId": "string",
-      "attributeGroupName": "string",
-      "validationExpression": "string"
+      "validationExpression": "string",
+      "attributeGroupName": "string"
     }
   ],
   "connectionTypes": [
@@ -2623,32 +2879,119 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» attributeGroups|[[attributeGroup](#schemaattributegroup)]|false|none|[An attribute group object that handles multiple attribute types.]|
-|»» id|string(mongo id)|true|none|Unique id of the attribute group|
-|»» name|string|true|none|Unique name of the attribute group|
-|» attributeTypes|[[attributeType](#schemaattributetype)]|false|none|[An attribute type object.]|
-|»» id|string(mongo id)|true|none|Unique id of the attribute type|
-|»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
-|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
-|» connectionTypes|[[connectionType](#schemaconnectiontype)]|false|none|[A connection type object.]|
-|»» id|string(mongo id)|true|none|Unique id of the connection type|
-|»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|»» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
-|» itemTypes|[[itemType](#schemaitemtype)]|false|none|[An item type object.]|
-|»» id|string(mongo id)|true|none|Unique id of the item type|
-|»» name|string|true|none|Unique name of the item type|
-|»» backColor|string(color code)|true|none|Color code of the item type|
-|»» attributeGroups|[[attributeGroup](#schemaattributegroup)]|true|none|Attribute groups that are mapped to the item type|
-|» connectionRules|[[connectionRule](#schemaconnectionrule)]|false|none|[A connection rule object. It allows connections between items of two different types.]|
-|»» id|string(mongo id)|true|none|Unique id of the connection rule|
-|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|» attributeGroups|[allOf]|false|none|[An attribute group object that handles multiple attribute types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+|»»» id|string(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»»» name|string|true|none|Unique name of the attribute group|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» attributeTypes|[allOf]|false|none|[An attribute type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
+|»»» name|string|true|none|Unique name of the attribute type|
+|»»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|object|false|none|none|
+|»»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» connectionTypes|[allOf]|false|none|[A connection type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
+|»»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
+|»»» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» itemTypes|[allOf]|false|none|[An item type object.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
+|»»» name|string|true|none|Unique name of the item type|
+|»»» backColor|string(color code)|true|none|Color code of the item type|
+|»»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» connectionRules|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+|»»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|»»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|»»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|»»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|»»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 |» userRole|integer|false|none|none|
 |» userName|string|false|none|none|
 
@@ -2989,16 +3332,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|object|true|Data for the new configuration item|
-|» name|body|string|true|Name of the configuration item, unique for each item type|
-|» typeId|body|string(mongo id)|true|Id of the item type|
-|» attributes|body|[object]|false|Attributes of the item|
-|»» typeId|body|string(mongo id)|false|Id of the attribute type, must be allowd by the item type|
-|»» value|body|string|false|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
-|» links|body|[object]|false|Links to external websites for the item|
-|»» uri|body|string(url)|false|Url of the link, must be http or https|
-|»» description|body|string|false|Description for the uri|
-|» users|body|[string]|false|List of the users that are responsible for the item, i.e. are able to change it|
+|body|body|[configurationItemBasic](#schemaconfigurationitembasic)|true|Data for the new configuration item|
 
 > Example responses
 
@@ -3684,6 +4018,48 @@ An error object that enumerates all validation errors
 |location|path|
 |location|params|
 
+<h2 id="tocS_id">id</h2>
+<!-- backwards compatibility -->
+<a id="schemaid"></a>
+<a id="schema_id"></a>
+<a id="tocSid"></a>
+<a id="tocsid"></a>
+
+```json
+{
+  "id": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string(mongo id)|true|none|Unique id|
+
+<h2 id="tocS_attributeGroupBasic">attributeGroupBasic</h2>
+<!-- backwards compatibility -->
+<a id="schemaattributegroupbasic"></a>
+<a id="schema_attributeGroupBasic"></a>
+<a id="tocSattributegroupbasic"></a>
+<a id="tocsattributegroupbasic"></a>
+
+```json
+{
+  "name": "string"
+}
+
+```
+
+An attribute group object that handles multiple attribute types, without id, for creating.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|Unique name of the attribute group|
+
 <h2 id="tocS_attributeGroup">attributeGroup</h2>
 <!-- backwards compatibility -->
 <a id="schemaattributegroup"></a>
@@ -3703,10 +4079,43 @@ An attribute group object that handles multiple attribute types.
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|true|none|Unique id of the attribute group|
-|name|string|true|none|Unique name of the attribute group|
+|*anonymous*|[id](#schemaid)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+
+<h2 id="tocS_attributeTypeBasic">attributeTypeBasic</h2>
+<!-- backwards compatibility -->
+<a id="schemaattributetypebasic"></a>
+<a id="schema_attributeTypeBasic"></a>
+<a id="tocSattributetypebasic"></a>
+<a id="tocsattributetypebasic"></a>
+
+```json
+{
+  "name": "string",
+  "attributeGroupId": "string",
+  "validationExpression": "string"
+}
+
+```
+
+An attribute type object for creating.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|Unique name of the attribute type|
+|attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <h2 id="tocS_attributeType">attributeType</h2>
 <!-- backwards compatibility -->
@@ -3720,8 +4129,8 @@ An attribute group object that handles multiple attribute types.
   "id": "string",
   "name": "string",
   "attributeGroupId": "string",
-  "attributeGroupName": "string",
-  "validationExpression": "string"
+  "validationExpression": "string",
+  "attributeGroupName": "string"
 }
 
 ```
@@ -3730,13 +4139,48 @@ An attribute type object.
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|true|none|Unique id of the attribute type|
-|name|string|true|none|Unique name of the attribute type|
-|attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
-|attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[id](#schemaid)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+|» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
+
+<h2 id="tocS_connectionTypeBasic">connectionTypeBasic</h2>
+<!-- backwards compatibility -->
+<a id="schemaconnectiontypebasic"></a>
+<a id="schema_connectionTypeBasic"></a>
+<a id="tocSconnectiontypebasic"></a>
+<a id="tocsconnectiontypebasic"></a>
+
+```json
+{
+  "name": "string",
+  "reverseName": "string"
+}
+
+```
+
+A connection type object for creating.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|Unique name of the connection type when viewing from the upper item|
+|reverseName|string|true|none|Name of the connection type when viewing from the lower item|
 
 <h2 id="tocS_connectionType">connectionType</h2>
 <!-- backwards compatibility -->
@@ -3758,11 +4202,48 @@ A connection type object.
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|true|none|Unique id of the connection type|
-|name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|reverseName|string|true|none|Name of the connection type when viewing from the lower item|
+|*anonymous*|[id](#schemaid)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
+
+<h2 id="tocS_itemTypeBasic">itemTypeBasic</h2>
+<!-- backwards compatibility -->
+<a id="schemaitemtypebasic"></a>
+<a id="schema_itemTypeBasic"></a>
+<a id="tocSitemtypebasic"></a>
+<a id="tocsitemtypebasic"></a>
+
+```json
+{
+  "name": "string",
+  "backColor": "string",
+  "attributeGroups": [
+    {
+      "id": "string",
+      "name": "string"
+    }
+  ]
+}
+
+```
+
+An item type object for creation.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|Unique name of the item type|
+|backColor|string(color code)|true|none|Color code of the item type|
+|attributeGroups|[[attributeGroup](#schemaattributegroup)]|false|none|Attribute groups that are mapped to the item type|
 
 <h2 id="tocS_itemType">itemType</h2>
 <!-- backwards compatibility -->
@@ -3790,12 +4271,49 @@ An item type object.
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|true|none|Unique id of the item type|
-|name|string|true|none|Unique name of the item type|
-|backColor|string(color code)|true|none|Color code of the item type|
-|attributeGroups|[[attributeGroup](#schemaattributegroup)]|true|none|Attribute groups that are mapped to the item type|
+|*anonymous*|[id](#schemaid)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
+
+<h2 id="tocS_connectionRuleBasic">connectionRuleBasic</h2>
+<!-- backwards compatibility -->
+<a id="schemaconnectionrulebasic"></a>
+<a id="schema_connectionRuleBasic"></a>
+<a id="tocSconnectionrulebasic"></a>
+<a id="tocsconnectionrulebasic"></a>
+
+```json
+{
+  "upperItemTypeId": "string",
+  "connectionTypeId": "string",
+  "lowerItemTypeId": "string",
+  "maxConnectionsToUpper": 1,
+  "maxConnectionsToLower": 1,
+  "validationExpression": "string"
+}
+
+```
+
+A connection rule object for creating. It allows connections between items of two different types.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
+|connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
+|lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
+|maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
+|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <h2 id="tocS_connectionRule">connectionRule</h2>
 <!-- backwards compatibility -->
@@ -3821,15 +4339,17 @@ A connection rule object. It allows connections between items of two different t
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|true|none|Unique id of the connection rule|
-|upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
-|maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+|*anonymous*|[id](#schemaid)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
 
 <h2 id="tocS_userInfo">userInfo</h2>
 <!-- backwards compatibility -->
@@ -3902,6 +4422,52 @@ Object with user credentials
 |role|1|
 |role|2|
 
+<h2 id="tocS_configurationItemBasic">configurationItemBasic</h2>
+<!-- backwards compatibility -->
+<a id="schemaconfigurationitembasic"></a>
+<a id="schema_configurationItemBasic"></a>
+<a id="tocSconfigurationitembasic"></a>
+<a id="tocsconfigurationitembasic"></a>
+
+```json
+{
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+
+```
+
+A configuration item object for creating.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|Name of the configuration item, unique for each item type|
+|typeId|string(mongo id)|true|none|Id of the item type|
+|attributes|[object]|false|none|Attributes of the item|
+|» typeId|string(mongo id)|false|none|Id of the attribute type, must be allowd by the item type|
+|» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|links|[object]|false|none|Links to external websites for the item|
+|» uri|string(url)|false|none|Url of the link, must be http or https|
+|» description|string|false|none|Description for the uri|
+|users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
 <h2 id="tocS_configurationItem">configurationItem</h2>
 <!-- backwards compatibility -->
 <a id="schemaconfigurationitem"></a>
@@ -3933,20 +4499,21 @@ Object with user credentials
 
 ```
 
+A configuration item object
+
 ### Properties
+
+allOf
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|false|none|Unique id of the configuration item|
-|name|string|true|none|Name of the configuration item, unique for each item type|
-|typeId|string(mongo id)|true|none|Id of the item type|
-|attributes|[object]|false|none|Attributes of the item|
-|» typeId|string(mongo id)|false|none|Id of the attribute type, must be allowd by the item type|
-|» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
-|links|[object]|false|none|Links to external websites for the item|
-|» uri|string(url)|false|none|Url of the link, must be http or https|
-|» description|string|false|none|Description for the uri|
-|users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+|*anonymous*|[id](#schemaid)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
 
 <h2 id="tocS_fullConnection">fullConnection</h2>
 <!-- backwards compatibility -->
@@ -4049,7 +4616,7 @@ allOf
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[configurationItem](#schemaconfigurationitem)|false|none|none|
+|*anonymous*|[configurationItem](#schemaconfigurationitem)|false|none|A configuration item object|
 
 and
 
