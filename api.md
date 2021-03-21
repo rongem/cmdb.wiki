@@ -214,11 +214,11 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## post__rest_attributegroup_{id}
+## put__rest_attributegroup_{id}
 
 > Code samples
 
-`POST /rest/attributegroup/{id}`
+`PUT /rest/attributegroup/{id}`
 
 *Update the attribute group*
 
@@ -231,7 +231,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_attributegroup_{id}-parameters">Parameters</h3>
+<h3 id="put__rest_attributegroup_{id}-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -249,7 +249,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_attributegroup_{id}-responses">Responses</h3>
+<h3 id="put__rest_attributegroup_{id}-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -576,7 +576,7 @@ bearerAuth
 |body|body|object|true|Data for the new attribute type|
 |» name|body|string|true|Unique name of the attribute type|
 |» attributeGroup|body|string(mongo id)|true|Id of the attribute group, to which the attribute type belongs|
-|» validationExpression|body|string(regular expression)|true|Reqular expression that is used for validation of attribute values|
+|» validationExpression|body|string(regular expression)|true|Regular expression that is used for validation of attribute values|
 
 > Example responses
 
@@ -650,11 +650,11 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## post__rest_attributetype_{id}
+## put__rest_attributetype_{id}
 
 > Code samples
 
-`POST /rest/attributetype/{id}`
+`PUT /rest/attributetype/{id}`
 
 *Update the attribute type*
 
@@ -670,7 +670,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_attributetype_{id}-parameters">Parameters</h3>
+<h3 id="put__rest_attributetype_{id}-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -691,7 +691,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_attributetype_{id}-responses">Responses</h3>
+<h3 id="put__rest_attributetype_{id}-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -894,7 +894,7 @@ Status Code **200**
 |» name|string|true|none|Unique name of the attribute type|
 |» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
 |» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -946,7 +946,7 @@ Status Code **200**
 |» name|string|true|none|Unique name of the attribute type|
 |» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
 |» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1005,7 +1005,7 @@ Status Code **200**
 |» name|string|true|none|Unique name of the attribute type|
 |» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
 |» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1064,7 +1064,7 @@ Status Code **200**
 |» name|string|true|none|Unique name of the attribute type|
 |» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
 |» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1164,11 +1164,11 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## post__rest_connectiontype_{id}
+## put__rest_connectiontype_{id}
 
 > Code samples
 
-`POST /rest/connectiontype/{id}`
+`PUT /rest/connectiontype/{id}`
 
 *Update the connection type*
 
@@ -1182,7 +1182,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_connectiontype_{id}-parameters">Parameters</h3>
+<h3 id="put__rest_connectiontype_{id}-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -1201,7 +1201,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_connectiontype_{id}-responses">Responses</h3>
+<h3 id="put__rest_connectiontype_{id}-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -1515,11 +1515,11 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## post__rest_itemtype_{id}
+## put__rest_itemtype_{id}
 
 > Code samples
 
-`POST /rest/itemtype/{id}`
+`PUT /rest/itemtype/{id}`
 
 *Update the item type*
 
@@ -1539,7 +1539,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_itemtype_{id}-parameters">Parameters</h3>
+<h3 id="put__rest_itemtype_{id}-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -1564,7 +1564,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_itemtype_{id}-responses">Responses</h3>
+<h3 id="put__rest_itemtype_{id}-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -1897,7 +1897,7 @@ bearerAuth
 |» lowerItemTypeId|body|string(mongo id)|true|Unique id of the item type in the lower position|
 |» maxConnectionsToUpper|body|integer(int32)|true|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |» maxConnectionsToLower|body|integer(int32)|true|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|body|string(regular expression)|true|Reqular expression that is used for validation of attribute values|
+|» validationExpression|body|string(regular expression)|true|Regular expression that is used for validation of attribute values|
 
 > Example responses
 
@@ -1975,11 +1975,11 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## post__rest_connectionrule_{id}
+## put__rest_connectionrule_{id}
 
 > Code samples
 
-`POST /rest/connectionrule/{id}`
+`PUT /rest/connectionrule/{id}`
 
 *Update the connection rule*
 
@@ -1997,7 +1997,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_connectionrule_{id}-parameters">Parameters</h3>
+<h3 id="put__rest_connectionrule_{id}-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -2020,7 +2020,7 @@ bearerAuth
 }
 ```
 
-<h3 id="post__rest_connectionrule_{id}-responses">Responses</h3>
+<h3 id="put__rest_connectionrule_{id}-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -2231,7 +2231,7 @@ Status Code **200**
 |» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2287,7 +2287,7 @@ Status Code **200**
 |» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2350,7 +2350,7 @@ Status Code **200**
 |» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2413,7 +2413,7 @@ Status Code **200**
 |» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2475,7 +2475,7 @@ Status Code **200**
 |» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2537,7 +2537,7 @@ Status Code **200**
 |» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2631,7 +2631,7 @@ Status Code **200**
 |»» name|string|true|none|Unique name of the attribute type|
 |»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
 |»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|»» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 |» connectionTypes|[[connectionType](#schemaconnectiontype)]|false|none|[A connection type object.]|
 |»» id|string(mongo id)|true|none|Unique id of the connection type|
 |»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
@@ -2648,7 +2648,7 @@ Status Code **200**
 |»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 |» userRole|integer|false|none|none|
 |» userName|string|false|none|none|
 
@@ -3185,6 +3185,261 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## get__rest_configurationItem_{id}
+
+> Code samples
+
+`GET /rest/configurationItem/{id}`
+
+*Get a single configuration item by id*
+
+<h3 id="get__rest_configurationitem_{id}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string(mongo id)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+```
+
+<h3 id="get__rest_configurationitem_{id}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## put__rest_configurationItem_{id}
+
+> Code samples
+
+`PUT /rest/configurationItem/{id}`
+
+*Update the configuration item*
+
+> Body parameter
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+```
+
+<h3 id="put__rest_configurationitem_{id}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[configurationItem](#schemaconfigurationitem)|true|Updated configuration item|
+|id|path|string(mongo id)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+```
+
+<h3 id="put__rest_configurationitem_{id}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## delete__rest_configurationItem_{id}
+
+> Code samples
+
+`DELETE /rest/configurationItem/{id}`
+
+*Delete the configuration item type*
+
+<h3 id="delete__rest_configurationitem_{id}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string(mongo id)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+```
+
+<h3 id="delete__rest_configurationitem_{id}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## search__rest_configurationItem_{id}
+
+> Code samples
+
+`SEARCH /rest/configurationItem/{id}`
+
+*Search for specific items along connections, beginning at the given configuration item type*
+
+<h3 id="search__rest_configurationitem_{id}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string(mongo id)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+```
+
+<h3 id="search__rest_configurationitem_{id}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## post__rest_import_ConvertFileToTable
 
 > Code samples
@@ -3481,7 +3736,7 @@ An attribute type object.
 |name|string|true|none|Unique name of the attribute type|
 |attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
 |attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-|validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <h2 id="tocS_connectionType">connectionType</h2>
 <!-- backwards compatibility -->
@@ -3574,7 +3829,7 @@ A connection rule object. It allows connections between items of two different t
 |lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
 |maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|validationExpression|string(regular expression)|true|none|Reqular expression that is used for validation of attribute values|
+|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <h2 id="tocS_userInfo">userInfo</h2>
 <!-- backwards compatibility -->
