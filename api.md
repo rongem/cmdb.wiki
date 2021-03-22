@@ -21,6 +21,10 @@ Base URLs:
 
     * **servername** - name of the server Default: localhost:8000
 
+* <a href="https://{servername}/">https://{servername}/</a>
+
+    * **servername** - name of the server Default: cmdb-backend
+
 # Authentication
 
 - HTTP Authentication, scheme: bearer 
@@ -185,7 +189,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -235,7 +239,7 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[attributeGroup](#schemaattributegroup)|true|Atribute group to update|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -278,7 +282,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -319,8 +323,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
-|itemTypeId|path|string(mongo id)|true|Id of an item type|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|itemTypeId|path|[mongoid](#schemamongoid)|true|Id of an item type|
 
 > Example responses
 
@@ -365,7 +369,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -442,7 +446,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -468,7 +472,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -507,7 +511,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -533,7 +537,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -572,7 +576,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -651,7 +655,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -707,7 +711,7 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[attributeType](#schemaattributetype)|true|Updated attribute type|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -753,7 +757,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -785,6 +789,111 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+## post__rest_attributetype_{id}_converttoitemtype
+
+> Code samples
+
+`POST /rest/attributetype/{id}/converttoitemtype`
+
+*Convert attribute type to item type and migrate all attributes of that type to items*
+
+> Body parameter
+
+```json
+{
+  "newItemTypeName": "string",
+  "backColor": "string",
+  "connectionTypeId": "string",
+  "position": "above",
+  "attributeTypesToTransfer": [
+    {
+      "id": "string"
+    }
+  ]
+}
+```
+
+<h3 id="post__rest_attributetype_{id}_converttoitemtype-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[attributeTypeToItemTypePayload](#schemaattributetypetoitemtypepayload)|true|Updated attribute type|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "itemType": {
+    "id": "string",
+    "name": "string",
+    "backColor": "string",
+    "attributeGroups": [
+      {
+        "id": "string",
+        "name": "string"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "string",
+      "name": "string",
+      "typeId": "string",
+      "attributes": [
+        {
+          "typeId": "string",
+          "value": "string"
+        }
+      ],
+      "links": [
+        {
+          "uri": "string",
+          "description": "string"
+        }
+      ],
+      "users": [
+        "string"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "string",
+      "typeId": null,
+      "ruleId": null,
+      "upperItem": null,
+      "lowerItem": null,
+      "description": null
+    }
+  ],
+  "deletedAttributeType": {
+    "id": "string",
+    "name": "string",
+    "attributeGroupId": "string",
+    "validationExpression": "string",
+    "attributeGroupName": "string"
+  }
+}
+```
+
+<h3 id="post__rest_attributetype_{id}_converttoitemtype-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeTypeToItemTypeResult](#schemaattributetypetoitemtyperesult)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## get__rest_attributetype_{id}_candelete
 
 > Code samples
@@ -797,7 +906,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -842,7 +951,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -887,7 +996,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -928,7 +1037,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -936,7 +1045,7 @@ Status Code **200**
 |---|---|---|---|---|
 |» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
 |»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 *and*
@@ -998,7 +1107,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -1006,7 +1115,7 @@ Status Code **200**
 |---|---|---|---|---|
 |» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
 |»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 *and*
@@ -1033,7 +1142,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1075,7 +1184,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -1083,7 +1192,7 @@ Status Code **200**
 |---|---|---|---|---|
 |» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
 |»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 *and*
@@ -1110,7 +1219,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1152,7 +1261,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -1160,7 +1269,7 @@ Status Code **200**
 |---|---|---|---|---|
 |» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
 |»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 *and*
@@ -1237,7 +1346,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1289,7 +1398,7 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[connectionType](#schemaconnectiontype)|true|Updated connection type|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1333,7 +1442,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1375,7 +1484,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1445,7 +1554,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -1472,7 +1581,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1512,7 +1621,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -1601,7 +1710,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1665,7 +1774,7 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[itemType](#schemaitemtype)|true|Updated item type|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1715,7 +1824,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1763,7 +1872,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -1808,8 +1917,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
-|connectionType|path|string(mongo id)|true|Id of the connection type|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|connectionType|path|[mongoid](#schemamongoid)|true|Id of the connection type|
 
 > Example responses
 
@@ -1854,7 +1963,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -1862,7 +1971,7 @@ Status Code **200**
 |---|---|---|---|---|
 |» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
 |»» name|string|true|none|Unique name of the item type|
-|»» backColor|string(color code)|true|none|Color code of the item type|
+|»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
 |»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
 
 *allOf*
@@ -1895,8 +2004,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
-|connectionType|path|string(mongo id)|true|Id of the connection type|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|connectionType|path|[mongoid](#schemamongoid)|true|Id of the connection type|
 
 > Example responses
 
@@ -1941,7 +2050,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -1949,7 +2058,7 @@ Status Code **200**
 |---|---|---|---|---|
 |» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
 |»» name|string|true|none|Unique name of the item type|
-|»» backColor|string(color code)|true|none|Color code of the item type|
+|»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
 |»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
 
 *allOf*
@@ -1982,7 +2091,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -2027,7 +2136,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -2035,7 +2144,7 @@ Status Code **200**
 |---|---|---|---|---|
 |» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
 |»» name|string|true|none|Unique name of the item type|
-|»» backColor|string(color code)|true|none|Color code of the item type|
+|»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
 |»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
 
 *allOf*
@@ -2126,7 +2235,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -2186,7 +2295,7 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[connectionRule](#schemaconnectionrule)|true|Updated connection rule|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -2234,7 +2343,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -2280,7 +2389,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -2325,7 +2434,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -2370,9 +2479,9 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|upperId|path|string(mongo id)|true|Id of the upper item or item type|
-|connectionType|path|string(mongo id)|true|Id of the connection type|
-|lowerId|path|string(mongo id)|true|Id of the lower item or item type|
+|upperId|path|[mongoid](#schemamongoid)|true|Id of the upper item or item type|
+|connectionType|path|[mongoid](#schemamongoid)|true|Id of the connection type|
+|lowerId|path|[mongoid](#schemamongoid)|true|Id of the lower item or item type|
 
 > Example responses
 
@@ -2415,16 +2524,16 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -2483,16 +2592,16 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -2514,7 +2623,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -2558,16 +2667,16 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -2589,8 +2698,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|upperId|path|string(mongo id)|true|Id of the upper item or item type|
-|lowerId|path|string(mongo id)|true|Id of the lower item or item type|
+|upperId|path|[mongoid](#schemamongoid)|true|Id of the upper item or item type|
+|lowerId|path|[mongoid](#schemamongoid)|true|Id of the lower item or item type|
 
 > Example responses
 
@@ -2633,16 +2742,16 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -2664,7 +2773,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|upperId|path|string(mongo id)|true|Id of the upper item or item type|
+|upperId|path|[mongoid](#schemamongoid)|true|Id of the upper item or item type|
 
 > Example responses
 
@@ -2707,16 +2816,16 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -2738,7 +2847,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|lowerId|path|string(mongo id)|true|Id of the lower item or item type|
+|lowerId|path|[mongoid](#schemamongoid)|true|Id of the lower item or item type|
 
 > Example responses
 
@@ -2781,16 +2890,16 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|string(mongo id)|true|none|Unique id|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -2886,7 +2995,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»» id|string(mongo id)|true|none|Unique id|
+|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
@@ -2913,7 +3022,7 @@ Status Code **200**
 |---|---|---|---|---|
 |»» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
 |»»» name|string|true|none|Unique name of the attribute type|
-|»»» attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|»»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 *and*
@@ -2961,7 +3070,7 @@ Status Code **200**
 |---|---|---|---|---|
 |»» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
 |»»» name|string|true|none|Unique name of the item type|
-|»»» backColor|string(color code)|true|none|Color code of the item type|
+|»»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
 |»»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
 
 *continued*
@@ -2981,9 +3090,9 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |»» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»»» upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|»»» connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|»»» lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|»»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 |»»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |»»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |»»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -3431,23 +3540,23 @@ bearerAuth
 |---|---|---|---|---|
 |body|body|object|true|Data for the new configuration item|
 |» name|body|string|true|Name of the configuration item, unique for each item type|
-|» typeId|body|string(mongo id)|true|Id of the item type|
+|» typeId|body|[mongoid](#schemamongoid)(mongo id)|true|Unique id|
 |» attributes|body|[object]|false|Attributes of the item|
-|»» typeId|body|string(mongo id)|false|Id of the attribute type, must be allowd by the item type|
+|»» typeId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
 |»» value|body|string|false|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
 |» links|body|[object]|false|Links to external websites for the item|
 |»» uri|body|string(url)|false|Url of the link, must be http or https|
 |»» description|body|string|false|Description for the uri|
 |» users|body|[string]|false|List of the users that are responsible for the item, i.e. are able to change it|
 |» connectionsToUpper|body|[object]|false|Data for full connections to create|
-|»» ruleId|body|string(mongo id)|false|Id of the connection rule. Rule must contain given item type as lower item type.|
-|»» typeId|body|string(mongo id)|false|Id of the connection type. If set, it must be equal to the connection type of the rule.|
-|»» targetId|body|string(mongo id)|false|Id of the configuration item to connect. Type of the target item must comply to upper item type in connection rule.|
+|»» ruleId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
+|»» typeId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
+|»» targetId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
 |»» description|body|string|false|Connection description, must match the validation expression of the rule.|
 |» connectionsToLower|body|[object]|false|Data for full connections to create|
-|»» ruleId|body|string(mongo id)|false|Id of the connection rule. Rule must contain given item type as upper item type.|
-|»» typeId|body|string(mongo id)|false|Id of the connection type. If set, it must be equal to the connection type of the rule.|
-|»» targetId|body|string(mongo id)|false|Id of the configuration item to connect. Type of the target item must comply to lower item type in connection rule.|
+|»» ruleId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
+|»» typeId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
+|»» targetId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
 |»» description|body|string|false|Connection description, must match the validation expression of the rule.|
 
 > Example responses
@@ -3531,7 +3640,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -3613,7 +3722,7 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[configurationItem](#schemaconfigurationitem)|true|Updated configuration item|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -3672,7 +3781,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
 
 > Example responses
 
@@ -3717,19 +3826,420 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## search__rest_configurationItem_{id}
+## post__rest_configurationItem_{id}_Search
 
 > Code samples
 
-`SEARCH /rest/configurationItem/{id}`
+`POST /rest/configurationItem/{id}/Search`
 
 *Search for specific items along connections, beginning at the given configuration item type*
 
-<h3 id="search__rest_configurationitem_{id}-parameters">Parameters</h3>
+> Body parameter
+
+```json
+{
+  "itemTypeId": "string",
+  "maxLevels": 1,
+  "searchDirection": "up",
+  "extraSearch": {
+    "nameOrValue": "string",
+    "itemTypeId": "string",
+    "attributes": [
+      {
+        "typeId": "string",
+        "value": "string"
+      }
+    ],
+    "connectionsToUpper": [
+      {
+        "connectionTypeId": "string",
+        "itemTypeId": "string",
+        "count": "0"
+      }
+    ],
+    "connectionsToLower": [
+      {
+        "connectionTypeId": "string",
+        "itemTypeId": "string",
+        "count": "0"
+      }
+    ],
+    "changedAfter": "2019-08-24",
+    "changedBefore": "2019-08-24",
+    "responsibleUser": "string"
+  }
+}
+```
+
+<h3 id="post__rest_configurationitem_{id}_search-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|string(mongo id)|true|Id of the object|
+|body|body|[neighborSearch](#schemaneighborsearch)|true|Content for the search criteria|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "level": 0,
+    "path": "string",
+    "direction": -1,
+    "id": {
+      "id": "string"
+    },
+    "item": {
+      "id": "string",
+      "name": "string",
+      "typeId": "string",
+      "attributes": [
+        {
+          "typeId": "string",
+          "value": "string"
+        }
+      ],
+      "links": [
+        {
+          "uri": "string",
+          "description": "string"
+        }
+      ],
+      "users": [
+        "string"
+      ]
+    },
+    "fullItem": {
+      "id": "string",
+      "name": "string",
+      "typeId": "string",
+      "attributes": [
+        {
+          "typeId": "string",
+          "value": "string"
+        }
+      ],
+      "links": [
+        {
+          "uri": "string",
+          "description": "string"
+        }
+      ],
+      "users": [
+        "string"
+      ],
+      "connectionsToLower": [
+        {
+          "id": "string",
+          "ruleId": "string",
+          "typeId": "string",
+          "type": "string",
+          "targetId": "string",
+          "targetTypeId": "string",
+          "targetName": "string",
+          "targetColor": "string",
+          "description": "string"
+        }
+      ],
+      "connectionsToUpper": [
+        {
+          "id": "string",
+          "ruleId": "string",
+          "typeId": "string",
+          "type": "string",
+          "targetId": "string",
+          "targetTypeId": "string",
+          "targetName": "string",
+          "targetColor": "string",
+          "description": "string"
+        }
+      ]
+    }
+  }
+]
+```
+
+<h3 id="post__rest_configurationitem_{id}_search-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="post__rest_configurationitem_{id}_search-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Array with an object of items that were found.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[neighborItem](#schemaneighboritem)]|false|none|Array with an object of items that were found.|
+|» level|integer|true|none|Levels apart from the origin item|
+|» path|string|true|none|Path from the origin item that leads to this item|
+|» direction|integer|true|none|Direction, in which the path was created. -1 = up, 0 = both, 1 = down|
+|» id|[id](#schemaid)|true|none|none|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|» item|any|true|none|A configuration item object|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
+|»»» name|string|true|none|Name of the configuration item, unique for each item type|
+|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» attributes|[object]|false|none|Attributes of the item|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|»»» links|[object]|false|none|Links to external websites for the item|
+|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»»» description|string|false|none|Description for the uri|
+|»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» fullItem|any|true|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|any|false|none|A configuration item object|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|object|false|none|none|
+|»»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+|»»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
+|»»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» targetName|string|false|none|Name of the target configuration item.|
+|»»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
+|»»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
+|»»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|direction|-1|
+|direction|0|
+|direction|1|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationItem_{id}_Full
+
+> Code samples
+
+`GET /rest/configurationItem/{id}/Full`
+
+*Get a configuration item with connections by id*
+
+<h3 id="get__rest_configurationitem_{id}_full-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ],
+  "connectionsToLower": [
+    {
+      "id": "string",
+      "ruleId": "string",
+      "typeId": "string",
+      "type": "string",
+      "targetId": "string",
+      "targetTypeId": "string",
+      "targetName": "string",
+      "targetColor": "string",
+      "description": "string"
+    }
+  ],
+  "connectionsToUpper": [
+    {
+      "id": "string",
+      "ruleId": "string",
+      "typeId": "string",
+      "type": "string",
+      "targetId": "string",
+      "targetTypeId": "string",
+      "targetName": "string",
+      "targetColor": "string",
+      "description": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get__rest_configurationitem_{id}_full-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[fullConfigurationItem](#schemafullconfigurationitem)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationItem_{id}_History
+
+> Code samples
+
+`GET /rest/configurationItem/{id}/History`
+
+*Get a configuration item's history by id, even for deleted items*
+
+<h3 id="get__rest_configurationitem_{id}_history-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "item": {
+    "id": "string",
+    "typeId": "string",
+    "type": "string",
+    "lastChange": "2019-08-24",
+    "oldVersions": [
+      {
+        "name": "string",
+        "type": "string",
+        "changedAt": "2019-08-24",
+        "attributes": [
+          {
+            "typeId": "string",
+            "type": "string",
+            "value": "string"
+          }
+        ],
+        "links": [
+          {
+            "uri": "string",
+            "description": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "connectionsToLower": [
+    {
+      "id": "string",
+      "ruleId": "string",
+      "typeId": "string",
+      "typeName": "string",
+      "reverseName": "string",
+      "upperItemId": "string",
+      "lowerItemId": "string",
+      "lastChange": "2019-08-24",
+      "descriptions": [
+        "string"
+      ]
+    }
+  ],
+  "connectionsToUpper": [
+    {
+      "id": "string",
+      "ruleId": "string",
+      "typeId": "string",
+      "typeName": "string",
+      "reverseName": "string",
+      "upperItemId": "string",
+      "lowerItemId": "string",
+      "lastChange": "2019-08-24",
+      "descriptions": [
+        "string"
+      ]
+    }
+  ]
+}
+```
+
+<h3 id="get__rest_configurationitem_{id}_history-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[itemHistory](#schemaitemhistory)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationitem_type_{itemTypeId}_name_{name}
+
+> Code samples
+
+`GET /rest/configurationitem/type/{itemTypeId}/name/{name}`
+
+*Returns an item that matches the given item type and name.*
+
+<h3 id="get__rest_configurationitem_type_{itemtypeid}_name_{name}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|itemTypeId|path|[mongoid](#schemamongoid)|true|Id of an item type|
+|name|path|string|true|name of an item or type|
 
 > Example responses
 
@@ -3758,11 +4268,68 @@ bearerAuth
 }
 ```
 
-<h3 id="search__rest_configurationitem_{id}-responses">Responses</h3>
+<h3 id="get__rest_configurationitem_type_{itemtypeid}_name_{name}-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## post__rest_configurationItem_{id}_Responsibility
+
+> Code samples
+
+`POST /rest/configurationItem/{id}/Responsibility`
+
+*Take responsibility for the item.*
+
+<h3 id="post__rest_configurationitem_{id}_responsibility-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+```
+
+<h3 id="post__rest_configurationitem_{id}_responsibility-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
@@ -3774,11 +4341,1031 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
-## post__rest_import_ConvertFileToTable
+## delete__rest_configurationItem_{id}_Responsibility
 
 > Code samples
 
-`POST /rest/import/ConvertFileToTable`
+`DELETE /rest/configurationItem/{id}/Responsibility`
+
+*Abandon responsibility for the item.*
+
+<h3 id="delete__rest_configurationitem_{id}_responsibility-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "string",
+  "name": "string",
+  "typeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "links": [
+    {
+      "uri": "string",
+      "description": "string"
+    }
+  ],
+  "users": [
+    "string"
+  ]
+}
+```
+
+<h3 id="delete__rest_configurationitem_{id}_responsibility-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationItem_{id}_Connections
+
+> Code samples
+
+`GET /rest/configurationItem/{id}/Connections`
+
+*Get a configuration item's connections*
+
+<h3 id="get__rest_configurationitem_{id}_connections-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "item": {
+      "id": "string",
+      "typeId": "string",
+      "type": "string",
+      "lastChange": "2019-08-24",
+      "oldVersions": [
+        {
+          "name": "string",
+          "type": "string",
+          "changedAt": "2019-08-24",
+          "attributes": [
+            {
+              "typeId": "string",
+              "type": "string",
+              "value": "string"
+            }
+          ],
+          "links": [
+            {
+              "uri": "string",
+              "description": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "connectionsToLower": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "typeName": "string",
+        "reverseName": "string",
+        "upperItemId": "string",
+        "lowerItemId": "string",
+        "lastChange": "2019-08-24",
+        "descriptions": [
+          "string"
+        ]
+      }
+    ],
+    "connectionsToUpper": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "typeName": "string",
+        "reverseName": "string",
+        "upperItemId": "string",
+        "lowerItemId": "string",
+        "lastChange": "2019-08-24",
+        "descriptions": [
+          "string"
+        ]
+      }
+    ]
+  }
+]
+```
+
+<h3 id="get__rest_configurationitem_{id}_connections-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="get__rest_configurationitem_{id}_connections-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Array with connection objects belonging to the given item*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[itemHistory](#schemaitemhistory)]|false|none|Array with connection objects belonging to the given item|
+|» item|object|false|none|none|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» type|string|false|none|Name of the item type.|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
+|»»» name|string|false|none|Historic name of the item.|
+|»»» type|string|false|none|Historic type name of the item.|
+|»»» changedAt|[date](#schemadate)(date)|false|none|none|
+|»»» attributes|[object]|false|none|Array with attribute objects.|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» type|string|false|none|Historic type name of the attribute.|
+|»»»» value|string|false|none|Historic value of the attribute.|
+|»»» links|[object]|false|none|Array with hyperlinks.|
+|»»»» uri|string|false|none|Historic link address.|
+|»»»» description|string|false|none|Historic link description.|
+|» connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeName|string|false|none|Historic name of the connection type.|
+|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+|» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeName|string|false|none|Historic name of the connection type.|
+|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationItem_{id}_Connections_ToUpper
+
+> Code samples
+
+`GET /rest/configurationItem/{id}/Connections/ToUpper`
+
+*Get a configuration item's connections to items above the current*
+
+<h3 id="get__rest_configurationitem_{id}_connections_toupper-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "item": {
+      "id": "string",
+      "typeId": "string",
+      "type": "string",
+      "lastChange": "2019-08-24",
+      "oldVersions": [
+        {
+          "name": "string",
+          "type": "string",
+          "changedAt": "2019-08-24",
+          "attributes": [
+            {
+              "typeId": "string",
+              "type": "string",
+              "value": "string"
+            }
+          ],
+          "links": [
+            {
+              "uri": "string",
+              "description": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "connectionsToLower": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "typeName": "string",
+        "reverseName": "string",
+        "upperItemId": "string",
+        "lowerItemId": "string",
+        "lastChange": "2019-08-24",
+        "descriptions": [
+          "string"
+        ]
+      }
+    ],
+    "connectionsToUpper": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "typeName": "string",
+        "reverseName": "string",
+        "upperItemId": "string",
+        "lowerItemId": "string",
+        "lastChange": "2019-08-24",
+        "descriptions": [
+          "string"
+        ]
+      }
+    ]
+  }
+]
+```
+
+<h3 id="get__rest_configurationitem_{id}_connections_toupper-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="get__rest_configurationitem_{id}_connections_toupper-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Array with connection objects belonging to the given item*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[itemHistory](#schemaitemhistory)]|false|none|Array with connection objects belonging to the given item|
+|» item|object|false|none|none|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» type|string|false|none|Name of the item type.|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
+|»»» name|string|false|none|Historic name of the item.|
+|»»» type|string|false|none|Historic type name of the item.|
+|»»» changedAt|[date](#schemadate)(date)|false|none|none|
+|»»» attributes|[object]|false|none|Array with attribute objects.|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» type|string|false|none|Historic type name of the attribute.|
+|»»»» value|string|false|none|Historic value of the attribute.|
+|»»» links|[object]|false|none|Array with hyperlinks.|
+|»»»» uri|string|false|none|Historic link address.|
+|»»»» description|string|false|none|Historic link description.|
+|» connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeName|string|false|none|Historic name of the connection type.|
+|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+|» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeName|string|false|none|Historic name of the connection type.|
+|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationItem_{id}_Connections_ToLower
+
+> Code samples
+
+`GET /rest/configurationItem/{id}/Connections/ToLower`
+
+*Get a configuration item's connections below the current item*
+
+<h3 id="get__rest_configurationitem_{id}_connections_tolower-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "item": {
+      "id": "string",
+      "typeId": "string",
+      "type": "string",
+      "lastChange": "2019-08-24",
+      "oldVersions": [
+        {
+          "name": "string",
+          "type": "string",
+          "changedAt": "2019-08-24",
+          "attributes": [
+            {
+              "typeId": "string",
+              "type": "string",
+              "value": "string"
+            }
+          ],
+          "links": [
+            {
+              "uri": "string",
+              "description": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "connectionsToLower": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "typeName": "string",
+        "reverseName": "string",
+        "upperItemId": "string",
+        "lowerItemId": "string",
+        "lastChange": "2019-08-24",
+        "descriptions": [
+          "string"
+        ]
+      }
+    ],
+    "connectionsToUpper": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "typeName": "string",
+        "reverseName": "string",
+        "upperItemId": "string",
+        "lowerItemId": "string",
+        "lastChange": "2019-08-24",
+        "descriptions": [
+          "string"
+        ]
+      }
+    ]
+  }
+]
+```
+
+<h3 id="get__rest_configurationitem_{id}_connections_tolower-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="get__rest_configurationitem_{id}_connections_tolower-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Array with connection objects belonging to the given item*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[itemHistory](#schemaitemhistory)]|false|none|Array with connection objects belonging to the given item|
+|» item|object|false|none|none|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» type|string|false|none|Name of the item type.|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
+|»»» name|string|false|none|Historic name of the item.|
+|»»» type|string|false|none|Historic type name of the item.|
+|»»» changedAt|[date](#schemadate)(date)|false|none|none|
+|»»» attributes|[object]|false|none|Array with attribute objects.|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» type|string|false|none|Historic type name of the attribute.|
+|»»»» value|string|false|none|Historic value of the attribute.|
+|»»» links|[object]|false|none|Array with hyperlinks.|
+|»»»» uri|string|false|none|Historic link address.|
+|»»»» description|string|false|none|Historic link description.|
+|» connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeName|string|false|none|Historic name of the connection type.|
+|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+|» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
+|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» typeName|string|false|none|Historic name of the connection type.|
+|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationItems
+
+> Code samples
+
+`GET /rest/configurationItems`
+
+*Get all configuration items*
+
+<h3 id="get__rest_configurationitems-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page|query|integer|false|Starting page for retrieving items, in portions of 1000 at max|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "items": [
+    {
+      "id": "string",
+      "name": "string",
+      "typeId": "string",
+      "attributes": [
+        {
+          "typeId": "string",
+          "value": "string"
+        }
+      ],
+      "links": [
+        {
+          "uri": "string",
+          "description": "string"
+        }
+      ],
+      "users": [
+        "string"
+      ]
+    }
+  ],
+  "totalItems": 0
+}
+```
+
+<h3 id="get__rest_configurationitems-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="get__rest_configurationitems-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Returns a portion of the whole number of configuration items.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» items|[allOf]|false|none|Array with connection objects belonging to the given item|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
+|»»» name|string|true|none|Name of the configuration item, unique for each item type|
+|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» attributes|[object]|false|none|Attributes of the item|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|»»» links|[object]|false|none|Links to external websites for the item|
+|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»»» description|string|false|none|Description for the uri|
+|»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» totalItems|integer|false|none|Number of all items to be found. If it is greater than the count of the items array, then more pages can be retrieved.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationItems_full
+
+> Code samples
+
+`GET /rest/configurationItems/full`
+
+*Get all configuration items*
+
+<h3 id="get__rest_configurationitems_full-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page|query|integer|false|Starting page for retrieving items, in portions of 1000 at max|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "items": [
+    {
+      "id": "string",
+      "name": "string",
+      "typeId": "string",
+      "attributes": [
+        {
+          "typeId": "string",
+          "value": "string"
+        }
+      ],
+      "links": [
+        {
+          "uri": "string",
+          "description": "string"
+        }
+      ],
+      "users": [
+        "string"
+      ],
+      "connectionsToLower": [
+        {
+          "id": "string",
+          "ruleId": "string",
+          "typeId": "string",
+          "type": "string",
+          "targetId": "string",
+          "targetTypeId": "string",
+          "targetName": "string",
+          "targetColor": "string",
+          "description": "string"
+        }
+      ],
+      "connectionsToUpper": [
+        {
+          "id": "string",
+          "ruleId": "string",
+          "typeId": "string",
+          "type": "string",
+          "targetId": "string",
+          "targetTypeId": "string",
+          "targetName": "string",
+          "targetColor": "string",
+          "description": "string"
+        }
+      ]
+    }
+  ],
+  "totalItems": 0
+}
+```
+
+<h3 id="get__rest_configurationitems_full-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="get__rest_configurationitems_full-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Returns a portion of the whole number of configuration items with connections.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» items|[allOf]|false|none|Array with connection objects belonging to the given item|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|any|false|none|A configuration item object|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[id](#schemaid)|false|none|none|
+|»»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
+|»»»» name|string|true|none|Name of the configuration item, unique for each item type|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»»» attributes|[object]|false|none|Attributes of the item|
+|»»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|»»»» links|[object]|false|none|Links to external websites for the item|
+|»»»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»»»» description|string|false|none|Description for the uri|
+|»»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|object|false|none|none|
+|»»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+|»»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
+|»»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» targetName|string|false|none|Name of the target configuration item.|
+|»»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
+|»»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
+|»»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» totalItems|integer|false|none|Number of all items to be found. If it is greater than the count of the items array, then more pages can be retrieved.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## post__rest_configurationitems_search
+
+> Code samples
+
+`POST /rest/configurationitems/search`
+
+*performs a search for configuration items in the database and returns a list with results.*
+
+> Body parameter
+
+```json
+{
+  "nameOrValue": "string",
+  "itemTypeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "connectionsToUpper": [
+    {
+      "connectionTypeId": "string",
+      "itemTypeId": "string",
+      "count": "0"
+    }
+  ],
+  "connectionsToLower": [
+    {
+      "connectionTypeId": "string",
+      "itemTypeId": "string",
+      "count": "0"
+    }
+  ],
+  "changedAfter": "2019-08-24",
+  "changedBefore": "2019-08-24",
+  "responsibleUser": "string"
+}
+```
+
+<h3 id="post__rest_configurationitems_search-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[searchContent](#schemasearchcontent)|true|Search criteria to filter the list|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "string",
+    "name": "string",
+    "typeId": "string",
+    "attributes": [
+      {
+        "typeId": "string",
+        "value": "string"
+      }
+    ],
+    "links": [
+      {
+        "uri": "string",
+        "description": "string"
+      }
+    ],
+    "users": [
+      "string"
+    ]
+  }
+]
+```
+
+<h3 id="post__rest_configurationitems_search-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="post__rest_configurationitems_search-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*List of configuration items that match all of the given criteria.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[allOf]|false|none|List of configuration items that match all of the given criteria.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[id](#schemaid)|false|none|none|
+|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item, unique for each item type|
+|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» attributes|[object]|false|none|Attributes of the item|
+|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description for the uri|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## post__rest_configurationitems_full_search
+
+> Code samples
+
+`POST /rest/configurationitems/full/search`
+
+*performs a search for configuration items in the database and returns a list with results, including the connections.*
+
+> Body parameter
+
+```json
+{
+  "nameOrValue": "string",
+  "itemTypeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "connectionsToUpper": [
+    {
+      "connectionTypeId": "string",
+      "itemTypeId": "string",
+      "count": "0"
+    }
+  ],
+  "connectionsToLower": [
+    {
+      "connectionTypeId": "string",
+      "itemTypeId": "string",
+      "count": "0"
+    }
+  ],
+  "changedAfter": "2019-08-24",
+  "changedBefore": "2019-08-24",
+  "responsibleUser": "string"
+}
+```
+
+<h3 id="post__rest_configurationitems_full_search-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[searchContent](#schemasearchcontent)|true|Search criteria to filter the list|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "string",
+    "name": "string",
+    "typeId": "string",
+    "attributes": [
+      {
+        "typeId": "string",
+        "value": "string"
+      }
+    ],
+    "links": [
+      {
+        "uri": "string",
+        "description": "string"
+      }
+    ],
+    "users": [
+      "string"
+    ],
+    "connectionsToLower": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "type": "string",
+        "targetId": "string",
+        "targetTypeId": "string",
+        "targetName": "string",
+        "targetColor": "string",
+        "description": "string"
+      }
+    ],
+    "connectionsToUpper": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "type": "string",
+        "targetId": "string",
+        "targetTypeId": "string",
+        "targetName": "string",
+        "targetColor": "string",
+        "description": "string"
+      }
+    ]
+  }
+]
+```
+
+<h3 id="post__rest_configurationitems_full_search-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
+|default|Default|Server error|[error](#schemaerror)|
+
+<h3 id="post__rest_configurationitems_full_search-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*List of configuration items with connections, that match all of the given criteria.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[allOf]|false|none|List of configuration items with connections, that match all of the given criteria.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|any|false|none|A configuration item object|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[id](#schemaid)|false|none|none|
+|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
+|»»» name|string|true|none|Name of the configuration item, unique for each item type|
+|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» attributes|[object]|false|none|Attributes of the item|
+|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|»»» links|[object]|false|none|Links to external websites for the item|
+|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»»» description|string|false|none|Description for the uri|
+|»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
+|»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
+|»»» targetName|string|false|none|Name of the target configuration item.|
+|»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
+|»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
+|»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## post__rest_import_convertFileToTable
+
+> Code samples
+
+`POST /rest/import/convertFileToTable`
 
 *Uploads an XLSX or CSV file and converts it into a JSON structure*
 
@@ -3878,10 +5465,10 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|object|true|A table that has the column descriptions and cells with data|
-|» itemTypeId|body|string(mongo id)|true|Unique id of the item type that will be imported|
+|» itemTypeId|body|[mongoid](#schemamongoid)(mongo id)|true|Unique id|
 |» columns|body|[object]|true|none|
 |»» targetType|body|string|true|Type of the column to be imported|
-|»» targetId|body|string(mongo id)|false|Unique id of the item or attribute that will be imported|
+|»» targetId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
 |» rows|body|[array]|true|none|
 
 #### Enumerated Values
@@ -4018,6 +5605,26 @@ An error object that enumerates all validation errors
 |location|path|
 |location|params|
 
+<h2 id="tocS_mongoid">mongoid</h2>
+<!-- backwards compatibility -->
+<a id="schemamongoid"></a>
+<a id="schema_mongoid"></a>
+<a id="tocSmongoid"></a>
+<a id="tocsmongoid"></a>
+
+```json
+"string"
+
+```
+
+Unique id
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string(mongo id)|false|none|Unique id|
+
 <h2 id="tocS_id">id</h2>
 <!-- backwards compatibility -->
 <a id="schemaid"></a>
@@ -4036,7 +5643,45 @@ An error object that enumerates all validation errors
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|true|none|Unique id|
+|id|[mongoid](#schemamongoid)|true|none|Unique id|
+
+<h2 id="tocS_color">color</h2>
+<!-- backwards compatibility -->
+<a id="schemacolor"></a>
+<a id="schema_color"></a>
+<a id="tocScolor"></a>
+<a id="tocscolor"></a>
+
+```json
+"string"
+
+```
+
+Color code of an item type
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string(color code)|false|none|Color code of an item type|
+
+<h2 id="tocS_date">date</h2>
+<!-- backwards compatibility -->
+<a id="schemadate"></a>
+<a id="schema_date"></a>
+<a id="tocSdate"></a>
+<a id="tocsdate"></a>
+
+```json
+"2019-08-24"
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|string(date)|false|none|none|
 
 <h2 id="tocS_attributeGroupBasic">attributeGroupBasic</h2>
 <!-- backwards compatibility -->
@@ -4114,7 +5759,7 @@ An attribute type object for creating.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|true|none|Unique name of the attribute type|
-|attributeGroupId|string(mongo id)|true|none|id of the attribute group to which the attribute type belongs|
+|attributeGroupId|[mongoid](#schemamongoid)|true|none|id of the attribute group to which the attribute type belongs|
 |validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <h2 id="tocS_attributeType">attributeType</h2>
@@ -4157,6 +5802,121 @@ and
 |---|---|---|---|---|
 |*anonymous*|object|false|none|none|
 |» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
+
+<h2 id="tocS_attributeTypeToItemTypePayload">attributeTypeToItemTypePayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaattributetypetoitemtypepayload"></a>
+<a id="schema_attributeTypeToItemTypePayload"></a>
+<a id="tocSattributetypetoitemtypepayload"></a>
+<a id="tocsattributetypetoitemtypepayload"></a>
+
+```json
+{
+  "newItemTypeName": "string",
+  "backColor": "string",
+  "connectionTypeId": "string",
+  "position": "above",
+  "attributeTypesToTransfer": [
+    {
+      "id": "string"
+    }
+  ]
+}
+
+```
+
+Data needed for migrating an attribute type into an item type
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|newItemTypeName|string|false|none|Name of the new item type. If it is not set, the name of the attribute type will be used instead.|
+|backColor|[color](#schemacolor)|true|none|Background color of the new item type.|
+|connectionTypeId|[mongoid](#schemamongoid)|true|none|Id of the connections type to use when creating new connection rules.|
+|position|string|true|none|The position of the new item in connections to the processed items|
+|attributeTypesToTransfer|[[id](#schemaid)]|false|none|Ids of attributes types that will be transferred to the new item type while processing|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|position|above|
+|position|below|
+
+<h2 id="tocS_attributeTypeToItemTypeResult">attributeTypeToItemTypeResult</h2>
+<!-- backwards compatibility -->
+<a id="schemaattributetypetoitemtyperesult"></a>
+<a id="schema_attributeTypeToItemTypeResult"></a>
+<a id="tocSattributetypetoitemtyperesult"></a>
+<a id="tocsattributetypetoitemtyperesult"></a>
+
+```json
+{
+  "itemType": {
+    "id": "string",
+    "name": "string",
+    "backColor": "string",
+    "attributeGroups": [
+      {
+        "id": "string",
+        "name": "string"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "string",
+      "name": "string",
+      "typeId": "string",
+      "attributes": [
+        {
+          "typeId": "string",
+          "value": "string"
+        }
+      ],
+      "links": [
+        {
+          "uri": "string",
+          "description": "string"
+        }
+      ],
+      "users": [
+        "string"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "string",
+      "typeId": null,
+      "ruleId": null,
+      "upperItem": null,
+      "lowerItem": null,
+      "description": null
+    }
+  ],
+  "deletedAttributeType": {
+    "id": "string",
+    "name": "string",
+    "attributeGroupId": "string",
+    "validationExpression": "string",
+    "attributeGroupName": "string"
+  }
+}
+
+```
+
+Results of processing the migration
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|itemType|[itemType](#schemaitemtype)|false|none|Item type that was created or used in process|
+|items|[[configurationItem](#schemaconfigurationitem)]|false|none|Items that were changed in process|
+|connections|[[connection](#schemaconnection)]|false|none|Connections that were created while processing request|
+|deletedAttributeType|[attributeType](#schemaattributetype)|false|none|Attribute type that was deleted at the end of the process|
 
 <h2 id="tocS_connectionTypeBasic">connectionTypeBasic</h2>
 <!-- backwards compatibility -->
@@ -4242,7 +6002,7 @@ An item type object for creation.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|true|none|Unique name of the item type|
-|backColor|string(color code)|true|none|Color code of the item type|
+|backColor|[color](#schemacolor)|true|none|Color code of an item type|
 |attributeGroups|[[attributeGroup](#schemaattributegroup)]|false|none|Attribute groups that are mapped to the item type|
 
 <h2 id="tocS_itemType">itemType</h2>
@@ -4308,9 +6068,9 @@ A connection rule object for creating. It allows connections between items of tw
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|upperItemTypeId|string(mongo id)|true|none|Unique id of the item type in the upper position|
-|connectionTypeId|string(mongo id)|true|none|Unique id of the connection type|
-|lowerItemTypeId|string(mongo id)|true|none|Unique id of the item type in the lower position|
+|upperItemTypeId|[mongoid](#schemamongoid)|true|none|Unique id of the item type in the upper position|
+|connectionTypeId|[mongoid](#schemamongoid)|true|none|Unique id of the connection type|
+|lowerItemTypeId|[mongoid](#schemamongoid)|true|none|Unique id of the item type in the lower position|
 |maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
 |maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
 |validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
@@ -4459,9 +6219,9 @@ A configuration item object for creating.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|true|none|Name of the configuration item, unique for each item type|
-|typeId|string(mongo id)|true|none|Id of the item type|
+|typeId|[mongoid](#schemamongoid)|true|none|Id of the item type|
 |attributes|[object]|false|none|Attributes of the item|
-|» typeId|string(mongo id)|false|none|Id of the attribute type, must be allowd by the item type|
+|» typeId|[mongoid](#schemamongoid)|false|none|Id of the attribute type, must be allowd by the item type|
 |» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
 |links|[object]|false|none|Links to external websites for the item|
 |» uri|string(url)|false|none|Url of the link, must be http or https|
@@ -4543,14 +6303,14 @@ transformed connection object for full configuration items
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string(mongo id)|true|none|Id of the connection.|
-|ruleId|string(mongo id)|true|none|Id of the connection rule. Rule must contain given item type as target (upper or lower) item type.|
-|typeId|string(mongo id)|false|none|Id of the connection type. If set, it must be equal to the connection type of the rule.|
+|id|[mongoid](#schemamongoid)|true|none|Id of the connection.|
+|ruleId|[mongoid](#schemamongoid)|true|none|Id of the connection rule. Rule must contain given item type as target (upper or lower) item type.|
+|typeId|[mongoid](#schemamongoid)|false|none|Id of the connection type. If set, it must be equal to the connection type of the rule.|
 |type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
-|targetId|string(mongo id)|true|none|Id of the configuration item to connect. Type of the target item must comply to target item type in connection rule.|
-|targetTypeId|string(mongo id)|false|none|Id of the item type of the connection rule.|
+|targetId|[mongoid](#schemamongoid)|true|none|Id of the configuration item to connect. Type of the target item must comply to target item type in connection rule.|
+|targetTypeId|[mongoid](#schemamongoid)|false|none|Id of the item type of the connection rule.|
 |targetName|string|false|none|Name of the target configuration item.|
-|targetColor|string(color code)|false|none|Color code of the target item type|
+|targetColor|[color](#schemacolor)|false|none|Color code of the target item type|
 |description|string|true|none|Connection description, must match the validation expression of the rule.|
 
 <h2 id="tocS_fullConfigurationItem">fullConfigurationItem</h2>
@@ -4625,4 +6385,423 @@ and
 |*anonymous*|object|false|none|none|
 |» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
 |» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+
+<h2 id="tocS_connectionBasic">connectionBasic</h2>
+<!-- backwards compatibility -->
+<a id="schemaconnectionbasic"></a>
+<a id="schema_connectionBasic"></a>
+<a id="tocSconnectionbasic"></a>
+<a id="tocsconnectionbasic"></a>
+
+```json
+{
+  "typeId": null,
+  "ruleId": null,
+  "upperItem": null,
+  "lowerItem": null,
+  "description": null
+}
+
+```
+
+A connection object for creating, linking two configuration items together in a hierarchy
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|typeId|any|true|none|none|
+|ruleId|any|true|none|none|
+|upperItem|any|true|none|none|
+|lowerItem|any|true|none|none|
+|description|any|true|none|none|
+
+<h2 id="tocS_connection">connection</h2>
+<!-- backwards compatibility -->
+<a id="schemaconnection"></a>
+<a id="schema_connection"></a>
+<a id="tocSconnection"></a>
+<a id="tocsconnection"></a>
+
+```json
+{
+  "id": "string",
+  "typeId": null,
+  "ruleId": null,
+  "upperItem": null,
+  "lowerItem": null,
+  "description": null
+}
+
+```
+
+A connection object, linking two configuration items together in a hierarchy
+
+### Properties
+
+allOf
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[id](#schemaid)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[connectionBasic](#schemaconnectionbasic)|false|none|A connection object for creating, linking two configuration items together in a hierarchy|
+
+<h2 id="tocS_neighborItem">neighborItem</h2>
+<!-- backwards compatibility -->
+<a id="schemaneighboritem"></a>
+<a id="schema_neighborItem"></a>
+<a id="tocSneighboritem"></a>
+<a id="tocsneighboritem"></a>
+
+```json
+{
+  "level": 0,
+  "path": "string",
+  "direction": -1,
+  "id": {
+    "id": "string"
+  },
+  "item": {
+    "id": "string",
+    "name": "string",
+    "typeId": "string",
+    "attributes": [
+      {
+        "typeId": "string",
+        "value": "string"
+      }
+    ],
+    "links": [
+      {
+        "uri": "string",
+        "description": "string"
+      }
+    ],
+    "users": [
+      "string"
+    ]
+  },
+  "fullItem": {
+    "id": "string",
+    "name": "string",
+    "typeId": "string",
+    "attributes": [
+      {
+        "typeId": "string",
+        "value": "string"
+      }
+    ],
+    "links": [
+      {
+        "uri": "string",
+        "description": "string"
+      }
+    ],
+    "users": [
+      "string"
+    ],
+    "connectionsToLower": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "type": "string",
+        "targetId": "string",
+        "targetTypeId": "string",
+        "targetName": "string",
+        "targetColor": "string",
+        "description": "string"
+      }
+    ],
+    "connectionsToUpper": [
+      {
+        "id": "string",
+        "ruleId": "string",
+        "typeId": "string",
+        "type": "string",
+        "targetId": "string",
+        "targetTypeId": "string",
+        "targetName": "string",
+        "targetColor": "string",
+        "description": "string"
+      }
+    ]
+  }
+}
+
+```
+
+A neighbor search result, containing a configuration item
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|level|integer|true|none|Levels apart from the origin item|
+|path|string|true|none|Path from the origin item that leads to this item|
+|direction|integer|true|none|Direction, in which the path was created. -1 = up, 0 = both, 1 = down|
+|id|[id](#schemaid)|true|none|Id of the item.|
+|item|[configurationItem](#schemaconfigurationitem)|true|none|The item that was found.|
+|fullItem|[fullConfigurationItem](#schemafullconfigurationitem)|true|none|The item that was found, together with all connections.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|direction|-1|
+|direction|0|
+|direction|1|
+
+<h2 id="tocS_itemHistory">itemHistory</h2>
+<!-- backwards compatibility -->
+<a id="schemaitemhistory"></a>
+<a id="schema_itemHistory"></a>
+<a id="tocSitemhistory"></a>
+<a id="tocsitemhistory"></a>
+
+```json
+{
+  "item": {
+    "id": "string",
+    "typeId": "string",
+    "type": "string",
+    "lastChange": "2019-08-24",
+    "oldVersions": [
+      {
+        "name": "string",
+        "type": "string",
+        "changedAt": "2019-08-24",
+        "attributes": [
+          {
+            "typeId": "string",
+            "type": "string",
+            "value": "string"
+          }
+        ],
+        "links": [
+          {
+            "uri": "string",
+            "description": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "connectionsToLower": [
+    {
+      "id": "string",
+      "ruleId": "string",
+      "typeId": "string",
+      "typeName": "string",
+      "reverseName": "string",
+      "upperItemId": "string",
+      "lowerItemId": "string",
+      "lastChange": "2019-08-24",
+      "descriptions": [
+        "string"
+      ]
+    }
+  ],
+  "connectionsToUpper": [
+    {
+      "id": "string",
+      "ruleId": "string",
+      "typeId": "string",
+      "typeName": "string",
+      "reverseName": "string",
+      "upperItemId": "string",
+      "lowerItemId": "string",
+      "lastChange": "2019-08-24",
+      "descriptions": [
+        "string"
+      ]
+    }
+  ]
+}
+
+```
+
+An object representing all historic states of a configuration item
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|item|object|false|none|none|
+|» id|[mongoid](#schemamongoid)|false|none|Unique id of the item.|
+|» typeId|[mongoid](#schemamongoid)|false|none|Id of the item type.|
+|» type|string|false|none|Name of the item type.|
+|» lastChange|[date](#schemadate)|false|none|Date and time when the item was last changed.|
+|» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
+|»» name|string|false|none|Historic name of the item.|
+|»» type|string|false|none|Historic type name of the item.|
+|»» changedAt|[date](#schemadate)|false|none|Date, when the change to this version occured.|
+|»» attributes|[object]|false|none|Array with attribute objects.|
+|»»» typeId|[mongoid](#schemamongoid)|false|none|Id of the attribute type|
+|»»» type|string|false|none|Historic type name of the attribute.|
+|»»» value|string|false|none|Historic value of the attribute.|
+|»» links|[object]|false|none|Array with hyperlinks.|
+|»»» uri|string|false|none|Historic link address.|
+|»»» description|string|false|none|Historic link description.|
+|connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
+|» id|[mongoid](#schemamongoid)|false|none|Unique id of the connection.|
+|» ruleId|[mongoid](#schemamongoid)|false|none|Id of the connection rule.|
+|» typeId|[mongoid](#schemamongoid)|false|none|Id of the connection type.|
+|» typeName|string|false|none|Historic name of the connection type.|
+|» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|» upperItemId|[mongoid](#schemamongoid)|false|none|Id of the upper configuration item.|
+|» lowerItemId|[mongoid](#schemamongoid)|false|none|Id of the lower configuration item.|
+|» lastChange|[date](#schemadate)|false|none|Date, when the last change occured|
+|» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+|connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
+|» id|[mongoid](#schemamongoid)|false|none|Unique id of the connection.|
+|» ruleId|[mongoid](#schemamongoid)|false|none|Id of the connection rule.|
+|» typeId|[mongoid](#schemamongoid)|false|none|Id of the connection type.|
+|» typeName|string|false|none|Historic name of the connection type.|
+|» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
+|» upperItemId|[mongoid](#schemamongoid)|false|none|Id of the upper configuration item.|
+|» lowerItemId|[mongoid](#schemamongoid)|false|none|Id of the lower configuration item.|
+|» lastChange|[date](#schemadate)|false|none|Date, when the last change occured|
+|» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+
+<h2 id="tocS_searchContent">searchContent</h2>
+<!-- backwards compatibility -->
+<a id="schemasearchcontent"></a>
+<a id="schema_searchContent"></a>
+<a id="tocSsearchcontent"></a>
+<a id="tocssearchcontent"></a>
+
+```json
+{
+  "nameOrValue": "string",
+  "itemTypeId": "string",
+  "attributes": [
+    {
+      "typeId": "string",
+      "value": "string"
+    }
+  ],
+  "connectionsToUpper": [
+    {
+      "connectionTypeId": "string",
+      "itemTypeId": "string",
+      "count": "0"
+    }
+  ],
+  "connectionsToLower": [
+    {
+      "connectionTypeId": "string",
+      "itemTypeId": "string",
+      "count": "0"
+    }
+  ],
+  "changedAfter": "2019-08-24",
+  "changedBefore": "2019-08-24",
+  "responsibleUser": "string"
+}
+
+```
+
+Search criteria. At least one of the properties nameOrValue, itemTypeId or attributes must be set.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|nameOrValue|string|false|none|Part of a configuration item name or attribute value to search for.|
+|itemTypeId|[mongoid](#schemamongoid)|false|none|Id of an item type to be searched for. If this object is used inside a neighbor search, it must be identical to the other item type id.|
+|attributes|[object]|false|none|Array of attribute types and values to search for.|
+|» typeId|[mongoid](#schemamongoid)|true|none|Id of the attribute type to search for|
+|» value|string|true|none|Value of the attribute type, if empty, search for non existent items, value can be negated with leading exclamation mark.|
+|connectionsToUpper|[object]|false|none|Array of connection criteria to search for.|
+|» connectionTypeId|[mongoid](#schemamongoid)|true|none|Id of the connection type, that a searched item must possess.|
+|» itemTypeId|[mongoid](#schemamongoid)|false|none|Optional. Id of the item type, that the connection must have.|
+|» count|string|true|none|Number of connections, that an item must possess. 0 = none, 1 = one, 1+ = at least one, 2+ = more than one.|
+|connectionsToLower|[object]|false|none|Array of connection criteria to search for.|
+|» connectionTypeId|[mongoid](#schemamongoid)|true|none|Id of the connection type, that a searched item must possess.|
+|» itemTypeId|[mongoid](#schemamongoid)|false|none|Optional. Id of the item type, that the connection must have.|
+|» count|string|true|none|Number of connections, that an item must possess. 0 = none, 1 = one, 1+ = at least one, 2+ = more than one.|
+|changedAfter|[date](#schemadate)|false|none|A date, after that the item was changed.|
+|changedBefore|[date](#schemadate)|false|none|A date, after which the item was not changed anymore.|
+|responsibleUser|string|false|none|The account name of the user that must be part of the responsible users' list.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|count|0|
+|count|1|
+|count|1+|
+|count|2+|
+|count|0|
+|count|1|
+|count|1+|
+|count|2+|
+
+<h2 id="tocS_neighborSearch">neighborSearch</h2>
+<!-- backwards compatibility -->
+<a id="schemaneighborsearch"></a>
+<a id="schema_neighborSearch"></a>
+<a id="tocSneighborsearch"></a>
+<a id="tocsneighborsearch"></a>
+
+```json
+{
+  "itemTypeId": "string",
+  "maxLevels": 1,
+  "searchDirection": "up",
+  "extraSearch": {
+    "nameOrValue": "string",
+    "itemTypeId": "string",
+    "attributes": [
+      {
+        "typeId": "string",
+        "value": "string"
+      }
+    ],
+    "connectionsToUpper": [
+      {
+        "connectionTypeId": "string",
+        "itemTypeId": "string",
+        "count": "0"
+      }
+    ],
+    "connectionsToLower": [
+      {
+        "connectionTypeId": "string",
+        "itemTypeId": "string",
+        "count": "0"
+      }
+    ],
+    "changedAfter": "2019-08-24",
+    "changedBefore": "2019-08-24",
+    "responsibleUser": "string"
+  }
+}
+
+```
+
+Search parameters
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|itemTypeId|[mongoid](#schemamongoid)|true|none|Id of the item type to search|
+|maxLevels|integer|true|none|Maximum of levels to search|
+|searchDirection|string|true|none|Direction for the search|
+|extraSearch|[searchContent](#schemasearchcontent)|false|none|Extra filter conditions for the result|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|searchDirection|up|
+|searchDirection|down|
+|searchDirection|both|
 
