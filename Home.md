@@ -50,18 +50,12 @@ You may also write your own clients or connectors to production systems like VMw
 
 ## Prerequisites
 
-The Project CMDB with the solution CMDB is an ASP.NET Application. It requires an Internet Information Server (or another suiting web server) and the .NET framework 4.8 or higher.
+The project **njs-backed** with the solution CMDB is a node/express application. It requires node to be installed. The data will be saved in a MongoDB noSQL database.
 
-The data will be saved in a Microsoft SQL Server database, which must be version 2012 or higher. The complete schema is in the project database. All data access is using stored procedures (only SQL, no .NET code in the database).
+The project **ng-frontend** contains three Angular apps: _cmdb_, _dcman_ and _migration-tool_. Each needs a web server, where the 404 error points to index.html. The apps _cmdb _and _dcman _need the library _backend-access_.
 
 ## Road Map
 
-The Angular frontend for the CMDB has been completely finished, but it works only with the ASP.NET backend yet. The changes neccesary to work with the new backend are nearly finished.
-
-The Node JS/Express with MongoDB backend is feature complete now and has undergone thorough unit testing.
-
-The migration tool from ASP.NET is finished.
-
-Then this whole system will be designed as a containerized app, so you can run it on any Kubernetes cloud. The old ASP.NET and C# apps will then be removed.
+Then this whole system will be designed as a containerized app, so you can run it on any Kubernetes cloud.
 
 I also plan another frontend that looks a little like Microsoft SharePoint, presenting each configuration item type as a table.
