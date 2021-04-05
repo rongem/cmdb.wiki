@@ -4253,6 +4253,8 @@ bearerAuth
     "typeId": "string",
     "type": "string",
     "lastChange": "2019-08-24",
+    "changedBy": "string",
+    "deleted": true,
     "oldVersions": [
       {
         "name": "string",
@@ -4284,6 +4286,7 @@ bearerAuth
       "upperItemId": "string",
       "lowerItemId": "string",
       "lastChange": "2019-08-24",
+      "deleted": true,
       "descriptions": [
         "string"
       ]
@@ -4521,6 +4524,8 @@ bearerAuth
       "typeId": "string",
       "type": "string",
       "lastChange": "2019-08-24",
+      "changedBy": "string",
+      "deleted": true,
       "oldVersions": [
         {
           "name": "string",
@@ -4552,6 +4557,7 @@ bearerAuth
         "upperItemId": "string",
         "lowerItemId": "string",
         "lastChange": "2019-08-24",
+        "deleted": true,
         "descriptions": [
           "string"
         ]
@@ -4600,6 +4606,8 @@ Status Code **200**
 |»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» type|string|false|none|Name of the item type.|
 |»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» changedBy|string|false|none|Account name of the changing person|
+|»» deleted|boolean|false|none|Whether the original item was deleted.|
 |»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
 |»»» name|string|false|none|Historic name of the item.|
 |»»» type|string|false|none|Historic type name of the item.|
@@ -4620,6 +4628,7 @@ Status Code **200**
 |»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» deleted|boolean|false|none|Whether the original connections was deleted|
 |»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
 |» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
 |»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
@@ -4663,6 +4672,8 @@ bearerAuth
       "typeId": "string",
       "type": "string",
       "lastChange": "2019-08-24",
+      "changedBy": "string",
+      "deleted": true,
       "oldVersions": [
         {
           "name": "string",
@@ -4694,6 +4705,7 @@ bearerAuth
         "upperItemId": "string",
         "lowerItemId": "string",
         "lastChange": "2019-08-24",
+        "deleted": true,
         "descriptions": [
           "string"
         ]
@@ -4742,6 +4754,8 @@ Status Code **200**
 |»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» type|string|false|none|Name of the item type.|
 |»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» changedBy|string|false|none|Account name of the changing person|
+|»» deleted|boolean|false|none|Whether the original item was deleted.|
 |»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
 |»»» name|string|false|none|Historic name of the item.|
 |»»» type|string|false|none|Historic type name of the item.|
@@ -4762,6 +4776,7 @@ Status Code **200**
 |»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» deleted|boolean|false|none|Whether the original connections was deleted|
 |»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
 |» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
 |»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
@@ -4805,6 +4820,8 @@ bearerAuth
       "typeId": "string",
       "type": "string",
       "lastChange": "2019-08-24",
+      "changedBy": "string",
+      "deleted": true,
       "oldVersions": [
         {
           "name": "string",
@@ -4836,6 +4853,7 @@ bearerAuth
         "upperItemId": "string",
         "lowerItemId": "string",
         "lastChange": "2019-08-24",
+        "deleted": true,
         "descriptions": [
           "string"
         ]
@@ -4884,6 +4902,8 @@ Status Code **200**
 |»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» type|string|false|none|Name of the item type.|
 |»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» changedBy|string|false|none|Account name of the changing person|
+|»» deleted|boolean|false|none|Whether the original item was deleted.|
 |»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
 |»»» name|string|false|none|Historic name of the item.|
 |»»» type|string|false|none|Historic type name of the item.|
@@ -4904,6 +4924,7 @@ Status Code **200**
 |»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
 |»» lastChange|[date](#schemadate)(date)|false|none|none|
+|»» deleted|boolean|false|none|Whether the original connections was deleted|
 |»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
 |» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
 |»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
@@ -7862,6 +7883,8 @@ A neighbor search result, containing a configuration item
     "typeId": "string",
     "type": "string",
     "lastChange": "2019-08-24",
+    "changedBy": "string",
+    "deleted": true,
     "oldVersions": [
       {
         "name": "string",
@@ -7893,6 +7916,7 @@ A neighbor search result, containing a configuration item
       "upperItemId": "string",
       "lowerItemId": "string",
       "lastChange": "2019-08-24",
+      "deleted": true,
       "descriptions": [
         "string"
       ]
@@ -7928,6 +7952,8 @@ An object representing all historic states of a configuration item
 |» typeId|[mongoid](#schemamongoid)|false|none|Id of the item type.|
 |» type|string|false|none|Name of the item type.|
 |» lastChange|[date](#schemadate)|false|none|Date and time when the item was last changed.|
+|» changedBy|string|false|none|Account name of the changing person|
+|» deleted|boolean|false|none|Whether the original item was deleted.|
 |» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
 |»» name|string|false|none|Historic name of the item.|
 |»» type|string|false|none|Historic type name of the item.|
@@ -7948,6 +7974,7 @@ An object representing all historic states of a configuration item
 |» upperItemId|[mongoid](#schemamongoid)|false|none|Id of the upper configuration item.|
 |» lowerItemId|[mongoid](#schemamongoid)|false|none|Id of the lower configuration item.|
 |» lastChange|[date](#schemadate)|false|none|Date, when the last change occured|
+|» deleted|boolean|false|none|Whether the original connections was deleted|
 |» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
 |connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
 |» id|[mongoid](#schemamongoid)|false|none|Unique id of the connection.|
