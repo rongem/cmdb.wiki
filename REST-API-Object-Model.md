@@ -126,13 +126,10 @@ Full Configuration items contain the configuration items together with connectio
 ## Other object
 ### TransferTable
 Used for importing configuration items.
- * columns: ColumnMap[] // List of column names
+ * columns: // List of column types
+   * targetType: string // One of the values name, attribute, connection to upper, connection to lower, linkdescription, linkaddress
+   * targetId: string // Id of the attribute or connection type, with other target types empty
  * rows: string[][] // First dimension is rows, second is cells in row
-
-#### ColumnMap
- * number: number // Index of the column in the table
- * name: string // Internal name of the column
- * caption: string // Explicit name of the column
 
 ### LineMessage
 Used for returning results from import by line
@@ -150,6 +147,8 @@ The search object contains search parameters. All values are optional, but at le
  * attributes: SearchAttribute[] // Attributes to be searched for
  * connectionsToUpper: SearchConnection[] // Connection prototypes that an item must have to be found. Item type must be set for this to work.
  * connectionsToLower: SearchConnection[] // Connection prototypes that an item must have to be found. Item type must be set for this to work.
+ * changedBefore: date // Changes must not happened after the given date
+ * changedAfter: date // Changes must have happened after that given date
  * responsibleToken: string // User token that must be responsible in item to be found
 
 #### SearchAttribute
@@ -168,58 +167,43 @@ The NeighborSearch object starts the search from a given item and follows the co
  * sourceItem: Guid // UUID of the source item from where the search is started
  * itemType: Guid // UUID of the item type that is searched for
  * maxLevels: number // Number of connections (hops) away from the source item that must not be exceeded
- * searchDirection: number // -1 = upward, 0 = both, 1 = downward
+ * searchDirection: string // On of the values up, down, both
  * extraSearch: Search // Extra search information in a Search object
 
 ## History Objects
-### HistoryEntry
- Contains changes of an object.
- * DateTime: number // Date and time in Unix ticks when the change occured
- * Scope: string // Single character flag for the scope of the change, item (I), connection (C) or attribute (A)
- * Subject: string // Name of the subject of the change
- * Text: string // Textual information about the change
- * Responsible: string // User token for the user that made the change
-
-### HistoricConfigurationItem
+### ItemHistory
 Contains detailled change information for a configuration item.
- * Id: Guid // UUID of the item
- * CurrentTypeName: String // Current name of the item type, if available
- * activeItemPresent: bool // Whether there is an active item or not
- * activeItem: ConfigurationItem // Present item, if available
- * ItemChanges: HistoricItem[] // All changes of the item itself
- * Attributes: HistoricAttribute[] // All changes to attributes of the item
- * Connections: HistoricConnection[] // All changes to connections between this item and others
-
-#### HistoricItem
-Contains detailled change information for an attribute.
- * TypeId: Guid // UUID of the item type
- * TypeName: string // Name of the item type at the time of the change (may differ from the actual type name)
- * OldName: string // Name of the item before the change
- * NewName: string // Name of the item after the change
- * ChangeDate: number// Date and time in Unix ticks of the change
- * ChangedByToken: string // User token of the person who changed the item
-
-#### HistoricAttribute
- * Id: Guid // UUID of the attribute
- * TypeId: Guid // UUID of the attribute type
- * TypeName: string // Name of the attribute type at the time of change, may differ from the present type name
- * ItemId: Guid // UUID of the configuration item
- * OldValue: string // Value of the attribute before the change
- * NewValue: string // Value of the attribute after the change
- * ChangeDate: number// Date and time in unix ticks of the change
- * ChangedByToken: string // User token of the person who changed the item
+ * item // Object with item information
+   * id: string // Mongo Id of the item
+   * typeId: string // Mongo Id of the item type
+   * type: string // Name of the item type
+   * lastChange: date // Date, when the last change occured
+   * oldVersions: Array // Array of historic items
+     * name: string // Name of the item at that stage
+     * type: string // Name of the item type at that stage
+     * changedAt: date // Date, when that stage was saved
+     * changedBy: string // Account name of the person who saved this version
+     * attributes: Array // Array with attributes
+       * typeId: string // Id of the attribute type
+       * type: string // Name of the attribute type at that stage
+       * value: string // Value of the item at that stage
+     * links: Array // Array with links to external sites
+       * uri: string // Uri of the link
+       * description: string // Link description
+     * responsibleUsers: string [] // Array of account names of the responsible users at that stage
+   * deleted: boolean // Whether the item is deleted
+ * connectionsToLower: HistoricConnections[] // Array of connections to lower
+ * connectionsToUpper: HistoricConnections[] // Array of connections to upper
 
 #### HistoricConnection
 Contains detailled change information for an connection.
- * Id: Guid // UUID of the connection
- * TypeId: Guid // UUID of the connection type
- * TypeName: string // Name (forward or reverse, depending on the position of the source item) of the connection type at the time of change, may differ from the present type name
- * RuleId: Guid // UUID of the connection rule
- * TargetItemId: Guid // UUID of the target configuration item
- * TargetItemName: string // Name of the target configuration item at the time of change, may differ from the present name
- * TargetItemTypeName: string // Name of the target item type at the time of change, may differ from the present name
- * TargetItemActive: bool // Whether or not the target item is still existing
- * Description: Description of the Connection before the change
- * Action: What action was taken to the connection
- * ChangeDate: number // Date and time in unix ticks of the change
- * ChangedByToken: string // User token of the person who changed the item
+ * id: string // Mongo Id of the connection
+ * ruleId: string // Mongo Id of the connection rule
+ * typeId: string // Mongo Id of the connection type
+ * typeName: string // Name of the connection type at the time of change, may differ from the present type name
+ * reverseName: string // Reverse name of the connection type at the time of change, may differ from the present reverse name
+ * upperItemId: string // MongoId of the upper configuration item
+ * lowerItemId: string // MongoId of the lower configuration item
+ * lastChange: date // Date of the last change
+ * deleted: boolean // Whether the connections was deleted
+ * descriptions: string[] // Array of historic descriptions
