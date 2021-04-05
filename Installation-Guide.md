@@ -2,17 +2,16 @@
 The installation of this multi tier application needs a little bit developer experience and a visual studio IDE.
 
 ## 1. Database setup
-Create a database on an MS SQL Server somewhere in your network. Version 2012 or higher is necessary. The database name is up to you, and since I use prefixes, it will also work along with other applications. The dbo schema must be used or you`ll have to rewrite dozends of stored procedures.
-
-Use the Visual Studio Schema comparison from the database project context menu to create the tables and stored procedures.
-
-The application's user - which can be a computer account - doesn't need data writer rights, it only must be able to execute all stored procedures.
+Create a MongoDB database in your network or with a cloud provider. The database name is up to you. 
 
 ## 2. Backend setup
-Use an IIS and deploy the compiled CMDB project to a directory of your choice. Create an application that is able to run ASP.NET version 4.8 and enable Windows Authentication on the directory. The application pool user needs a login in the database. Change the web.config file to adjust the connection string.
+Use NodeJS and deploy the build directory. You may also use the Dockerfile.
+Just take the connections string and add it to the environemnt variable MONGODB_URI. Also set the variable AUTH_MODE to either `jwt` or `ntlm`.
+
+If you set it to jwt, also set a server secret with the variable JWT_SERVER_KEY and choose a salt value between 12 and 16 and set it in the variable SALT. Higher salt values are more secure, but take longer for encrypting the password (12 = 500 ms, 15 = 2 s).
 
 ## 3. Frontend Setup
-Use web server for the Angular project cmdb. It may be the IIS used for 2. or another server. CORS is not a problem, since it will be handled properly by the backend.
+Use web server for the Angular project cmdb. It may be any web server that redirects 404 messages to `index.html`. CORS is not a problem, since it will be handled properly by the backend.
 
 If you are unfamiliar with angular:
 1. Install NodeJS on your development machine.
@@ -27,3 +26,5 @@ If you are unfamiliar with angular:
 10. Create one or more users with the role Administrator so that the security mechanisms take place.
 
 The GUI of cmdb is in German, but prepared for translating. An English translation for every phrase is enclosed in i18n attributes. Use Angular i18n features to create your own localized version. DCMan is completely written in English.
+
+You may also use the Dockerfile.
