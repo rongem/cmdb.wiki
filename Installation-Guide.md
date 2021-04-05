@@ -13,6 +13,8 @@ If you set it to jwt, also set two other environment variables:
  * JWT_SERVER_KEY with a server secret
  * SALT with a value between 12 and 16. Higher salt values are more secure, but take longer for encrypting the password (12 = 500 ms, 15 = 2 s).
 
+If you set the environment variable AUTH_MODE to ntlm, you need a windows Server to run the application on.
+
 ## 3. Frontend Setup
 Use web server for the Angular project cmdb. It may be any web server that redirects 404 messages to `index.html`. CORS is not a problem, since it will be handled properly by the backend.
 
