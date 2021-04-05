@@ -6,9 +6,12 @@ Create a MongoDB database in your network or with a cloud provider. The database
 
 ## 2. Backend setup
 Use NodeJS and deploy the build directory. You may also use the Dockerfile.
+
 Just take the connections string and add it to the environemnt variable MONGODB_URI. Also set the variable AUTH_MODE to either `jwt` or `ntlm`.
 
-If you set it to jwt, also set a server secret with the variable JWT_SERVER_KEY and choose a salt value between 12 and 16 and set it in the variable SALT. Higher salt values are more secure, but take longer for encrypting the password (12 = 500 ms, 15 = 2 s).
+If you set it to jwt, also set two other environment variables:
+ * JWT_SERVER_KEY with a server secret
+ * SALT with a value between 12 and 16. Higher salt values are more secure, but take longer for encrypting the password (12 = 500 ms, 15 = 2 s).
 
 ## 3. Frontend Setup
 Use web server for the Angular project cmdb. It may be any web server that redirects 404 messages to `index.html`. CORS is not a problem, since it will be handled properly by the backend.
