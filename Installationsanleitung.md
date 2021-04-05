@@ -8,13 +8,17 @@ Erstellen Sie eine MongoDB-Datenbank in ihrem Netzwerk oder bei einem Cloud-Anbi
 
 ## 2. Backend-Installation
 
-Verwenden Sie einen Internet Information Server und deployen Sie das kompilierte Projekt CMDB in ein Verzeichnis Ihrer Wahl. Erzeugen Sie daraus eine Anwendung, die ASP.NET in der Version 4.8 ausführen kann. Der Benutzer für den Anwendungspool muss sich auf der Datenbank anmelden und gespeicherte Prozeduren ausführen können.
+Verwenden Sie einen NodeJS und deployen Sie Verzeichnis build. Sie können auch das mitgelieferte Dockerfile nutzen.
 
-Ändern Sie die Datei web.config, um die Verbindungszeichenfolge im Wert ConnectionString anzupassen.
+Setzen Sie den Connection String zur Datenbank in die Umgebungsvariable MONGODB_URI. Setzen Sie außerdem die Variable AUTH_MODE entweder auf `jwt` oder `ntlm`.
+
+Wenn Sie die Variable auf jwt setzen, benötigen Sie zwei zusätzliche Variablen:
+ * JWT_SERVER_KEY enthält das Geheimnis zum Signieren des JWT-Tokens.
+ * SALT enthält einen Wert zwischen 12 und 16, mit dem Sie die Verschlüsselungsstärke für die Passwörter festlegen. 12 ist normale Sicherheit und benötigt ca. 500 ms für die Verschlüsselung, 15 ist sicherer, benötigt aber rund 2 Sekunden.
 
 ## 3. Frontend-Installation
 
-Verwenden Sie einen beliebigen Web-Server für das Angular-Projekt CMDB. Der IIS für das Backend darf verwendet werden, Sie können aber auch einen anderen Server einsetzen. CORS funktioniert mit der Anwendung, weil das Backend sich darum kümmert.
+Verwenden Sie einen beliebigen Web-Server für das Angular-Projekt CMDB. Sie können auch einen beliebigen Web-Server einsetzen, bei dem der HTTP-Fehler 404 auf die Seite index.html umgeleitet wird. CORS funktioniert mit der Anwendung, weil das Backend sich darum kümmert.
 
 Falls Sie nicht mit Angular vertraut sind, hier eine Kurzanleitung:
 
@@ -31,3 +35,4 @@ Falls Sie nicht mit Angular vertraut sind, hier eine Kurzanleitung:
 
 Die Anwendung cmdb ist vollständig in Deutsch geschrieben, kann aber mit dem Angular-Werkzeug i18n internationalisiert werden. Eine englische Übersetzung aller Begriffe ist in den i18n-Attributen enthalten. DCMan ist vollständig englisch, derzeit existiert keine deutsche Übersetzung.
 
+Sie können auch das mitgelieferte Dockerfile benutzen.
