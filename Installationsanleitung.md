@@ -16,6 +16,8 @@ Wenn Sie die Variable auf jwt setzen, benötigen Sie zwei zusätzliche Variablen
  * JWT_SERVER_KEY enthält das Geheimnis zum Signieren des JWT-Tokens.
  * SALT enthält einen Wert zwischen 12 und 16, mit dem Sie die Verschlüsselungsstärke für die Passwörter festlegen. 12 ist normale Sicherheit und benötigt ca. 500 ms für die Verschlüsselung, 15 ist sicherer, benötigt aber rund 2 Sekunden.
 
+Wenn Sie die Umgebungsvariable AUTH_MODE auf ntlm setzen, benötigen Sie einen Windows-Server für die Anwendung.
+
 ## 3. Frontend-Installation
 
 Verwenden Sie einen beliebigen Web-Server für das Angular-Projekt CMDB. Sie können auch einen beliebigen Web-Server einsetzen, bei dem der HTTP-Fehler 404 auf die Seite index.html umgeleitet wird. CORS funktioniert mit der Anwendung, weil das Backend sich darum kümmert.
