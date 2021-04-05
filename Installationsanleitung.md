@@ -1,14 +1,10 @@
 # Installationsanleitung
 
-Die Installation dieser Mehrschichtanwendung benötigt ein wenig Programmiererfahrung und eine Visual Studio IDE.
+Die Installation dieser Mehrschichtanwendung benötigt ein wenig Programmiererfahrung.
 
 ## 1. Datenbank-Installlation
 
-Erstellen Sie eine Datenbank auf einem MS SQL Server in ihrem Netzwerk. Vresion 2012 oder höher wird benötigt. Der Name der Datenbank kann frei gewählt werden; und weil ich Präfixe für alle Tabellen und Stored Procedures verwende, ist auch die Integration in eine existierende Datenbank mit anderen Applikationsdaten möglich, wenn auch nicht empfohlen. Es muss zwingend das dbo-Schema verwendet werden, sonst müssen Dutzende Stored Procedures geändert werden.
-
-Verwenden Sie den Schemaabgleich im Kontextmenü des Database-Projekts, um damit automatisiert die Tabellen und Stored Procedures zu erzeugen.
-
-Der Benutzer, mit dem die Anwendung auf die Datenbank zugreift - auch ein Computerkonto kann verwendet werden - benötigt keine Schreibrechte auf Tabellen. Es ist nur notwendig, alle Stored Procedures ausführen zu dürfen.
+Erstellen Sie eine MongoDB-Datenbank in ihrem Netzwerk oder bei einem Cloud-Anbieter. Der Name der Datenbank kann frei gewählt werden.
 
 ## 2. Backend-Installation
 
