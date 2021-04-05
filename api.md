@@ -2415,6 +2415,7 @@ bearerAuth
 |401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
 |403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|conflict with existing entities|[error](#schemaerror)|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
 |default|Default|Server error|[error](#schemaerror)|
