@@ -32,4 +32,4 @@ If you are unfamiliar with angular:
 
 The GUI of cmdb is in German, but prepared for translating. An English translation for every phrase is enclosed in i18n attributes. Use Angular i18n features to create your own localized version. DCMan is completely written in English.
 
-You may also use the Dockerfile.
+You may also use the Dockerfile. Just install docker and run `npm run docker:all` on ng-frontend and `npm run docker` on njs-backend. Or just `docker-compose up` on ng-frontend.
