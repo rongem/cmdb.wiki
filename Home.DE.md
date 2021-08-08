@@ -34,23 +34,20 @@ Es gibt drei Rollen: Administratoren, Editoren und Leser. Administrationsrechte 
 
 Die CMDB wurde systematisch als konf&ouml;deratives System gestaltet. So kann jedes Item mit Hyperlinks versehen werden, um in anderen Systemen (z. B. einem Wiki) weitere Informationen abzulegen und diese schnell zu erreichen. Auch ist jedes Objekt &uuml;ber einen Link eindeutig adressierbar und kann somit in anderen Systemen verlinkt werden.
 
-&Uuml;ber eine REST-API k&ouml;nnen beliebige Programme auf die Daten zugreifen, und alle Funktionen inklusive der administrativen ausf&uuml;hren. Die Sicherheitsmechanismen greifen auf dem Applikationsserver, d. h. es k&ouml;nnen auch &uuml;ber REST nur die Aktionen ausgef&uuml;hrt werden, f&uuml;r die der aufrufende Benutzer berechtigt ist. Die Authentifizierung erfolgt &uuml;ber HTTP mit Windows-Benutzern aus der Dom&auml;ne.
+&Uuml;ber eine REST-API k&ouml;nnen beliebige Programme auf die Daten zugreifen, und alle Funktionen inklusive der administrativen ausf&uuml;hren. Die Sicherheitsmechanismen greifen auf dem Applikationsserver, d. h. es k&ouml;nnen auch &uuml;ber REST nur die Aktionen ausgef&uuml;hrt werden, f&uuml;r die der aufrufende Benutzer berechtigt ist. Die Authentifizierung erfolgt &uuml;ber HTTP mit JWT oder alternativ mit Windows-Benutzern aus der Dom&auml;ne.
 
 Als primäres Frontend dient eine Angular App. Zudem existiert ein Angular-Client namens DCMan (DataCenter Manager), der auf vorgegebene Datenstrukturen und Prozesse aufsetzt und zeigt, welche M&ouml;glichkeiten mit dem System sonst noch realisierbar sind. dieser setzt ein Datenmodell voraus, das er bei der ersten Verbindung mit dem Backend anlegt.
 
-Es können eigene Addons, z. B. zur Synchronisation mit VMware oder HPE OneView.
+Es können eigene Addons, z. B. zur Synchronisation mit VMware oder HPE OneView, geschaffen werden.
 
 ## Voraussetzungen
 
-Das Projekt CMDB innerhalb der Projektmappe CMDB ist eine ASP.NET-Anwendung. Sie ben&ouml;tigt einen Internet Information Server und das .NET Framework 4.8 oder h&ouml;her.
+Das Projekt **njs-backend** ist eine NodeJS/Express-Anwendung. Sie ben&ouml;tigt NodeJS. Zur Speicherung der Daten wird eine MongoDB noSQL-Datenbank ben&ouml;tigt.
 
-Zur Speicherung der Daten wird eine MS SQL Server Datenbank ab Version 2012 ben&ouml;tigt, deren Schema im Projekt Database enthalten ist. Der Datenzugriff erfolgt ausschlie&szlig;lich &uuml;ber Stored Procedures. Diese verzichten konsequent auf .NET-Code in der Datenbank.
+Das Projekt **ng-frontent** enthält drei Angular-Apps: _cmdb_, _dcman_ und _migration-tool_. Letzteres dient zur Migration von der alten ASP.NET-Umgebung auf das neue System. Die Apps _cmdb_ und _dcman_ benötigen die Bibliothek _backend-access_.
 
 ## Ausblick
 
-Das NodeJS / Express und MongoDB Backend ist fertiggestellt und sorgfältigem Unit testing unterzogen worden. Das Migrationstool ist fertiggestellt.
+Die Anwendung wird für Containerisierung vorbereitet, so dass sie auf jeder Kubernetes Cloud lauffähig ist.
 
-Die Angular Frontends werden auf das neue Backend umgestellt. Im Anschluss wird die Anwendung für Containerisierung vorbereitet, so dass sie auf jeder Kubernetes Cloud lauffähig ist.
-
-Darüber hinaus plane ich noch ein Frontend, das ein wenig an Microsoft SharePoint erinnert, und in dem alle Item-Typen als Tabellen dargestellt werden.
-
+Darüber hinaus plane ich noch ein Frontend, das ein wenig an Microsoft SharePoint Listen erinnert, und in dem alle Item-Typen als Tabellen dargestellt werden.
