@@ -1,6 +1,14 @@
 ---
-title: DCCMDB v2.0
-language_tabs: []
+title: DCCMDB v2.2
+language_tabs:
+  - shell: Shell
+  - http: HTTP
+  - javascript: JavaScript
+  - ruby: Ruby
+  - python: Python
+  - php: PHP
+  - java: Java
+  - go: Go
 toc_footers: []
 includes: []
 search: true
@@ -11,9 +19,9 @@ headingLevel: 2
 
 <!-- Generator: Widdershins v4.0.1 -->
 
-<h1 id="dccmdb">DCCMDB v2.0</h1>
+<h1 id="dccmdb">DCCMDB v2.2</h1>
 
-> Scroll down for example requests and responses.
+> Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
 Base URLs:
 
@@ -32,8 +40,6 @@ Base URLs:
 <h1 id="dccmdb-default">Default</h1>
 
 ## get__login
-
-> Code samples
 
 `GET /login`
 
@@ -64,15 +70,22 @@ Base URLs:
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|string|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="get__login-responseschema">Response Schema</h3>
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
 ## post__login
-
-> Code samples
 
 `POST /login`
 
@@ -92,8 +105,8 @@ This operation does not require authentication
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|object|true|Authentication data|
-|» accountName|body|string|false|Account name of the user to authenticate|
-|» passphrase|body|string|false|Passphrase of the user|
+|» accountName|body|string|false|none|
+|» passphrase|body|string(complex password)|false|(Only required for JWT): Passphrase for the user|
 
 > Example responses
 
@@ -111,10 +124,10 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
 
 <h3 id="post__login-responseschema">Response Schema</h3>
 
@@ -123,15 +136,49 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» token|string|false|none|JWT token|
-|» userName|string|false|none|Name of the authenticated user.|
+|» userName|string|false|none|none|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
 ## post__rest_attributegroup
-
-> Code samples
 
 `POST /rest/attributegroup`
 
@@ -149,7 +196,8 @@ This operation does not require authentication
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[attributeGroupBasic](#schemaattributegroupbasic)|true|Data for the new attribute group|
+|body|body|object|true|Data for the new attribute group|
+|» name|body|string|true|Unique name of the attribute group|
 
 > Example responses
 
@@ -166,12 +214,74 @@ This operation does not require authentication
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[attributeGroup](#schemaattributegroup)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_attributegroup-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*An attribute group object that handles multiple attribute types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -179,8 +289,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributegroup_{id}
-
-> Code samples
 
 `GET /rest/attributegroup/{id}`
 
@@ -190,7 +298,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -207,11 +315,73 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeGroup](#schemaattributegroup)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_attributegroup_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An attribute group object that handles multiple attribute types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -219,8 +389,6 @@ bearerAuth
 </aside>
 
 ## put__rest_attributegroup_{id}
-
-> Code samples
 
 `PUT /rest/attributegroup/{id}`
 
@@ -239,8 +407,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[attributeGroup](#schemaattributegroup)|true|Atribute group to update|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|body|body|[#/paths/~1rest~1attributegroup/post/responses/201/content/application~1json/schema](#schema#/paths/~1rest~1attributegroup/post/responses/201/content/application~1json/schema)|true|Atribute group to update|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -257,14 +425,83 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeGroup](#schemaattributegroup)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_attributegroup_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An attribute group object that handles multiple attribute types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -272,8 +509,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_attributegroup_{id}
-
-> Code samples
 
 `DELETE /rest/attributegroup/{id}`
 
@@ -283,7 +518,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -300,12 +535,81 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeGroup](#schemaattributegroup)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_attributegroup_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An attribute group object that handles multiple attribute types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -313,8 +617,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributegroup_{id}_ItemType{itemTypeId}_CountAttributes
-
-> Code samples
 
 `GET /rest/attributegroup/{id}/ItemType{itemTypeId}/CountAttributes`
 
@@ -324,8 +626,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|itemTypeId|path|[mongoid](#schemamongoid)|true|Id of an item type|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|itemTypeId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of an item type|
 
 > Example responses
 
@@ -335,11 +637,21 @@ bearerAuth
 0
 ```
 
-> 401 Response
+> 400 Response
 
 ```json
 {
-  "message": "string"
+  "message": "string",
+  "data": {
+    "errors": [
+      {
+        "value": "string",
+        "msg": "string",
+        "param": "string",
+        "location": "body"
+      }
+    ]
+  }
 }
 ```
 
@@ -348,10 +660,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|integer|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_attributegroup_{id}_itemtype{itemtypeid}_countattributes-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -359,8 +716,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributegroup_{id}_candelete
-
-> Code samples
 
 `GET /rest/attributegroup/{id}/candelete`
 
@@ -370,7 +725,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -380,11 +735,21 @@ bearerAuth
 "true"
 ```
 
-> 401 Response
+> 400 Response
 
 ```json
 {
-  "message": "string"
+  "message": "string",
+  "data": {
+    "errors": [
+      {
+        "value": "string",
+        "msg": "string",
+        "param": "string",
+        "location": "body"
+      }
+    ]
+  }
 }
 ```
 
@@ -393,10 +758,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|string|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_attributegroup_{id}_candelete-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -404,8 +814,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributegroups
-
-> Code samples
 
 `GET /rest/attributegroups`
 
@@ -429,32 +837,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_attributegroups-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An attribute group object that handles multiple attribute types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-|»» name|string|true|none|Unique name of the attribute group|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -462,8 +893,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributegroups_inItemType_{id}
-
-> Code samples
 
 `GET /rest/attributegroups/inItemType/{id}`
 
@@ -473,7 +902,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -493,33 +922,63 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_attributegroups_initemtype_{id}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An attribute group object that handles multiple attribute types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-|»» name|string|true|none|Unique name of the attribute group|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -527,8 +986,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributegroups_notInItemType_{id}
-
-> Code samples
 
 `GET /rest/attributegroups/notInItemType/{id}`
 
@@ -538,7 +995,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -558,33 +1015,63 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_attributegroups_notinitemtype_{id}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An attribute group object that handles multiple attribute types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-|»» name|string|true|none|Unique name of the attribute group|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -592,8 +1079,6 @@ bearerAuth
 </aside>
 
 ## post__rest_attributetype
-
-> Code samples
 
 `POST /rest/attributetype`
 
@@ -613,7 +1098,10 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[attributeTypeBasic](#schemaattributetypebasic)|true|Data for the new attribute type|
+|body|body|object|true|Data for the new attribute type|
+|» name|body|string|true|Unique name of the attribute type|
+|» attributeGroupId|body|string(mongo id)|true|Unique id|
+|» validationExpression|body|string(regular expression)|true|Regular expression that is used for validation of attribute values|
 
 > Example responses
 
@@ -633,12 +1121,83 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[attributeType](#schemaattributetype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_attributetype-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*An attribute type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|Unique name of the meta data element|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -646,8 +1205,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributetype_{id}
-
-> Code samples
 
 `GET /rest/attributetype/{id}`
 
@@ -657,7 +1214,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -677,11 +1234,82 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeType](#schemaattributetype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_attributetype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An attribute type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|Unique name of the meta data element|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -689,8 +1317,6 @@ bearerAuth
 </aside>
 
 ## put__rest_attributetype_{id}
-
-> Code samples
 
 `PUT /rest/attributetype/{id}`
 
@@ -712,8 +1338,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[attributeType](#schemaattributetype)|true|Updated attribute type|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|body|body|[#/paths/~1rest~1attributetype/post/responses/201/content/application~1json/schema](#schema#/paths/~1rest~1attributetype/post/responses/201/content/application~1json/schema)|true|Updated attribute type|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -733,14 +1359,92 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeType](#schemaattributetype)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_attributetype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An attribute type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|Unique name of the meta data element|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -748,8 +1452,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_attributetype_{id}
-
-> Code samples
 
 `DELETE /rest/attributetype/{id}`
 
@@ -759,7 +1461,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -779,12 +1481,90 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeType](#schemaattributetype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_attributetype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An attribute type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|An attribute type object for creating.|
+|»» name|string|true|none|Unique name of the attribute type|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
+|»» attributeGroupName|string|false|none|Unique name of the meta data element|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -792,8 +1572,6 @@ bearerAuth
 </aside>
 
 ## post__rest_attributetype_{id}_converttoitemtype
-
-> Code samples
 
 `POST /rest/attributetype/{id}/converttoitemtype`
 
@@ -819,8 +1597,10 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|body|body|[attributeTypeToItemTypePayload](#schemaattributetypetoitemtypepayload)|true|Updated attribute type|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|body|body|object|true|Updated attribute type|
+|» newItemTypeName|body|string|false|Unique name of the meta data element|
+|» backColor|body|string(color code)|true|Color code of an item type|
 
 > Example responses
 
@@ -893,12 +1673,151 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[attributeTypeToItemTypeResult](#schemaattributetypetoitemtyperesult)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_attributetype_{id}_converttoitemtype-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Results of processing the migration*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» itemType|any|false|none|An item type object.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|object|false|none|An item type object for creation.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» items|[allOf]|false|none|Items that were changed in process|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»»» links|[object]|false|none|Links to external websites for the item|
+|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»»» description|string|false|none|Description|
+|»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» connections|[allOf]|false|none|Connections that were created while processing request|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*continued*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» deletedAttributeType|any|false|none|An attribute type object.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|»» *anonymous*|object|false|none|none|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -906,8 +1825,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributetype_{id}_candelete
-
-> Code samples
 
 `GET /rest/attributetype/{id}/candelete`
 
@@ -917,7 +1834,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -927,11 +1844,21 @@ bearerAuth
 "true"
 ```
 
-> 401 Response
+> 400 Response
 
 ```json
 {
-  "message": "string"
+  "message": "string",
+  "data": {
+    "errors": [
+      {
+        "value": "string",
+        "msg": "string",
+        "param": "string",
+        "location": "body"
+      }
+    ]
+  }
 }
 ```
 
@@ -940,29 +1867,72 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|string|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_attributetype_{id}_candelete-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth
 </aside>
 
-## get__rest_attributetype_{id}_itemAttributes_count
+## get__rest_attributetype_{id}_attributes_count
 
-> Code samples
-
-`GET /rest/attributetype/{id}/itemAttributes/count`
+`GET /rest/attributetype/{id}/attributes/count`
 
 *Returns the number of existing attributes of the given attribute type*
 
-<h3 id="get__rest_attributetype_{id}_itemattributes_count-parameters">Parameters</h3>
+<h3 id="get__rest_attributetype_{id}_attributes_count-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -972,23 +1942,78 @@ bearerAuth
 0
 ```
 
-> 401 Response
+> 400 Response
 
 ```json
 {
-  "message": "string"
+  "message": "string",
+  "data": {
+    "errors": [
+      {
+        "value": "string",
+        "msg": "string",
+        "param": "string",
+        "location": "body"
+      }
+    ]
+  }
 }
 ```
 
-<h3 id="get__rest_attributetype_{id}_itemattributes_count-responses">Responses</h3>
+<h3 id="get__rest_attributetype_{id}_attributes_count-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|integer|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_attributetype_{id}_attributes_count-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -996,8 +2021,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributetype_{id}_correspondingValuesOfType
-
-> Code samples
 
 `GET /rest/attributetype/{id}/correspondingValuesOfType`
 
@@ -1007,7 +2030,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1030,41 +2053,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_attributetype_{id}_correspondingvaluesoftype-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **404**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
-|»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|object|false|none|none|
-|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1072,8 +2109,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributetypes
-
-> Code samples
 
 `GET /rest/attributetypes`
 
@@ -1100,41 +2135,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_attributetypes-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
-|»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|object|false|none|none|
-|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1142,8 +2191,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributetypes_forGroup_{id}
-
-> Code samples
 
 `GET /rest/attributetypes/forGroup/{id}`
 
@@ -1153,7 +2200,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1176,42 +2223,63 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_attributetypes_forgroup_{id}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
-|»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|object|false|none|none|
-|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1219,8 +2287,6 @@ bearerAuth
 </aside>
 
 ## get__rest_attributetypes_forItemType_{id}
-
-> Code samples
 
 `GET /rest/attributetypes/forItemType/{id}`
 
@@ -1230,7 +2296,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1253,42 +2319,63 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_attributetypes_foritemtype_{id}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An attribute type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
-|»» name|string|true|none|Unique name of the attribute type|
-|»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|object|false|none|none|
-|»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1296,8 +2383,6 @@ bearerAuth
 </aside>
 
 ## post__rest_connectiontype
-
-> Code samples
 
 `POST /rest/connectiontype`
 
@@ -1316,7 +2401,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[connectionTypeBasic](#schemaconnectiontypebasic)|true|Data for the new connection type|
+|body|body|object|true|Data for the new connection type|
 
 > Example responses
 
@@ -1334,12 +2419,74 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[connectionType](#schemaconnectiontype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_connectiontype-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*A connection type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1347,8 +2494,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectiontype_{id}
-
-> Code samples
 
 `GET /rest/connectiontype/{id}`
 
@@ -1358,7 +2503,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1376,11 +2521,73 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connectionType](#schemaconnectiontype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_connectiontype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1388,8 +2595,6 @@ bearerAuth
 </aside>
 
 ## put__rest_connectiontype_{id}
-
-> Code samples
 
 `PUT /rest/connectiontype/{id}`
 
@@ -1409,8 +2614,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[connectionType](#schemaconnectiontype)|true|Updated connection type|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|body|body|[#/paths/~1rest~1connectiontype/post/responses/201/content/application~1json/schema](#schema#/paths/~1rest~1connectiontype/post/responses/201/content/application~1json/schema)|true|Updated connection type|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1428,14 +2633,83 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connectionType](#schemaconnectiontype)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_connectiontype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1443,8 +2717,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_connectiontype_{id}
-
-> Code samples
 
 `DELETE /rest/connectiontype/{id}`
 
@@ -1454,7 +2726,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1472,12 +2744,81 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connectionType](#schemaconnectiontype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_connectiontype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1485,8 +2826,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectiontype_{id}_candelete
-
-> Code samples
 
 `GET /rest/connectiontype/{id}/candelete`
 
@@ -1496,7 +2835,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1511,10 +2850,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|string|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_connectiontype_{id}_candelete-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1522,8 +2906,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectiontypes
-
-> Code samples
 
 `GET /rest/connectiontypes`
 
@@ -1548,33 +2930,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connectiontypes-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
-|»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|»» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1582,8 +2986,6 @@ bearerAuth
 </aside>
 
 ## get__rest_AllowedDownward_itemtype_{id}
-
-> Code samples
 
 `GET /rest/AllowedDownward/itemtype/{id}`
 
@@ -1593,7 +2995,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1614,34 +3016,63 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_alloweddownward_itemtype_{id}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
-|»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|»» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1649,8 +3080,6 @@ bearerAuth
 </aside>
 
 ## post__rest_itemtype
-
-> Code samples
 
 `POST /rest/itemtype`
 
@@ -1675,7 +3104,14 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[itemTypeBasic](#schemaitemtypebasic)|true|Data for the new item type|
+|body|body|object|true|Data for the new item type|
+|» name|body|string|true|Unique name of the meta data element|
+|» backColor|body|string(color code)|true|Color code of an item type|
+|» attributeGroups|body|[allOf]|false|Attribute groups that are mapped to the item type|
+|»» *anonymous*|body|object|false|none|
+|»»» id|body|string(mongo id)|true|Unique id|
+|»» *anonymous*|body|object|false|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»»» name|body|string|true|Unique name of the attribute group|
 
 > Example responses
 
@@ -1699,12 +3135,84 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[itemType](#schemaitemtype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_itemtype-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*An item type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1712,8 +3220,6 @@ bearerAuth
 </aside>
 
 ## get__rest_itemtype_{id}
-
-> Code samples
 
 `GET /rest/itemtype/{id}`
 
@@ -1723,7 +3229,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1747,11 +3253,83 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[itemType](#schemaitemtype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_itemtype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An item type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1759,8 +3337,6 @@ bearerAuth
 </aside>
 
 ## put__rest_itemtype_{id}
-
-> Code samples
 
 `PUT /rest/itemtype/{id}`
 
@@ -1786,8 +3362,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[itemType](#schemaitemtype)|true|Updated item type|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|body|body|[#/paths/~1rest~1itemtype/post/responses/201/content/application~1json/schema](#schema#/paths/~1rest~1itemtype/post/responses/201/content/application~1json/schema)|true|Updated item type|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1811,14 +3387,93 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[itemType](#schemaitemtype)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_itemtype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An item type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1826,8 +3481,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_itemtype_{id}
-
-> Code samples
 
 `DELETE /rest/itemtype/{id}`
 
@@ -1837,7 +3490,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1861,12 +3514,91 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[itemType](#schemaitemtype)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_itemtype_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An item type object.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1874,8 +3606,6 @@ bearerAuth
 </aside>
 
 ## get__rest_itemtype_{id}_candelete
-
-> Code samples
 
 `GET /rest/itemtype/{id}/candelete`
 
@@ -1885,7 +3615,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -1895,11 +3625,21 @@ bearerAuth
 "true"
 ```
 
-> 401 Response
+> 400 Response
 
 ```json
 {
-  "message": "string"
+  "message": "string",
+  "data": {
+    "errors": [
+      {
+        "value": "string",
+        "msg": "string",
+        "param": "string",
+        "location": "body"
+      }
+    ]
+  }
 }
 ```
 
@@ -1908,10 +3648,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|string|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_itemtype_{id}_candelete-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1919,8 +3704,6 @@ bearerAuth
 </aside>
 
 ## get__rest_itemtypes
-
-> Code samples
 
 `GET /rest/itemtypes`
 
@@ -1951,46 +3734,47 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_itemtypes-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An item type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
 
-*and*
+Status Code **401**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
-|»» name|string|true|none|Unique name of the item type|
-|»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
-|»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
-
-*allOf*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»»» *anonymous*|[id](#schemaid)|false|none|none|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-|»»»» name|string|true|none|Unique name of the attribute group|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1998,8 +3782,6 @@ bearerAuth
 </aside>
 
 ## get__rest_itemtypes_forUpper_{id}_connectionType_{connectionType}
-
-> Code samples
 
 `GET /rest/itemtypes/forUpper/{id}/connectionType/{connectionType}`
 
@@ -2009,8 +3791,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|connectionType|path|[mongoid](#schemamongoid)|true|Id of the connection type|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|connectionType|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the connection type|
 
 > Example responses
 
@@ -2037,47 +3819,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_itemtypes_forupper_{id}_connectiontype_{connectiontype}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An item type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
 
-*and*
+Status Code **401**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
-|»» name|string|true|none|Unique name of the item type|
-|»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
-|»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
-
-*allOf*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»»» *anonymous*|[id](#schemaid)|false|none|none|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-|»»»» name|string|true|none|Unique name of the attribute group|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2085,8 +3875,6 @@ bearerAuth
 </aside>
 
 ## get__rest_itemtypes_forLower_{id}_connectionType_{connectionType}
-
-> Code samples
 
 `GET /rest/itemtypes/forLower/{id}/connectionType/{connectionType}`
 
@@ -2096,8 +3884,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|connectionType|path|[mongoid](#schemamongoid)|true|Id of the connection type|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|connectionType|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the connection type|
 
 > Example responses
 
@@ -2124,47 +3912,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_itemtypes_forlower_{id}_connectiontype_{connectiontype}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An item type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
 
-*and*
+Status Code **401**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
-|»» name|string|true|none|Unique name of the item type|
-|»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
-|»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
-
-*allOf*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»»» *anonymous*|[id](#schemaid)|false|none|none|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-|»»»» name|string|true|none|Unique name of the attribute group|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2172,8 +3968,6 @@ bearerAuth
 </aside>
 
 ## get__rest_itemtypes_byAllowedAttributeType_{id}
-
-> Code samples
 
 `GET /rest/itemtypes/byAllowedAttributeType/{id}`
 
@@ -2183,7 +3977,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -2210,47 +4004,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_itemtypes_byallowedattributetype_{id}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[An item type object.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
 
-*and*
+Status Code **401**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
-|»» name|string|true|none|Unique name of the item type|
-|»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
-|»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
-
-*allOf*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»»» *anonymous*|[id](#schemaid)|false|none|none|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-|»»»» name|string|true|none|Unique name of the attribute group|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2258,8 +4060,6 @@ bearerAuth
 </aside>
 
 ## post__rest_connectionrule
-
-> Code samples
 
 `POST /rest/connectionrule`
 
@@ -2282,7 +4082,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[connectionRuleBasic](#schemaconnectionrulebasic)|true|Data for the new connection rule|
+|body|body|object|true|Data for the new connection rule|
 
 > Example responses
 
@@ -2304,12 +4104,75 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[connectionRule](#schemaconnectionrule)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_connectionrule-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*A connection rule object. It allows connections between items of two different types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2317,8 +4180,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrule_{id}
-
-> Code samples
 
 `GET /rest/connectionrule/{id}`
 
@@ -2328,7 +4189,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -2350,11 +4211,74 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connectionRule](#schemaconnectionrule)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_connectionrule_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection rule object. It allows connections between items of two different types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2362,8 +4286,6 @@ bearerAuth
 </aside>
 
 ## put__rest_connectionrule_{id}
-
-> Code samples
 
 `PUT /rest/connectionrule/{id}`
 
@@ -2387,8 +4309,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[connectionRule](#schemaconnectionrule)|true|Updated connection rule|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|body|body|[#/paths/~1rest~1connectionrule/post/responses/201/content/application~1json/schema](#schema#/paths/~1rest~1connectionrule/post/responses/201/content/application~1json/schema)|true|Updated connection rule|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -2410,15 +4332,92 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connectionRule](#schemaconnectionrule)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|conflict with existing entities|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|conflict with existing entities|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_connectionrule_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection rule object. It allows connections between items of two different types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **409**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2426,8 +4425,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_connectionrule_{id}
-
-> Code samples
 
 `DELETE /rest/connectionrule/{id}`
 
@@ -2437,7 +4434,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -2459,12 +4456,82 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connectionRule](#schemaconnectionrule)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_connectionrule_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection rule object. It allows connections between items of two different types.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A connection rule object for creating. It allows connections between items of two different types.|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2472,8 +4539,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrule_{id}_candelete
-
-> Code samples
 
 `GET /rest/connectionrule/{id}/candelete`
 
@@ -2483,7 +4548,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -2493,11 +4558,21 @@ bearerAuth
 "true"
 ```
 
-> 401 Response
+> 400 Response
 
 ```json
 {
-  "message": "string"
+  "message": "string",
+  "data": {
+    "errors": [
+      {
+        "value": "string",
+        "msg": "string",
+        "param": "string",
+        "location": "body"
+      }
+    ]
+  }
 }
 ```
 
@@ -2506,10 +4581,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|string|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_connectionrule_{id}_candelete-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2517,8 +4637,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrule_{id}_connections_count
-
-> Code samples
 
 `GET /rest/connectionrule/{id}/connections/count`
 
@@ -2528,7 +4646,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -2538,11 +4656,21 @@ bearerAuth
 0
 ```
 
-> 401 Response
+> 400 Response
 
 ```json
 {
-  "message": "string"
+  "message": "string",
+  "data": {
+    "errors": [
+      {
+        "value": "string",
+        "msg": "string",
+        "param": "string",
+        "location": "body"
+      }
+    ]
+  }
 }
 ```
 
@@ -2551,10 +4679,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|integer|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_connectionrule_{id}_connections_count-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2562,8 +4735,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrule_upperItemType_{upperId}_connectionType_{connectionType}_lowerItemType_{lowerId}
-
-> Code samples
 
 `GET /rest/connectionrule/upperItemType/{upperId}/connectionType/{connectionType}/lowerItemType/{lowerId}`
 
@@ -2573,9 +4744,9 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|upperId|path|[mongoid](#schemamongoid)|true|Id of the upper item or item type|
-|connectionType|path|[mongoid](#schemamongoid)|true|Id of the connection type|
-|lowerId|path|[mongoid](#schemamongoid)|true|Id of the lower item or item type|
+|upperId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the upper item or item type|
+|connectionType|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the connection type|
+|lowerId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the lower item or item type|
 
 > Example responses
 
@@ -2600,37 +4771,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connectionrule_upperitemtype_{upperid}_connectiontype_{connectiontype}_loweritemtype_{lowerid}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **404**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2638,8 +4827,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrules
-
-> Code samples
 
 `GET /rest/connectionrules`
 
@@ -2668,36 +4855,47 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connectionrules-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **default**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2705,8 +4903,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrules_forItemType_{id}
-
-> Code samples
 
 `GET /rest/connectionrules/forItemType/{id}`
 
@@ -2716,7 +4912,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -2741,38 +4937,63 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connectionrules_foritemtype_{id}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **403**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2780,8 +5001,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrules_forUpperItemType_{upperId}_forLowerItemType_{lowerId}
-
-> Code samples
 
 `GET /rest/connectionrules/forUpperItemType/{upperId}/forLowerItemType/{lowerId}`
 
@@ -2791,8 +5010,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|upperId|path|[mongoid](#schemamongoid)|true|Id of the upper item or item type|
-|lowerId|path|[mongoid](#schemamongoid)|true|Id of the lower item or item type|
+|upperId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the upper item or item type|
+|lowerId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the lower item or item type|
 
 > Example responses
 
@@ -2817,37 +5036,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connectionrules_forupperitemtype_{upperid}_forloweritemtype_{lowerid}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **404**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2855,8 +5092,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrules_forUpperItemType_{upperId}
-
-> Code samples
 
 `GET /rest/connectionrules/forUpperItemType/{upperId}`
 
@@ -2866,7 +5101,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|upperId|path|[mongoid](#schemamongoid)|true|Id of the upper item or item type|
+|upperId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the upper item or item type|
 
 > Example responses
 
@@ -2891,37 +5126,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connectionrules_forupperitemtype_{upperid}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **404**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2929,8 +5182,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connectionrules_forLowerItemType_{lowerId}
-
-> Code samples
 
 `GET /rest/connectionrules/forLowerItemType/{lowerId}`
 
@@ -2940,7 +5191,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|lowerId|path|[mongoid](#schemamongoid)|true|Id of the lower item or item type|
+|lowerId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the lower item or item type|
 
 > Example responses
 
@@ -2965,37 +5216,55 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connectionrules_forloweritemtype_{lowerid}-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
-*and*
+Status Code **404**
+
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3003,8 +5272,6 @@ bearerAuth
 </aside>
 
 ## get__rest_metaData
-
-> Code samples
 
 `GET /rest/metaData`
 
@@ -3072,8 +5339,8 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_metadata-responseschema">Response Schema</h3>
 
@@ -3087,114 +5354,89 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
+|»» *anonymous*|object|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
 |»»» name|string|true|none|Unique name of the attribute group|
 
 *continued*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» attributeTypes|[allOf]|false|none|[An attribute type object.]|
+|» attributeTypes|[allOf]|false|none|none|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
-|»»» name|string|true|none|Unique name of the attribute type|
-|»»» attributeGroupId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |»» *anonymous*|object|false|none|none|
-|»»» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
 
 *continued*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» connectionTypes|[allOf]|false|none|[A connection type object.]|
+|» connectionTypes|[allOf]|false|none|none|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
-|»»» name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|»»» reverseName|string|true|none|Name of the connection type when viewing from the lower item|
 
 *continued*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» itemTypes|[allOf]|false|none|[An item type object.]|
+|» itemTypes|[allOf]|false|none|none|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
-|»»» name|string|true|none|Unique name of the item type|
-|»»» backColor|[color](#schemacolor)(color code)|true|none|Color code of an item type|
-|»»» attributeGroups|[allOf]|false|none|Attribute groups that are mapped to the item type|
 
 *continued*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» connectionRules|[allOf]|false|none|[A connection rule object. It allows connections between items of two different types.]|
+|» connectionRules|[allOf]|false|none|none|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-|»»» upperItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» connectionTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» lowerItemTypeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|»»» maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|»»» validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
 
 *continued*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» userRole|integer|false|none|none|
+|» userRole|number|false|none|User role: 0 - Reader, 1 - Editor, 2 - Administrator|
 |» userName|string|false|none|none|
 
 #### Enumerated Values
@@ -3205,14 +5447,26 @@ Status Code **200**
 |userRole|1|
 |userRole|2|
 
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth
 </aside>
 
 ## post__rest_user
-
-> Code samples
 
 `POST /rest/user`
 
@@ -3232,7 +5486,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[credential](#schemacredential)|true|Data for the new user|
+|body|body|[#/paths/~1rest~1user/post/requestBody/content/application~1json/schema](#schema#/paths/~1rest~1user/post/requestbody/content/application~1json/schema)|true|Data for the new user|
 
 > Example responses
 
@@ -3250,12 +5504,64 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[userInfo](#schemauserinfo)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_user-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*Object with data about a user*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3263,8 +5569,6 @@ bearerAuth
 </aside>
 
 ## put__rest_user
-
-> Code samples
 
 `PUT /rest/user`
 
@@ -3284,7 +5588,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[credential](#schemacredential)|true|Updated user data|
+|body|body|[#/paths/~1rest~1user/post/requestBody/content/application~1json/schema](#schema#/paths/~1rest~1user/post/requestbody/content/application~1json/schema)|true|Updated user data|
 
 > Example responses
 
@@ -3302,13 +5606,72 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[userInfo](#schemauserinfo)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_user-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Object with data about a user*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3316,8 +5679,6 @@ bearerAuth
 </aside>
 
 ## get__rest_user_current
-
-> Code samples
 
 `GET /rest/user/current`
 
@@ -3339,9 +5700,32 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[userInfo](#schemauserinfo)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_user_current-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Object with data about a user*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3349,8 +5733,6 @@ bearerAuth
 </aside>
 
 ## get__rest_user_role
-
-> Code samples
 
 `GET /rest/user/role`
 
@@ -3368,9 +5750,25 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|integer|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|number|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_user_role-responseschema">Response Schema</h3>
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3378,8 +5776,6 @@ bearerAuth
 </aside>
 
 ## get__rest_users
-
-> Code samples
 
 `GET /rest/users`
 
@@ -3404,30 +5800,31 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_users-responseschema">Response Schema</h3>
 
 Status Code **200**
 
+*Array of user info objects*
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[userInfo](#schemauserinfo)]|false|none|[Object with data about a user]|
-|» accountName|string|true|none|Account name of the user|
-|» role|number|true|none|User role: 0 - Reader, 1 - Editor, 2 - Administrator|
-|» roleName|string|false|none|none|
 
-#### Enumerated Values
+Status Code **401**
 
-|Property|Value|
-|---|---|
-|role|0|
-|role|1|
-|role|2|
-|roleName|Reader|
-|roleName|Editor|
-|roleName|Administrator|
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3435,8 +5832,6 @@ bearerAuth
 </aside>
 
 ## get__rest_users_search_{text}
-
-> Code samples
 
 `GET /rest/users/search/{text}`
 
@@ -3467,33 +5862,63 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_users_search_{text}-responseschema">Response Schema</h3>
 
 Status Code **200**
 
+*Array of user info objects*
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[userInfo](#schemauserinfo)]|false|none|[Object with data about a user]|
-|» accountName|string|true|none|Account name of the user|
-|» role|number|true|none|User role: 0 - Reader, 1 - Editor, 2 - Administrator|
-|» roleName|string|false|none|none|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
-|role|0|
-|role|1|
-|role|2|
-|roleName|Reader|
-|roleName|Editor|
-|roleName|Administrator|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3501,8 +5926,6 @@ bearerAuth
 </aside>
 
 ## post__rest_configurationItem
-
-> Code samples
 
 `POST /rest/configurationItem`
 
@@ -3536,7 +5959,12 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[configurationItemBasic](#schemaconfigurationitembasic)|true|Data for the new configuration item|
+|body|body|object|true|Data for the new configuration item|
+|» name|body|string|true|Name of the configuration item|
+|» links|body|[object]|false|Links to external websites for the item|
+|»» uri|body|string(url)|false|Url of the link, must be http or https|
+|»» description|body|string|false|Description|
+|» users|body|[string]|false|List of the users that are responsible for the item, i.e. are able to change it|
 
 > Example responses
 
@@ -3569,12 +5997,80 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[configurationItem](#schemaconfigurationitem)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_configurationitem-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*A configuration item object*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3582,8 +6078,6 @@ bearerAuth
 </aside>
 
 ## post__rest_configurationItem_full
-
-> Code samples
 
 `POST /rest/configurationItem/full`
 
@@ -3635,24 +6129,10 @@ bearerAuth
 |---|---|---|---|---|
 |body|body|object|true|Data for the new configuration item|
 |» name|body|string|true|Name of the configuration item, unique for each item type|
-|» typeId|body|[mongoid](#schemamongoid)(mongo id)|true|Unique id|
-|» attributes|body|[object]|false|Attributes of the item|
-|»» typeId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
-|»» value|body|string|false|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
 |» links|body|[object]|false|Links to external websites for the item|
-|»» uri|body|string(url)|false|Url of the link, must be http or https|
-|»» description|body|string|false|Description for the uri|
 |» users|body|[string]|false|List of the users that are responsible for the item, i.e. are able to change it|
 |» connectionsToUpper|body|[object]|false|Data for full connections to create|
-|»» ruleId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
-|»» typeId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
-|»» targetId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
-|»» description|body|string|false|Connection description, must match the validation expression of the rule.|
 |» connectionsToLower|body|[object]|false|Data for full connections to create|
-|»» ruleId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
-|»» typeId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
-|»» targetId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
-|»» description|body|string|false|Connection description, must match the validation expression of the rule.|
 
 > Example responses
 
@@ -3711,12 +6191,57 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[fullConfigurationItem](#schemafullconfigurationitem)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_configurationitem_full-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3724,8 +6249,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationItem_{id}
-
-> Code samples
 
 `GET /rest/configurationItem/{id}`
 
@@ -3735,7 +6258,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -3768,11 +6291,79 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_configurationitem_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A configuration item object*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3780,8 +6371,6 @@ bearerAuth
 </aside>
 
 ## put__rest_configurationItem_{id}
-
-> Code samples
 
 `PUT /rest/configurationItem/{id}`
 
@@ -3816,8 +6405,8 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[configurationItem](#schemaconfigurationitem)|true|Updated configuration item|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|body|body|[#/paths/~1rest~1configurationItem/post/responses/201/content/application~1json/schema](#schema#/paths/~1rest~1configurationitem/post/responses/201/content/application~1json/schema)|true|Updated configuration item|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -3850,14 +6439,89 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_configurationitem_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A configuration item object*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3865,8 +6529,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_configurationItem_{id}
-
-> Code samples
 
 `DELETE /rest/configurationItem/{id}`
 
@@ -3876,7 +6538,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -3909,12 +6571,87 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_configurationitem_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A configuration item object*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3922,8 +6659,6 @@ bearerAuth
 </aside>
 
 ## post__rest_configurationItem_{id}_Search
-
-> Code samples
 
 `POST /rest/configurationItem/{id}/Search`
 
@@ -3970,8 +6705,10 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|body|body|[neighborSearch](#schemaneighborsearch)|true|Content for the search criteria|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|body|body|object|true|Content for the search criteria|
+|»» connectionsToUpper|body|[object]|false|Array of connection criteria to search for.|
+|»» connectionsToLower|body|[object]|false|Array of connection criteria to search for.|
 
 > Example responses
 
@@ -3980,7 +6717,7 @@ bearerAuth
 ```json
 [
   {
-    "level": 0,
+    "level": 10,
     "path": "string",
     "direction": -1,
     "id": {
@@ -4061,11 +6798,11 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
 
 <h3 id="post__rest_configurationitem_{id}_search-responseschema">Response Schema</h3>
 
@@ -4075,33 +6812,22 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[neighborItem](#schemaneighboritem)]|false|none|Array with an object of items that were found.|
 |» level|integer|true|none|Levels apart from the origin item|
 |» path|string|true|none|Path from the origin item that leads to this item|
 |» direction|integer|true|none|Direction, in which the path was created. -1 = up, 0 = both, 1 = down|
-|» id|[id](#schemaid)|true|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|» item|any|true|none|A configuration item object|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» attributes|[object]|false|none|Attributes of the item|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
 |»»» links|[object]|false|none|Links to external websites for the item|
 |»»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»»» description|string|false|none|Description for the uri|
+|»»»» description|string|false|none|Description|
 |»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
 
 *continued*
@@ -4114,24 +6840,12 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|any|false|none|A configuration item object|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|object|false|none|none|
-|»»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
-|»»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
-|»»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» targetName|string|false|none|Name of the target configuration item.|
-|»»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
-|»»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
-|»»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+|»»» connectionsToUpper|[[#/paths/~1rest~1configurationItem~1%7Bid%7D~1Search/post/responses/200/content/application~1json/schema/items/properties/fullItem/allOf/1/properties/connectionsToLower/items](#schema#/paths/~1rest~1configurationitem~1%7bid%7d~1search/post/responses/200/content/application~1json/schema/items/properties/fullitem/allof/1/properties/connectionstolower/items)]|false|none|Array of full connections|
 
 #### Enumerated Values
 
@@ -4141,14 +6855,55 @@ Status Code **200**
 |direction|0|
 |direction|1|
 
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth
 </aside>
 
 ## get__rest_configurationItem_{id}_full
-
-> Code samples
 
 `GET /rest/configurationItem/{id}/full`
 
@@ -4158,7 +6913,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -4217,11 +6972,56 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[fullConfigurationItem](#schemafullconfigurationitem)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_configurationitem_{id}_full-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4229,8 +7029,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationItem_{id}_history
-
-> Code samples
 
 `GET /rest/configurationItem/{id}/history`
 
@@ -4240,7 +7038,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -4314,11 +7112,68 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[itemHistory](#schemaitemhistory)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_configurationitem_{id}_history-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*An object representing all historic states of a configuration item*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» item|object|false|none|none|
+|»»» links|[object]|false|none|Array with hyperlinks.|
+|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|» connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
+|» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4326,8 +7181,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationitem_type_{itemTypeId}_name_{name}
-
-> Code samples
 
 `GET /rest/configurationitem/type/{itemTypeId}/name/{name}`
 
@@ -4337,7 +7190,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|itemTypeId|path|[mongoid](#schemamongoid)|true|Id of an item type|
+|itemTypeId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of an item type|
 |name|path|string|true|name of an item or type|
 
 > Example responses
@@ -4371,11 +7224,79 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_configurationitem_type_{itemtypeid}_name_{name}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A configuration item object*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4383,8 +7304,6 @@ bearerAuth
 </aside>
 
 ## post__rest_configurationItem_{id}_responsibility
-
-> Code samples
 
 `POST /rest/configurationItem/{id}/responsibility`
 
@@ -4394,7 +7313,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -4427,13 +7346,88 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_configurationitem_{id}_responsibility-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A configuration item object*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4441,8 +7435,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_configurationItem_{id}_responsibility
-
-> Code samples
 
 `DELETE /rest/configurationItem/{id}/responsibility`
 
@@ -4452,7 +7444,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -4485,13 +7477,88 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[configurationItem](#schemaconfigurationitem)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_configurationitem_{id}_responsibility-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A configuration item object*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4499,8 +7566,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationItem_{id}_connections
-
-> Code samples
 
 `GET /rest/configurationItem/{id}/connections`
 
@@ -4510,7 +7575,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -4519,65 +7584,20 @@ bearerAuth
 ```json
 [
   {
-    "item": {
-      "id": "string",
-      "typeId": "string",
-      "type": "string",
-      "lastChange": "2019-08-24",
-      "changedBy": "string",
-      "deleted": true,
-      "oldVersions": [
-        {
-          "name": "string",
-          "type": "string",
-          "changedAt": "2019-08-24",
-          "attributes": [
-            {
-              "typeId": "string",
-              "type": "string",
-              "value": "string"
-            }
-          ],
-          "links": [
-            {
-              "uri": "string",
-              "description": "string"
-            }
-          ]
-        }
-      ]
+    "id": "string",
+    "typeId": {
+      "id": "string"
     },
-    "connectionsToLower": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "typeName": "string",
-        "reverseName": "string",
-        "upperItemId": "string",
-        "lowerItemId": "string",
-        "lastChange": "2019-08-24",
-        "deleted": true,
-        "descriptions": [
-          "string"
-        ]
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "typeName": "string",
-        "reverseName": "string",
-        "upperItemId": "string",
-        "lowerItemId": "string",
-        "lastChange": "2019-08-24",
-        "descriptions": [
-          "string"
-        ]
-      }
-    ]
+    "ruleId": {
+      "id": "string"
+    },
+    "upperItem": {
+      "id": "string"
+    },
+    "lowerItem": {
+      "id": "string"
+    },
+    "description": "string"
   }
 ]
 ```
@@ -4587,10 +7607,10 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitem_{id}_connections-responseschema">Response Schema</h3>
 
@@ -4600,46 +7620,59 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[itemHistory](#schemaitemhistory)]|false|none|Array with connection objects belonging to the given item|
-|» item|object|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» type|string|false|none|Name of the item type.|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» changedBy|string|false|none|Account name of the changing person|
-|»» deleted|boolean|false|none|Whether the original item was deleted.|
-|»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
-|»»» name|string|false|none|Historic name of the item.|
-|»»» type|string|false|none|Historic type name of the item.|
-|»»» changedAt|[date](#schemadate)(date)|false|none|none|
-|»»» attributes|[object]|false|none|Array with attribute objects.|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» type|string|false|none|Historic type name of the attribute.|
-|»»»» value|string|false|none|Historic value of the attribute.|
-|»»» links|[object]|false|none|Array with hyperlinks.|
-|»»»» uri|string|false|none|Historic link address.|
-|»»»» description|string|false|none|Historic link description.|
-|» connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeName|string|false|none|Historic name of the connection type.|
-|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» deleted|boolean|false|none|Whether the original connections was deleted|
-|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
-|» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeName|string|false|none|Historic name of the connection type.|
-|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4647,8 +7680,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationItem_{id}_connections_toUpper
-
-> Code samples
 
 `GET /rest/configurationItem/{id}/connections/toUpper`
 
@@ -4658,7 +7689,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -4667,65 +7698,20 @@ bearerAuth
 ```json
 [
   {
-    "item": {
-      "id": "string",
-      "typeId": "string",
-      "type": "string",
-      "lastChange": "2019-08-24",
-      "changedBy": "string",
-      "deleted": true,
-      "oldVersions": [
-        {
-          "name": "string",
-          "type": "string",
-          "changedAt": "2019-08-24",
-          "attributes": [
-            {
-              "typeId": "string",
-              "type": "string",
-              "value": "string"
-            }
-          ],
-          "links": [
-            {
-              "uri": "string",
-              "description": "string"
-            }
-          ]
-        }
-      ]
+    "id": "string",
+    "typeId": {
+      "id": "string"
     },
-    "connectionsToLower": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "typeName": "string",
-        "reverseName": "string",
-        "upperItemId": "string",
-        "lowerItemId": "string",
-        "lastChange": "2019-08-24",
-        "deleted": true,
-        "descriptions": [
-          "string"
-        ]
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "typeName": "string",
-        "reverseName": "string",
-        "upperItemId": "string",
-        "lowerItemId": "string",
-        "lastChange": "2019-08-24",
-        "descriptions": [
-          "string"
-        ]
-      }
-    ]
+    "ruleId": {
+      "id": "string"
+    },
+    "upperItem": {
+      "id": "string"
+    },
+    "lowerItem": {
+      "id": "string"
+    },
+    "description": "string"
   }
 ]
 ```
@@ -4735,10 +7721,10 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitem_{id}_connections_toupper-responseschema">Response Schema</h3>
 
@@ -4748,46 +7734,59 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[itemHistory](#schemaitemhistory)]|false|none|Array with connection objects belonging to the given item|
-|» item|object|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» type|string|false|none|Name of the item type.|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» changedBy|string|false|none|Account name of the changing person|
-|»» deleted|boolean|false|none|Whether the original item was deleted.|
-|»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
-|»»» name|string|false|none|Historic name of the item.|
-|»»» type|string|false|none|Historic type name of the item.|
-|»»» changedAt|[date](#schemadate)(date)|false|none|none|
-|»»» attributes|[object]|false|none|Array with attribute objects.|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» type|string|false|none|Historic type name of the attribute.|
-|»»»» value|string|false|none|Historic value of the attribute.|
-|»»» links|[object]|false|none|Array with hyperlinks.|
-|»»»» uri|string|false|none|Historic link address.|
-|»»»» description|string|false|none|Historic link description.|
-|» connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeName|string|false|none|Historic name of the connection type.|
-|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» deleted|boolean|false|none|Whether the original connections was deleted|
-|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
-|» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeName|string|false|none|Historic name of the connection type.|
-|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4795,8 +7794,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationItem_{id}_connections_toLower
-
-> Code samples
 
 `GET /rest/configurationItem/{id}/connections/toLower`
 
@@ -4806,7 +7803,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -4815,65 +7812,20 @@ bearerAuth
 ```json
 [
   {
-    "item": {
-      "id": "string",
-      "typeId": "string",
-      "type": "string",
-      "lastChange": "2019-08-24",
-      "changedBy": "string",
-      "deleted": true,
-      "oldVersions": [
-        {
-          "name": "string",
-          "type": "string",
-          "changedAt": "2019-08-24",
-          "attributes": [
-            {
-              "typeId": "string",
-              "type": "string",
-              "value": "string"
-            }
-          ],
-          "links": [
-            {
-              "uri": "string",
-              "description": "string"
-            }
-          ]
-        }
-      ]
+    "id": "string",
+    "typeId": {
+      "id": "string"
     },
-    "connectionsToLower": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "typeName": "string",
-        "reverseName": "string",
-        "upperItemId": "string",
-        "lowerItemId": "string",
-        "lastChange": "2019-08-24",
-        "deleted": true,
-        "descriptions": [
-          "string"
-        ]
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "typeName": "string",
-        "reverseName": "string",
-        "upperItemId": "string",
-        "lowerItemId": "string",
-        "lastChange": "2019-08-24",
-        "descriptions": [
-          "string"
-        ]
-      }
-    ]
+    "ruleId": {
+      "id": "string"
+    },
+    "upperItem": {
+      "id": "string"
+    },
+    "lowerItem": {
+      "id": "string"
+    },
+    "description": "string"
   }
 ]
 ```
@@ -4883,10 +7835,10 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitem_{id}_connections_tolower-responseschema">Response Schema</h3>
 
@@ -4896,46 +7848,59 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[itemHistory](#schemaitemhistory)]|false|none|Array with connection objects belonging to the given item|
-|» item|object|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» type|string|false|none|Name of the item type.|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» changedBy|string|false|none|Account name of the changing person|
-|»» deleted|boolean|false|none|Whether the original item was deleted.|
-|»» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
-|»»» name|string|false|none|Historic name of the item.|
-|»»» type|string|false|none|Historic type name of the item.|
-|»»» changedAt|[date](#schemadate)(date)|false|none|none|
-|»»» attributes|[object]|false|none|Array with attribute objects.|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» type|string|false|none|Historic type name of the attribute.|
-|»»»» value|string|false|none|Historic value of the attribute.|
-|»»» links|[object]|false|none|Array with hyperlinks.|
-|»»»» uri|string|false|none|Historic link address.|
-|»»»» description|string|false|none|Historic link description.|
-|» connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeName|string|false|none|Historic name of the connection type.|
-|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» deleted|boolean|false|none|Whether the original connections was deleted|
-|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
-|» connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
-|»» id|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» ruleId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» typeName|string|false|none|Historic name of the connection type.|
-|»» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|»» upperItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lowerItemId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»» lastChange|[date](#schemadate)(date)|false|none|none|
-|»» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4943,8 +7908,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationItems
-
-> Code samples
 
 `GET /rest/configurationItems`
 
@@ -4993,8 +7956,9 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems-responseschema">Response Schema</h3>
 
@@ -5010,22 +7974,17 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»» *anonymous*|object|false|none|none|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» attributes|[object]|false|none|Attributes of the item|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|»» *anonymous*|object|false|none|A configuration item object for creating.|
+|»»» name|string|true|none|Name of the configuration item|
 |»»» links|[object]|false|none|Links to external websites for the item|
 |»»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»»» description|string|false|none|Description for the uri|
+|»»»» description|string|false|none|Description|
 |»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
 
 *continued*
@@ -5034,14 +7993,48 @@ Status Code **200**
 |---|---|---|---|---|
 |» totalItems|integer|false|none|Number of all items to be found. If it is greater than the count of the items array, then more pages can be retrieved.|
 
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth
 </aside>
 
 ## get__rest_configurationItems_full
-
-> Code samples
 
 `GET /rest/configurationItems/full`
 
@@ -5116,8 +8109,9 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_full-responseschema">Response Schema</h3>
 
@@ -5139,22 +8133,17 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|»»» *anonymous*|object|false|none|none|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»»»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»»» attributes|[object]|false|none|Attributes of the item|
-|»»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|»»» *anonymous*|object|false|none|A configuration item object for creating.|
+|»»»» name|string|true|none|Name of the configuration item|
 |»»»» links|[object]|false|none|Links to external websites for the item|
 |»»»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»»»» description|string|false|none|Description for the uri|
+|»»»»» description|string|false|none|Description|
 |»»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
 
 *and*
@@ -5162,17 +8151,8 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |»» *anonymous*|object|false|none|none|
-|»»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
-|»»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
-|»»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» targetName|string|false|none|Name of the target configuration item.|
-|»»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
-|»»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
-|»»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+|»»» connectionsToLower|[[#/paths/~1rest~1configurationItems~1full/get/responses/200/content/application~1json/schema/properties/items/items/allOf/1/properties/connectionsToLower/items](#schema#/paths/~1rest~1configurationitems~1full/get/responses/200/content/application~1json/schema/properties/items/items/allof/1/properties/connectionstolower/items)]|false|none|Array of full connections|
+|»»» connectionsToUpper|[[#/paths/~1rest~1configurationItems~1full/get/responses/200/content/application~1json/schema/properties/items/items/allOf/1/properties/connectionsToLower/items](#schema#/paths/~1rest~1configurationitems~1full/get/responses/200/content/application~1json/schema/properties/items/items/allof/1/properties/connectionstolower/items)]|false|none|Array of full connections|
 
 *continued*
 
@@ -5180,14 +8160,164 @@ Status Code **200**
 |---|---|---|---|---|
 |» totalItems|integer|false|none|Number of all items to be found. If it is greater than the count of the items array, then more pages can be retrieved.|
 
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## get__rest_configurationitems_recent_{listcount}
+
+`GET /rest/configurationitems/recent/{listcount}`
+
+*Get the most recently changed configuration items with a maximum given in the parameter.*
+
+<h3 id="get__rest_configurationitems_recent_{listcount}-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|listcount|path|integer|true|Number of items expected.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "id": "string",
+    "name": "string",
+    "typeId": "string",
+    "attributes": [
+      {
+        "typeId": "string",
+        "value": "string"
+      }
+    ],
+    "links": [
+      {
+        "uri": "string",
+        "description": "string"
+      }
+    ],
+    "users": [
+      "string"
+    ]
+  }
+]
+```
+
+<h3 id="get__rest_configurationitems_recent_{listcount}-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_configurationitems_recent_{listcount}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*List of configuration items that match the given criteria.*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth
 </aside>
 
 ## post__rest_configurationitems_search
-
-> Code samples
 
 `POST /rest/configurationitems/search`
 
@@ -5229,7 +8359,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[searchContent](#schemasearchcontent)|true|Search criteria to filter the list|
+|body|body|[#/paths/~1rest~1configurationitems~1search/post/requestBody/content/application~1json/schema](#schema#/paths/~1rest~1configurationitems~1search/post/requestbody/content/application~1json/schema)|true|Search criteria to filter the list|
 
 > Example responses
 
@@ -5265,42 +8395,71 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
 
 <h3 id="post__rest_configurationitems_search-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-*List of configuration items that match all of the given criteria.*
+*List of configuration items that match the given criteria.*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items that match all of the given criteria.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» attributes|[object]|false|none|Attributes of the item|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
 |»» links|[object]|false|none|Links to external websites for the item|
 |»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»» description|string|false|none|Description for the uri|
+|»»» description|string|false|none|Description|
 |»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5308,8 +8467,6 @@ bearerAuth
 </aside>
 
 ## post__rest_configurationitems_full_search
-
-> Code samples
 
 `POST /rest/configurationitems/full/search`
 
@@ -5351,7 +8508,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[searchContent](#schemasearchcontent)|true|Search criteria to filter the list|
+|body|body|[#/paths/~1rest~1configurationitems~1search/post/requestBody/content/application~1json/schema](#schema#/paths/~1rest~1configurationitems~1search/post/requestbody/content/application~1json/schema)|true|Search criteria to filter the list|
 
 > Example responses
 
@@ -5377,32 +8534,6 @@ bearerAuth
     ],
     "users": [
       "string"
-    ],
-    "connectionsToLower": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
     ]
   }
 ]
@@ -5413,65 +8544,71 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
 
 <h3 id="post__rest_configurationitems_full_search-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-*List of configuration items with connections, that match all of the given criteria.*
+*List of configuration items that match the given criteria.*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items with connections, that match all of the given criteria.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|any|false|none|A configuration item object|
-
-*allOf*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» attributes|[object]|false|none|Attributes of the item|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
-|»»» links|[object]|false|none|Links to external websites for the item|
-|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»»» description|string|false|none|Description for the uri|
-|»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
 
-*and*
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|object|false|none|none|
-|»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
-|»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» targetName|string|false|none|Name of the target configuration item.|
-|»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
-|»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
-|»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5480,11 +8617,9 @@ bearerAuth
 
 ## get__rest_configurationitems_{idList}
 
-> Code samples
-
 `GET /rest/configurationitems/{idList}`
 
-*Get all configurations items with the given ids.*
+*Get all configurations items with the given ids. If an id cannot be found, no error is thrown.*
 
 <h3 id="get__rest_configurationitems_{idlist}-parameters">Parameters</h3>
 
@@ -5526,41 +8661,70 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_{idlist}-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-*List of configuration items that have one of the given ids. If an id cannot be found, no error is thrown.*
+*List of configuration items that match the given criteria.*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items that have one of the given ids. If an id cannot be found, no error is thrown.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» attributes|[object]|false|none|Attributes of the item|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
 |»» links|[object]|false|none|Links to external websites for the item|
 |»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»» description|string|false|none|Description for the uri|
+|»»» description|string|false|none|Description|
 |»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5569,11 +8733,9 @@ bearerAuth
 
 ## get__rest_configurationitems_{idList}_full
 
-> Code samples
-
 `GET /rest/configurationitems/{idList}/full`
 
-*Get all configurations items with their connections with the given ids.*
+*Get all configurations items with their connections with the given ids. If an id cannot be found, no error is thrown.*
 
 <h3 id="get__rest_configurationitems_{idlist}_full-parameters">Parameters</h3>
 
@@ -5586,54 +8748,7 @@ bearerAuth
 > 200 Response
 
 ```json
-[
-  {
-    "id": "string",
-    "name": "string",
-    "typeId": "string",
-    "attributes": [
-      {
-        "typeId": "string",
-        "value": "string"
-      }
-    ],
-    "links": [
-      {
-        "uri": "string",
-        "description": "string"
-      }
-    ],
-    "users": [
-      "string"
-    ],
-    "connectionsToLower": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
-    ]
-  }
-]
+null
 ```
 
 <h3 id="get__rest_configurationitems_{idlist}_full-responses">Responses</h3>
@@ -5641,64 +8756,47 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_{idlist}_full-responseschema">Response Schema</h3>
 
-Status Code **200**
+Status Code **400**
 
-*List of configuration items with connections, that have one of the given ids. If an id cannot be found, no error is thrown..*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items with connections, that have one of the given ids. If an id cannot be found, no error is thrown..|
-
-*allOf*
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|any|false|none|A configuration item object|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
-*allOf*
+#### Enumerated Values
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
 
-*and*
+Status Code **401**
 
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» attributes|[object]|false|none|Attributes of the item|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
-|»»» links|[object]|false|none|Links to external websites for the item|
-|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»»» description|string|false|none|Description for the uri|
-|»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
-
-*and*
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|object|false|none|none|
-|»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
-|»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» targetName|string|false|none|Name of the target configuration item.|
-|»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
-|»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
-|»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5706,8 +8804,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationitems_byTypes_{idList}
-
-> Code samples
 
 `GET /rest/configurationitems/byTypes/{idList}`
 
@@ -5753,41 +8849,70 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_bytypes_{idlist}-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-*List of configuration items that belong to the given item type.*
+*List of configuration items that match the given criteria.*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items that belong to the given item type.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» attributes|[object]|false|none|Attributes of the item|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
 |»» links|[object]|false|none|Links to external websites for the item|
 |»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»» description|string|false|none|Description for the uri|
+|»»» description|string|false|none|Description|
 |»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5795,8 +8920,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationitems_byTypes_{idList}_full
-
-> Code samples
 
 `GET /rest/configurationitems/byTypes/{idList}/full`
 
@@ -5832,32 +8955,6 @@ bearerAuth
     ],
     "users": [
       "string"
-    ],
-    "connectionsToLower": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
     ]
   }
 ]
@@ -5868,64 +8965,70 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_bytypes_{idlist}_full-responseschema">Response Schema</h3>
 
 Status Code **200**
 
-*List of configuration items with connections, that belong to the given item type.*
+*List of configuration items that match the given criteria.*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items with connections, that belong to the given item type.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|any|false|none|A configuration item object|
-
-*allOf*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» attributes|[object]|false|none|Attributes of the item|
-|»»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
-|»»» links|[object]|false|none|Links to external websites for the item|
-|»»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»»» description|string|false|none|Description for the uri|
-|»»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
+|»» links|[object]|false|none|Links to external websites for the item|
+|»»» uri|string(url)|false|none|Url of the link, must be http or https|
+|»»» description|string|false|none|Description|
+|»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
 
-*and*
+Status Code **400**
+
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|object|false|none|none|
-|»» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» ruleId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
-|»»» targetId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»»» targetTypeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» targetName|string|false|none|Name of the target configuration item.|
-|»»» targetColor|[color](#schemacolor)(color code)|false|none|Color code of an item type|
-|»»» description|string|true|none|Connection description, must match the validation expression of the rule.|
-|»» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5933,8 +9036,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationitems_available_{ruleId}_{count}
-
-> Code samples
 
 `GET /rest/configurationitems/available/{ruleId}/{count}`
 
@@ -5944,7 +9045,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|ruleId|path|[mongoid](#schemamongoid)|true|Id of the connection rule|
+|ruleId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the connection rule|
 |count|path|integer|true|Number of items to be connected to.|
 
 > Example responses
@@ -5981,10 +9082,10 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_available_{ruleid}_{count}-responseschema">Response Schema</h3>
 
@@ -5994,29 +9095,65 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items that match the given criteria.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» attributes|[object]|false|none|Attributes of the item|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
 |»» links|[object]|false|none|Links to external websites for the item|
 |»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»» description|string|false|none|Description for the uri|
+|»»» description|string|false|none|Description|
 |»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6024,8 +9161,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationitems_connectableAsLowerItem_rule_{ruleId}
-
-> Code samples
 
 `GET /rest/configurationitems/connectableAsLowerItem/rule/{ruleId}`
 
@@ -6037,7 +9172,7 @@ That means, they are of the appropriate type and do have at least one free conne
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|ruleId|path|[mongoid](#schemamongoid)|true|Id of the connection rule|
+|ruleId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the connection rule|
 
 > Example responses
 
@@ -6073,10 +9208,10 @@ That means, they are of the appropriate type and do have at least one free conne
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_connectableasloweritem_rule_{ruleid}-responseschema">Response Schema</h3>
 
@@ -6086,29 +9221,65 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items that match the given criteria.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» attributes|[object]|false|none|Attributes of the item|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
 |»» links|[object]|false|none|Links to external websites for the item|
 |»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»» description|string|false|none|Description for the uri|
+|»»» description|string|false|none|Description|
 |»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6116,8 +9287,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationitems_connectableAsLowerItem_{id}_rule_{ruleId}
-
-> Code samples
 
 `GET /rest/configurationitems/connectableAsLowerItem/{id}/rule/{ruleId}`
 
@@ -6129,8 +9298,8 @@ That means, they are of the appropriate type, do have at least one free connecti
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|ruleId|path|[mongoid](#schemamongoid)|true|Id of the connection rule|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|ruleId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the connection rule|
 
 > Example responses
 
@@ -6166,10 +9335,10 @@ That means, they are of the appropriate type, do have at least one free connecti
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_connectableasloweritem_{id}_rule_{ruleid}-responseschema">Response Schema</h3>
 
@@ -6179,29 +9348,65 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items that match the given criteria.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» attributes|[object]|false|none|Attributes of the item|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
 |»» links|[object]|false|none|Links to external websites for the item|
 |»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»» description|string|false|none|Description for the uri|
+|»»» description|string|false|none|Description|
 |»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6209,8 +9414,6 @@ bearerAuth
 </aside>
 
 ## get__rest_configurationitems_connectableAsUpperItem_{id}_rule_{ruleId}
-
-> Code samples
 
 `GET /rest/configurationitems/connectableAsUpperItem/{id}/rule/{ruleId}`
 
@@ -6222,8 +9425,8 @@ That means, they are of the appropriate type, do have at least one free connecti
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|ruleId|path|[mongoid](#schemamongoid)|true|Id of the connection rule|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|ruleId|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the connection rule|
 
 > Example responses
 
@@ -6259,10 +9462,10 @@ That means, they are of the appropriate type, do have at least one free connecti
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_configurationitems_connectableasupperitem_{id}_rule_{ruleid}-responseschema">Response Schema</h3>
 
@@ -6272,29 +9475,65 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[allOf]|false|none|List of configuration items that match the given criteria.|
 
 *allOf*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[id](#schemaid)|false|none|none|
-|»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|» *anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-|»» name|string|true|none|Name of the configuration item, unique for each item type|
-|»» typeId|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
-|»» attributes|[object]|false|none|Attributes of the item|
-|»»» typeId|[mongoid](#schemamongoid)(mongo id)|false|none|Unique id|
-|»»» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
+|» *anonymous*|object|false|none|A configuration item object for creating.|
+|»» name|string|true|none|Name of the configuration item|
 |»» links|[object]|false|none|Links to external websites for the item|
 |»»» uri|string(url)|false|none|Url of the link, must be http or https|
-|»»» description|string|false|none|Description for the uri|
+|»»» description|string|false|none|Description|
 |»» users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6302,8 +9541,6 @@ bearerAuth
 </aside>
 
 ## post__rest_connection
-
-> Code samples
 
 `POST /rest/connection`
 
@@ -6333,7 +9570,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|body|body|[connectionBasic](#schemaconnectionbasic)|true|Data for the new connection|
+|body|body|object|true|Data for the new connection|
 
 > Example responses
 
@@ -6362,12 +9599,74 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|[connection](#schemaconnection)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Created|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="post__rest_connection-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+*A connection object, linking two configuration items together in a hierarchy*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6375,8 +9674,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connection_{id}
-
-> Code samples
 
 `GET /rest/connection/{id}`
 
@@ -6386,7 +9683,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -6415,11 +9712,73 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connection](#schemaconnection)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="get__rest_connection_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection object, linking two configuration items together in a hierarchy*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6427,8 +9786,6 @@ bearerAuth
 </aside>
 
 ## delete__rest_connection_{id}
-
-> Code samples
 
 `DELETE /rest/connection/{id}`
 
@@ -6438,7 +9795,7 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
 
 > Example responses
 
@@ -6467,12 +9824,81 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connection](#schemaconnection)|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
+|default|Default|Server error|Inline|
+
+<h3 id="delete__rest_connection_{id}-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection object, linking two configuration items together in a hierarchy*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6480,8 +9906,6 @@ bearerAuth
 </aside>
 
 ## put__rest_connection_{id}_description
-
-> Code samples
 
 `PUT /rest/connection/{id}/description`
 
@@ -6499,8 +9923,9 @@ bearerAuth
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|[mongoid](#schemamongoid)|true|Id of the object|
-|body|body|[connectionDescription](#schemaconnectiondescription)|true|Updated connection description|
+|id|path|[#/paths/~1rest~1attributegroup~1%7Bid%7D/parameters/0/schema](#schema#/paths/~1rest~1attributegroup~1%7bid%7d/parameters/0/schema)|true|Id of the object|
+|body|body|object|true|Updated connection description|
+|» description|body|string|false|Description|
 
 > Example responses
 
@@ -6529,14 +9954,83 @@ bearerAuth
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|[connection](#schemaconnection)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
 |304|[Not Modified](https://tools.ietf.org/html/rfc7232#section-4.1)|nothing changed|None|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
+
+<h3 id="put__rest_connection_{id}_description-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*A connection object, linking two configuration items together in a hierarchy*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6544,8 +10038,6 @@ bearerAuth
 </aside>
 
 ## get__rest_connections
-
-> Code samples
 
 `GET /rest/connections`
 
@@ -6584,9 +10076,9 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|default|Default|Server error|Inline|
 
 <h3 id="get__rest_connections-responseschema">Response Schema</h3>
 
@@ -6602,19 +10094,11 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[id](#schemaid)|false|none|none|
-|»»» id|[mongoid](#schemamongoid)(mongo id)|true|none|Unique id|
 
 *and*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|»» *anonymous*|[connectionBasic](#schemaconnectionbasic)|false|none|A connection object for creating, linking two configuration items together in a hierarchy|
-|»»» typeId|[id](#schemaid)|true|none|none|
-|»»» ruleId|[id](#schemaid)|true|none|none|
-|»»» upperItem|[id](#schemaid)|true|none|none|
-|»»» lowerItem|[id](#schemaid)|true|none|none|
-|»»» description|string|true|none|Description of the connection, must match the validation expression of the connection rule.|
 
 *continued*
 
@@ -6622,14 +10106,48 @@ Status Code **200**
 |---|---|---|---|---|
 |» totalConnections|number|true|none|Total number of connections in database|
 
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth
 </aside>
 
 ## post__rest_import_convertFileToTable
-
-> Code samples
 
 `POST /rest/import/convertFileToTable`
 
@@ -6675,12 +10193,12 @@ workbook: string
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|object not found|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
 
 <h3 id="post__rest_import_convertfiletotable-responseschema">Response Schema</h3>
 
@@ -6689,10 +10207,60 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |» fileName|string(filename)|false|none|none|
-|» fileType|string(filename)|false|none|none|
+|» fileType|string|false|none|none|
 |» sheets|[object]|false|none|none|
-|»» name|string(filename)|false|none|none|
+|»» name|string|false|none|none|
 |»» lines|[array]|false|none|none|
+
+Status Code **400**
+
+*An error object that enumerates all validation errors*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|location|body|
+|location|path|
+|location|params|
+
+Status Code **401**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **403**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **404**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+
+Status Code **default**
+
+*An error object with a message*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6700,8 +10268,6 @@ bearerAuth
 </aside>
 
 ## put__rest_import_dataTable
-
-> Code samples
 
 `PUT /rest/import/dataTable`
 
@@ -6731,22 +10297,7 @@ bearerAuth
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|object|true|A table that has the column descriptions and cells with data|
-|» itemTypeId|body|[mongoid](#schemamongoid)(mongo id)|true|Unique id|
-|» columns|body|[object]|true|none|
-|»» targetType|body|string|true|Type of the column to be imported|
-|»» targetId|body|[mongoid](#schemamongoid)(mongo id)|false|Unique id|
 |» rows|body|[array]|true|none|
-
-#### Enumerated Values
-
-|Parameter|Value|
-|---|---|
-|»» targetType|name|
-|»» targetType|attribute|
-|»» targetType|connection to upper|
-|»» targetType|connection to lower|
-|»» targetType|linkdescription|
-|»» targetType|linkaddress|
 
 > Example responses
 
@@ -6769,11 +10320,11 @@ bearerAuth
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|OK|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|[error](#schemaerror)|
-|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|[error](#schemaerror)|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request or validation errors occured|Inline|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|invalid username or password|Inline|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|not admin user|Inline|
 |415|[Unsupported Media Type](https://tools.ietf.org/html/rfc7231#section-6.5.13)|unsupported media type|string|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation errors occured|[validationError](#schemavalidationerror)|
-|default|Default|Server error|[error](#schemaerror)|
+|default|Default|Server error|Inline|
 
 <h3 id="put__rest_import_datatable-responseschema">Response Schema</h3>
 
@@ -6796,72 +10347,19 @@ Status Code **200**
 |severity|2|
 |severity|3|
 
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-bearerAuth
-</aside>
+Status Code **400**
 
-# Schemas
-
-<h2 id="tocS_error">error</h2>
-<!-- backwards compatibility -->
-<a id="schemaerror"></a>
-<a id="schema_error"></a>
-<a id="tocSerror"></a>
-<a id="tocserror"></a>
-
-```json
-{
-  "message": "string"
-}
-
-```
-
-An error object with a message
-
-### Properties
+*An error object that enumerates all validation errors*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|message|string|false|none|Main error message|
-
-<h2 id="tocS_validationError">validationError</h2>
-<!-- backwards compatibility -->
-<a id="schemavalidationerror"></a>
-<a id="schema_validationError"></a>
-<a id="tocSvalidationerror"></a>
-<a id="tocsvalidationerror"></a>
-
-```json
-{
-  "message": "string",
-  "data": {
-    "errors": [
-      {
-        "value": "string",
-        "msg": "string",
-        "param": "string",
-        "location": "body"
-      }
-    ]
-  }
-}
-
-```
-
-An error object that enumerates all validation errors
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|message|string|false|none|Main error message|
-|data|object|false|none|Detailed errors|
-|» errors|[object]|false|none|none|
-|»» value|string|false|none|Problematic value that was sent|
-|»» msg|string|false|none|Validation error message|
-|»» param|string|false|none|Parameter name with validation problem|
-|»» location|string|false|none|Location of the parameter|
+|» message|string|false|none|Main error message|
+|» data|object|false|none|Detailed errors|
+|»» errors|[object]|false|none|none|
+|»»» value|string|false|none|Problematic value that was sent|
+|»»» msg|string|false|none|Validation error message|
+|»»» param|string|false|none|Parameter name with validation problem|
+|»»» location|string|false|none|Location of the parameter|
 
 #### Enumerated Values
 
@@ -6871,1255 +10369,29 @@ An error object that enumerates all validation errors
 |location|path|
 |location|params|
 
-<h2 id="tocS_mongoid">mongoid</h2>
-<!-- backwards compatibility -->
-<a id="schemamongoid"></a>
-<a id="schema_mongoid"></a>
-<a id="tocSmongoid"></a>
-<a id="tocsmongoid"></a>
+Status Code **401**
 
-```json
-"string"
-
-```
-
-Unique id
-
-### Properties
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string(mongo id)|false|none|Unique id|
 
-<h2 id="tocS_id">id</h2>
-<!-- backwards compatibility -->
-<a id="schemaid"></a>
-<a id="schema_id"></a>
-<a id="tocSid"></a>
-<a id="tocsid"></a>
+Status Code **403**
 
-```json
-{
-  "id": "string"
-}
-
-```
-
-### Properties
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|[mongoid](#schemamongoid)|true|none|Unique id|
 
-<h2 id="tocS_color">color</h2>
-<!-- backwards compatibility -->
-<a id="schemacolor"></a>
-<a id="schema_color"></a>
-<a id="tocScolor"></a>
-<a id="tocscolor"></a>
+Status Code **default**
 
-```json
-"string"
-
-```
-
-Color code of an item type
-
-### Properties
+*An error object with a message*
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|string(color code)|false|none|Color code of an item type|
 
-<h2 id="tocS_date">date</h2>
-<!-- backwards compatibility -->
-<a id="schemadate"></a>
-<a id="schema_date"></a>
-<a id="tocSdate"></a>
-<a id="tocsdate"></a>
-
-```json
-"2019-08-24"
-
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|string(date)|false|none|none|
-
-<h2 id="tocS_attributeGroupBasic">attributeGroupBasic</h2>
-<!-- backwards compatibility -->
-<a id="schemaattributegroupbasic"></a>
-<a id="schema_attributeGroupBasic"></a>
-<a id="tocSattributegroupbasic"></a>
-<a id="tocsattributegroupbasic"></a>
-
-```json
-{
-  "name": "string"
-}
-
-```
-
-An attribute group object that handles multiple attribute types, without id, for creating.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|Unique name of the attribute group|
-
-<h2 id="tocS_attributeGroup">attributeGroup</h2>
-<!-- backwards compatibility -->
-<a id="schemaattributegroup"></a>
-<a id="schema_attributeGroup"></a>
-<a id="tocSattributegroup"></a>
-<a id="tocsattributegroup"></a>
-
-```json
-{
-  "id": "string",
-  "name": "string"
-}
-
-```
-
-An attribute group object that handles multiple attribute types.
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[id](#schemaid)|false|none|none|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[attributeGroupBasic](#schemaattributegroupbasic)|false|none|An attribute group object that handles multiple attribute types, without id, for creating.|
-
-<h2 id="tocS_attributeTypeBasic">attributeTypeBasic</h2>
-<!-- backwards compatibility -->
-<a id="schemaattributetypebasic"></a>
-<a id="schema_attributeTypeBasic"></a>
-<a id="tocSattributetypebasic"></a>
-<a id="tocsattributetypebasic"></a>
-
-```json
-{
-  "name": "string",
-  "attributeGroupId": "string",
-  "validationExpression": "string"
-}
-
-```
-
-An attribute type object for creating.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|Unique name of the attribute type|
-|attributeGroupId|[mongoid](#schemamongoid)|true|none|id of the attribute group to which the attribute type belongs|
-|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
-
-<h2 id="tocS_attributeType">attributeType</h2>
-<!-- backwards compatibility -->
-<a id="schemaattributetype"></a>
-<a id="schema_attributeType"></a>
-<a id="tocSattributetype"></a>
-<a id="tocsattributetype"></a>
-
-```json
-{
-  "id": "string",
-  "name": "string",
-  "attributeGroupId": "string",
-  "validationExpression": "string",
-  "attributeGroupName": "string"
-}
-
-```
-
-An attribute type object.
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[id](#schemaid)|false|none|none|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[attributeTypeBasic](#schemaattributetypebasic)|false|none|An attribute type object for creating.|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|object|false|none|none|
-|» attributeGroupName|string|false|none|name of the attribute group to which the attribute type belongs|
-
-<h2 id="tocS_attributeTypeToItemTypePayload">attributeTypeToItemTypePayload</h2>
-<!-- backwards compatibility -->
-<a id="schemaattributetypetoitemtypepayload"></a>
-<a id="schema_attributeTypeToItemTypePayload"></a>
-<a id="tocSattributetypetoitemtypepayload"></a>
-<a id="tocsattributetypetoitemtypepayload"></a>
-
-```json
-{
-  "newItemTypeName": "string",
-  "backColor": "string",
-  "connectionTypeId": "string",
-  "position": "above",
-  "attributeTypesToTransfer": [
-    {
-      "id": "string"
-    }
-  ]
-}
-
-```
-
-Data needed for migrating an attribute type into an item type
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|newItemTypeName|string|false|none|Name of the new item type. If it is not set, the name of the attribute type will be used instead.|
-|backColor|[color](#schemacolor)|true|none|Background color of the new item type.|
-|connectionTypeId|[mongoid](#schemamongoid)|true|none|Id of the connections type to use when creating new connection rules.|
-|position|string|true|none|The position of the new item in connections to the processed items|
-|attributeTypesToTransfer|[[id](#schemaid)]|false|none|Ids of attributes types that will be transferred to the new item type while processing|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|position|above|
-|position|below|
-
-<h2 id="tocS_attributeTypeToItemTypeResult">attributeTypeToItemTypeResult</h2>
-<!-- backwards compatibility -->
-<a id="schemaattributetypetoitemtyperesult"></a>
-<a id="schema_attributeTypeToItemTypeResult"></a>
-<a id="tocSattributetypetoitemtyperesult"></a>
-<a id="tocsattributetypetoitemtyperesult"></a>
-
-```json
-{
-  "itemType": {
-    "id": "string",
-    "name": "string",
-    "backColor": "string",
-    "attributeGroups": [
-      {
-        "id": "string",
-        "name": "string"
-      }
-    ]
-  },
-  "items": [
-    {
-      "id": "string",
-      "name": "string",
-      "typeId": "string",
-      "attributes": [
-        {
-          "typeId": "string",
-          "value": "string"
-        }
-      ],
-      "links": [
-        {
-          "uri": "string",
-          "description": "string"
-        }
-      ],
-      "users": [
-        "string"
-      ]
-    }
-  ],
-  "connections": [
-    {
-      "id": "string",
-      "typeId": {
-        "id": "string"
-      },
-      "ruleId": {
-        "id": "string"
-      },
-      "upperItem": {
-        "id": "string"
-      },
-      "lowerItem": {
-        "id": "string"
-      },
-      "description": "string"
-    }
-  ],
-  "deletedAttributeType": {
-    "id": "string",
-    "name": "string",
-    "attributeGroupId": "string",
-    "validationExpression": "string",
-    "attributeGroupName": "string"
-  }
-}
-
-```
-
-Results of processing the migration
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|itemType|[itemType](#schemaitemtype)|false|none|Item type that was created or used in process|
-|items|[[configurationItem](#schemaconfigurationitem)]|false|none|Items that were changed in process|
-|connections|[[connection](#schemaconnection)]|false|none|Connections that were created while processing request|
-|deletedAttributeType|[attributeType](#schemaattributetype)|false|none|Attribute type that was deleted at the end of the process|
-
-<h2 id="tocS_connectionTypeBasic">connectionTypeBasic</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectiontypebasic"></a>
-<a id="schema_connectionTypeBasic"></a>
-<a id="tocSconnectiontypebasic"></a>
-<a id="tocsconnectiontypebasic"></a>
-
-```json
-{
-  "name": "string",
-  "reverseName": "string"
-}
-
-```
-
-A connection type object for creating.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|Unique name of the connection type when viewing from the upper item|
-|reverseName|string|true|none|Name of the connection type when viewing from the lower item|
-
-<h2 id="tocS_connectionType">connectionType</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectiontype"></a>
-<a id="schema_connectionType"></a>
-<a id="tocSconnectiontype"></a>
-<a id="tocsconnectiontype"></a>
-
-```json
-{
-  "id": "string",
-  "name": "string",
-  "reverseName": "string"
-}
-
-```
-
-A connection type object.
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[id](#schemaid)|false|none|none|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[connectionTypeBasic](#schemaconnectiontypebasic)|false|none|A connection type object for creating.|
-
-<h2 id="tocS_itemTypeBasic">itemTypeBasic</h2>
-<!-- backwards compatibility -->
-<a id="schemaitemtypebasic"></a>
-<a id="schema_itemTypeBasic"></a>
-<a id="tocSitemtypebasic"></a>
-<a id="tocsitemtypebasic"></a>
-
-```json
-{
-  "name": "string",
-  "backColor": "string",
-  "attributeGroups": [
-    {
-      "id": "string",
-      "name": "string"
-    }
-  ]
-}
-
-```
-
-An item type object for creation.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|Unique name of the item type|
-|backColor|[color](#schemacolor)|true|none|Color code of an item type|
-|attributeGroups|[[attributeGroup](#schemaattributegroup)]|false|none|Attribute groups that are mapped to the item type|
-
-<h2 id="tocS_itemType">itemType</h2>
-<!-- backwards compatibility -->
-<a id="schemaitemtype"></a>
-<a id="schema_itemType"></a>
-<a id="tocSitemtype"></a>
-<a id="tocsitemtype"></a>
-
-```json
-{
-  "id": "string",
-  "name": "string",
-  "backColor": "string",
-  "attributeGroups": [
-    {
-      "id": "string",
-      "name": "string"
-    }
-  ]
-}
-
-```
-
-An item type object.
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[id](#schemaid)|false|none|none|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[itemTypeBasic](#schemaitemtypebasic)|false|none|An item type object for creation.|
-
-<h2 id="tocS_connectionRuleBasic">connectionRuleBasic</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectionrulebasic"></a>
-<a id="schema_connectionRuleBasic"></a>
-<a id="tocSconnectionrulebasic"></a>
-<a id="tocsconnectionrulebasic"></a>
-
-```json
-{
-  "upperItemTypeId": "string",
-  "connectionTypeId": "string",
-  "lowerItemTypeId": "string",
-  "maxConnectionsToUpper": 1,
-  "maxConnectionsToLower": 1,
-  "validationExpression": "string"
-}
-
-```
-
-A connection rule object for creating. It allows connections between items of two different types.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|upperItemTypeId|[mongoid](#schemamongoid)|true|none|Unique id of the item type in the upper position|
-|connectionTypeId|[mongoid](#schemamongoid)|true|none|Unique id of the connection type|
-|lowerItemTypeId|[mongoid](#schemamongoid)|true|none|Unique id of the item type in the lower position|
-|maxConnectionsToUpper|integer(int32)|true|none|Maximum nunber of connections, that an item of the lower type can have with items of the upper type|
-|maxConnectionsToLower|integer(int32)|true|none|Maximum nunber of connections, that an item of the upper type can have with items of the lower type|
-|validationExpression|string(regular expression)|true|none|Regular expression that is used for validation of attribute values|
-
-<h2 id="tocS_connectionRule">connectionRule</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectionrule"></a>
-<a id="schema_connectionRule"></a>
-<a id="tocSconnectionrule"></a>
-<a id="tocsconnectionrule"></a>
-
-```json
-{
-  "id": "string",
-  "upperItemTypeId": "string",
-  "connectionTypeId": "string",
-  "lowerItemTypeId": "string",
-  "maxConnectionsToUpper": 1,
-  "maxConnectionsToLower": 1,
-  "validationExpression": "string"
-}
-
-```
-
-A connection rule object. It allows connections between items of two different types.
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[id](#schemaid)|false|none|none|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[connectionRuleBasic](#schemaconnectionrulebasic)|false|none|A connection rule object for creating. It allows connections between items of two different types.|
-
-<h2 id="tocS_userInfo">userInfo</h2>
-<!-- backwards compatibility -->
-<a id="schemauserinfo"></a>
-<a id="schema_userInfo"></a>
-<a id="tocSuserinfo"></a>
-<a id="tocsuserinfo"></a>
-
-```json
-{
-  "accountName": "string",
-  "role": 0,
-  "roleName": "Reader"
-}
-
-```
-
-Object with data about a user
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|accountName|string|true|none|Account name of the user|
-|role|number|true|none|User role: 0 - Reader, 1 - Editor, 2 - Administrator|
-|roleName|string|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|role|0|
-|role|1|
-|role|2|
-|roleName|Reader|
-|roleName|Editor|
-|roleName|Administrator|
-
-<h2 id="tocS_credential">credential</h2>
-<!-- backwards compatibility -->
-<a id="schemacredential"></a>
-<a id="schema_credential"></a>
-<a id="tocScredential"></a>
-<a id="tocscredential"></a>
-
-```json
-{
-  "accountName": "string",
-  "role": 0,
-  "passphrase": "string"
-}
-
-```
-
-Object with user credentials
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|accountName|string|true|none|Account name of the user|
-|role|number|true|none|User role: 0 - Reader, 1 - Editor, 2 - Administrator|
-|passphrase|string(complex password)|false|none|(Only required for JWT): Passphrase for the user|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|role|0|
-|role|1|
-|role|2|
-
-<h2 id="tocS_configurationItemBasic">configurationItemBasic</h2>
-<!-- backwards compatibility -->
-<a id="schemaconfigurationitembasic"></a>
-<a id="schema_configurationItemBasic"></a>
-<a id="tocSconfigurationitembasic"></a>
-<a id="tocsconfigurationitembasic"></a>
-
-```json
-{
-  "name": "string",
-  "typeId": "string",
-  "attributes": [
-    {
-      "typeId": "string",
-      "value": "string"
-    }
-  ],
-  "links": [
-    {
-      "uri": "string",
-      "description": "string"
-    }
-  ],
-  "users": [
-    "string"
-  ]
-}
-
-```
-
-A configuration item object for creating.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|Name of the configuration item, unique for each item type|
-|typeId|[mongoid](#schemamongoid)|true|none|Id of the item type|
-|attributes|[object]|false|none|Attributes of the item|
-|» typeId|[mongoid](#schemamongoid)|false|none|Id of the attribute type, must be allowd by the item type|
-|» value|string|false|none|Value of the item type, must match the regex pattern of the validation expression of the attribute type|
-|links|[object]|false|none|Links to external websites for the item|
-|» uri|string(url)|false|none|Url of the link, must be http or https|
-|» description|string|false|none|Description for the uri|
-|users|[string]|false|none|List of the users that are responsible for the item, i.e. are able to change it|
-
-<h2 id="tocS_configurationItem">configurationItem</h2>
-<!-- backwards compatibility -->
-<a id="schemaconfigurationitem"></a>
-<a id="schema_configurationItem"></a>
-<a id="tocSconfigurationitem"></a>
-<a id="tocsconfigurationitem"></a>
-
-```json
-{
-  "id": "string",
-  "name": "string",
-  "typeId": "string",
-  "attributes": [
-    {
-      "typeId": "string",
-      "value": "string"
-    }
-  ],
-  "links": [
-    {
-      "uri": "string",
-      "description": "string"
-    }
-  ],
-  "users": [
-    "string"
-  ]
-}
-
-```
-
-A configuration item object
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[id](#schemaid)|false|none|none|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[configurationItemBasic](#schemaconfigurationitembasic)|false|none|A configuration item object for creating.|
-
-<h2 id="tocS_fullConnection">fullConnection</h2>
-<!-- backwards compatibility -->
-<a id="schemafullconnection"></a>
-<a id="schema_fullConnection"></a>
-<a id="tocSfullconnection"></a>
-<a id="tocsfullconnection"></a>
-
-```json
-{
-  "id": "string",
-  "ruleId": "string",
-  "typeId": "string",
-  "type": "string",
-  "targetId": "string",
-  "targetTypeId": "string",
-  "targetName": "string",
-  "targetColor": "string",
-  "description": "string"
-}
-
-```
-
-transformed connection object for full configuration items
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|[mongoid](#schemamongoid)|true|none|Id of the connection.|
-|ruleId|[mongoid](#schemamongoid)|true|none|Id of the connection rule. Rule must contain given item type as target (upper or lower) item type.|
-|typeId|[mongoid](#schemamongoid)|false|none|Id of the connection type. If set, it must be equal to the connection type of the rule.|
-|type|string|false|none|Name of the connection type in the target's direction, i.e. forward for connections to lower and reverse for connections to upper.|
-|targetId|[mongoid](#schemamongoid)|true|none|Id of the configuration item to connect. Type of the target item must comply to target item type in connection rule.|
-|targetTypeId|[mongoid](#schemamongoid)|false|none|Id of the item type of the connection rule.|
-|targetName|string|false|none|Name of the target configuration item.|
-|targetColor|[color](#schemacolor)|false|none|Color code of the target item type|
-|description|string|true|none|Connection description, must match the validation expression of the rule.|
-
-<h2 id="tocS_fullConfigurationItem">fullConfigurationItem</h2>
-<!-- backwards compatibility -->
-<a id="schemafullconfigurationitem"></a>
-<a id="schema_fullConfigurationItem"></a>
-<a id="tocSfullconfigurationitem"></a>
-<a id="tocsfullconfigurationitem"></a>
-
-```json
-{
-  "id": "string",
-  "name": "string",
-  "typeId": "string",
-  "attributes": [
-    {
-      "typeId": "string",
-      "value": "string"
-    }
-  ],
-  "links": [
-    {
-      "uri": "string",
-      "description": "string"
-    }
-  ],
-  "users": [
-    "string"
-  ],
-  "connectionsToLower": [
-    {
-      "id": "string",
-      "ruleId": "string",
-      "typeId": "string",
-      "type": "string",
-      "targetId": "string",
-      "targetTypeId": "string",
-      "targetName": "string",
-      "targetColor": "string",
-      "description": "string"
-    }
-  ],
-  "connectionsToUpper": [
-    {
-      "id": "string",
-      "ruleId": "string",
-      "typeId": "string",
-      "type": "string",
-      "targetId": "string",
-      "targetTypeId": "string",
-      "targetName": "string",
-      "targetColor": "string",
-      "description": "string"
-    }
-  ]
-}
-
-```
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[configurationItem](#schemaconfigurationitem)|false|none|A configuration item object|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|object|false|none|none|
-|» connectionsToLower|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
-|» connectionsToUpper|[[fullConnection](#schemafullconnection)]|false|none|Array of full connections|
-
-<h2 id="tocS_connectionBasic">connectionBasic</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectionbasic"></a>
-<a id="schema_connectionBasic"></a>
-<a id="tocSconnectionbasic"></a>
-<a id="tocsconnectionbasic"></a>
-
-```json
-{
-  "typeId": {
-    "id": "string"
-  },
-  "ruleId": {
-    "id": "string"
-  },
-  "upperItem": {
-    "id": "string"
-  },
-  "lowerItem": {
-    "id": "string"
-  },
-  "description": "string"
-}
-
-```
-
-A connection object for creating, linking two configuration items together in a hierarchy
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|typeId|[id](#schemaid)|true|none|Id of the connection type.|
-|ruleId|[id](#schemaid)|true|none|Id of the connection rule.|
-|upperItem|[id](#schemaid)|true|none|Id of the configuration item in the upper position.|
-|lowerItem|[id](#schemaid)|true|none|Id of the configuration item in the lower position.|
-|description|string|true|none|Description of the connection, must match the validation expression of the connection rule.|
-
-<h2 id="tocS_connection">connection</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnection"></a>
-<a id="schema_connection"></a>
-<a id="tocSconnection"></a>
-<a id="tocsconnection"></a>
-
-```json
-{
-  "id": "string",
-  "typeId": {
-    "id": "string"
-  },
-  "ruleId": {
-    "id": "string"
-  },
-  "upperItem": {
-    "id": "string"
-  },
-  "lowerItem": {
-    "id": "string"
-  },
-  "description": "string"
-}
-
-```
-
-A connection object, linking two configuration items together in a hierarchy
-
-### Properties
-
-allOf
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[id](#schemaid)|false|none|none|
-
-and
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*anonymous*|[connectionBasic](#schemaconnectionbasic)|false|none|A connection object for creating, linking two configuration items together in a hierarchy|
-
-<h2 id="tocS_connectionDescription">connectionDescription</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectiondescription"></a>
-<a id="schema_connectionDescription"></a>
-<a id="tocSconnectiondescription"></a>
-<a id="tocsconnectiondescription"></a>
-
-```json
-{
-  "description": "string"
-}
-
-```
-
-Description data
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|description|string|false|none|Update description|
-
-<h2 id="tocS_neighborItem">neighborItem</h2>
-<!-- backwards compatibility -->
-<a id="schemaneighboritem"></a>
-<a id="schema_neighborItem"></a>
-<a id="tocSneighboritem"></a>
-<a id="tocsneighboritem"></a>
-
-```json
-{
-  "level": 0,
-  "path": "string",
-  "direction": -1,
-  "id": {
-    "id": "string"
-  },
-  "item": {
-    "id": "string",
-    "name": "string",
-    "typeId": "string",
-    "attributes": [
-      {
-        "typeId": "string",
-        "value": "string"
-      }
-    ],
-    "links": [
-      {
-        "uri": "string",
-        "description": "string"
-      }
-    ],
-    "users": [
-      "string"
-    ]
-  },
-  "fullItem": {
-    "id": "string",
-    "name": "string",
-    "typeId": "string",
-    "attributes": [
-      {
-        "typeId": "string",
-        "value": "string"
-      }
-    ],
-    "links": [
-      {
-        "uri": "string",
-        "description": "string"
-      }
-    ],
-    "users": [
-      "string"
-    ],
-    "connectionsToLower": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "id": "string",
-        "ruleId": "string",
-        "typeId": "string",
-        "type": "string",
-        "targetId": "string",
-        "targetTypeId": "string",
-        "targetName": "string",
-        "targetColor": "string",
-        "description": "string"
-      }
-    ]
-  }
-}
-
-```
-
-A neighbor search result, containing a configuration item
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|level|integer|true|none|Levels apart from the origin item|
-|path|string|true|none|Path from the origin item that leads to this item|
-|direction|integer|true|none|Direction, in which the path was created. -1 = up, 0 = both, 1 = down|
-|id|[id](#schemaid)|true|none|Id of the item.|
-|item|[configurationItem](#schemaconfigurationitem)|true|none|The item that was found.|
-|fullItem|[fullConfigurationItem](#schemafullconfigurationitem)|true|none|The item that was found, together with all connections.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|direction|-1|
-|direction|0|
-|direction|1|
-
-<h2 id="tocS_itemHistory">itemHistory</h2>
-<!-- backwards compatibility -->
-<a id="schemaitemhistory"></a>
-<a id="schema_itemHistory"></a>
-<a id="tocSitemhistory"></a>
-<a id="tocsitemhistory"></a>
-
-```json
-{
-  "item": {
-    "id": "string",
-    "typeId": "string",
-    "type": "string",
-    "lastChange": "2019-08-24",
-    "changedBy": "string",
-    "deleted": true,
-    "oldVersions": [
-      {
-        "name": "string",
-        "type": "string",
-        "changedAt": "2019-08-24",
-        "attributes": [
-          {
-            "typeId": "string",
-            "type": "string",
-            "value": "string"
-          }
-        ],
-        "links": [
-          {
-            "uri": "string",
-            "description": "string"
-          }
-        ]
-      }
-    ]
-  },
-  "connectionsToLower": [
-    {
-      "id": "string",
-      "ruleId": "string",
-      "typeId": "string",
-      "typeName": "string",
-      "reverseName": "string",
-      "upperItemId": "string",
-      "lowerItemId": "string",
-      "lastChange": "2019-08-24",
-      "deleted": true,
-      "descriptions": [
-        "string"
-      ]
-    }
-  ],
-  "connectionsToUpper": [
-    {
-      "id": "string",
-      "ruleId": "string",
-      "typeId": "string",
-      "typeName": "string",
-      "reverseName": "string",
-      "upperItemId": "string",
-      "lowerItemId": "string",
-      "lastChange": "2019-08-24",
-      "descriptions": [
-        "string"
-      ]
-    }
-  ]
-}
-
-```
-
-An object representing all historic states of a configuration item
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|item|object|false|none|none|
-|» id|[mongoid](#schemamongoid)|false|none|Unique id of the item.|
-|» typeId|[mongoid](#schemamongoid)|false|none|Id of the item type.|
-|» type|string|false|none|Name of the item type.|
-|» lastChange|[date](#schemadate)|false|none|Date and time when the item was last changed.|
-|» changedBy|string|false|none|Account name of the changing person|
-|» deleted|boolean|false|none|Whether the original item was deleted.|
-|» oldVersions|[object]|false|none|Data objects with all old versions of the item.|
-|»» name|string|false|none|Historic name of the item.|
-|»» type|string|false|none|Historic type name of the item.|
-|»» changedAt|[date](#schemadate)|false|none|Date, when the change to this version occured.|
-|»» attributes|[object]|false|none|Array with attribute objects.|
-|»»» typeId|[mongoid](#schemamongoid)|false|none|Id of the attribute type|
-|»»» type|string|false|none|Historic type name of the attribute.|
-|»»» value|string|false|none|Historic value of the attribute.|
-|»» links|[object]|false|none|Array with hyperlinks.|
-|»»» uri|string|false|none|Historic link address.|
-|»»» description|string|false|none|Historic link description.|
-|connectionsToLower|[object]|false|none|Array of objects with historic connections that belonged to the item as upper item.|
-|» id|[mongoid](#schemamongoid)|false|none|Unique id of the connection.|
-|» ruleId|[mongoid](#schemamongoid)|false|none|Id of the connection rule.|
-|» typeId|[mongoid](#schemamongoid)|false|none|Id of the connection type.|
-|» typeName|string|false|none|Historic name of the connection type.|
-|» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|» upperItemId|[mongoid](#schemamongoid)|false|none|Id of the upper configuration item.|
-|» lowerItemId|[mongoid](#schemamongoid)|false|none|Id of the lower configuration item.|
-|» lastChange|[date](#schemadate)|false|none|Date, when the last change occured|
-|» deleted|boolean|false|none|Whether the original connections was deleted|
-|» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
-|connectionsToUpper|[object]|false|none|Array of objects with historic connections that belonged to the item as lower item.|
-|» id|[mongoid](#schemamongoid)|false|none|Unique id of the connection.|
-|» ruleId|[mongoid](#schemamongoid)|false|none|Id of the connection rule.|
-|» typeId|[mongoid](#schemamongoid)|false|none|Id of the connection type.|
-|» typeName|string|false|none|Historic name of the connection type.|
-|» reverseName|string|false|none|Historic reverse name of the connection type for the reverse direction.|
-|» upperItemId|[mongoid](#schemamongoid)|false|none|Id of the upper configuration item.|
-|» lowerItemId|[mongoid](#schemamongoid)|false|none|Id of the lower configuration item.|
-|» lastChange|[date](#schemadate)|false|none|Date, when the last change occured|
-|» descriptions|[string]|false|none|List of the historic descriptions of the connections, since only that can be changed.|
-
-<h2 id="tocS_searchContent">searchContent</h2>
-<!-- backwards compatibility -->
-<a id="schemasearchcontent"></a>
-<a id="schema_searchContent"></a>
-<a id="tocSsearchcontent"></a>
-<a id="tocssearchcontent"></a>
-
-```json
-{
-  "nameOrValue": "string",
-  "itemTypeId": "string",
-  "attributes": [
-    {
-      "typeId": "string",
-      "value": "string"
-    }
-  ],
-  "connectionsToUpper": [
-    {
-      "connectionTypeId": "string",
-      "itemTypeId": "string",
-      "count": "0"
-    }
-  ],
-  "connectionsToLower": [
-    {
-      "connectionTypeId": "string",
-      "itemTypeId": "string",
-      "count": "0"
-    }
-  ],
-  "changedAfter": "2019-08-24",
-  "changedBefore": "2019-08-24",
-  "responsibleUser": "string"
-}
-
-```
-
-Search criteria. At least one of the properties nameOrValue, itemTypeId or attributes must be set.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|nameOrValue|string|false|none|Part of a configuration item name or attribute value to search for.|
-|itemTypeId|[mongoid](#schemamongoid)|false|none|Id of an item type to be searched for. If this object is used inside a neighbor search, it must be identical to the other item type id.|
-|attributes|[object]|false|none|Array of attribute types and values to search for.|
-|» typeId|[mongoid](#schemamongoid)|true|none|Id of the attribute type to search for|
-|» value|string|true|none|Value of the attribute type, if empty, search for non existent items, value can be negated with leading exclamation mark.|
-|connectionsToUpper|[object]|false|none|Array of connection criteria to search for.|
-|» connectionTypeId|[mongoid](#schemamongoid)|true|none|Id of the connection type, that a searched item must possess.|
-|» itemTypeId|[mongoid](#schemamongoid)|false|none|Optional. Id of the item type, that the connection must have.|
-|» count|string|true|none|Number of connections, that an item must possess. 0 = none, 1 = one, 1+ = at least one, 2+ = more than one.|
-|connectionsToLower|[object]|false|none|Array of connection criteria to search for.|
-|» connectionTypeId|[mongoid](#schemamongoid)|true|none|Id of the connection type, that a searched item must possess.|
-|» itemTypeId|[mongoid](#schemamongoid)|false|none|Optional. Id of the item type, that the connection must have.|
-|» count|string|true|none|Number of connections, that an item must possess. 0 = none, 1 = one, 1+ = at least one, 2+ = more than one.|
-|changedAfter|[date](#schemadate)|false|none|A date, after that the item was changed.|
-|changedBefore|[date](#schemadate)|false|none|A date, after which the item was not changed anymore.|
-|responsibleUser|string|false|none|The account name of the user that must be part of the responsible users' list.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|count|0|
-|count|1|
-|count|1+|
-|count|2+|
-|count|0|
-|count|1|
-|count|1+|
-|count|2+|
-
-<h2 id="tocS_neighborSearch">neighborSearch</h2>
-<!-- backwards compatibility -->
-<a id="schemaneighborsearch"></a>
-<a id="schema_neighborSearch"></a>
-<a id="tocSneighborsearch"></a>
-<a id="tocsneighborsearch"></a>
-
-```json
-{
-  "itemTypeId": "string",
-  "maxLevels": 1,
-  "searchDirection": "up",
-  "extraSearch": {
-    "nameOrValue": "string",
-    "itemTypeId": "string",
-    "attributes": [
-      {
-        "typeId": "string",
-        "value": "string"
-      }
-    ],
-    "connectionsToUpper": [
-      {
-        "connectionTypeId": "string",
-        "itemTypeId": "string",
-        "count": "0"
-      }
-    ],
-    "connectionsToLower": [
-      {
-        "connectionTypeId": "string",
-        "itemTypeId": "string",
-        "count": "0"
-      }
-    ],
-    "changedAfter": "2019-08-24",
-    "changedBefore": "2019-08-24",
-    "responsibleUser": "string"
-  }
-}
-
-```
-
-Search parameters
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|itemTypeId|[mongoid](#schemamongoid)|true|none|Id of the item type to search|
-|maxLevels|integer|true|none|Maximum of levels to search|
-|searchDirection|string|true|none|Direction for the search|
-|extraSearch|[searchContent](#schemasearchcontent)|false|none|Extra filter conditions for the result|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|searchDirection|up|
-|searchDirection|down|
-|searchDirection|both|
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
 
